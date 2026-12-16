@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | 2026-08-07 (Base) |
 | Chain / block | Base (chainId 8453), fork block 49,625,945 (post CREATE upgrade/drain) |
 | Vulnerable contract | Panther Protocol / ZKPanther (@ZKPanther) — Base deployment |
 | Victim / pool | 0x0a776C1c…FdA4 (OptimismMintableERC20) |

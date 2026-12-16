@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | 2026-08-06 (Ethereum) |
 | Chain / block | Ethereum mainnet |
 | Vulnerable contract | StrongBlock (@Strongblock_io) |
 | Victim / pool | 0x53cA51Ba…38Fc |

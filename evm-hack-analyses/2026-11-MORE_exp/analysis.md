@@ -8,7 +8,7 @@
 |---|---|
 | Date | Flow EVM / fork block 85,326,750 / 2026-11-16 |
 | Chain / block | Flow EVM / fork block 85,326,750 / 2026-11-16 |
-| Vulnerable contract | see registry |
+| Vulnerable contract | mFlowWFLOW aToken 0x02bf4bd075c1b7c8d85f54777eaaa3638135c059 |
 | Victim / pool | MORE Pool 0xbc92aac2dbbf42215248b5688eb3d3d2b32f2c8d, proxy to Pool 0x91eb147463a84112a57dad27a180cdfdd628806b |
 | Attacker | 0xe1ea6f2365215389f9dcd50a51c974313bf6785c |
 | Attack tx | 0xdf9e3ed4858103569f684166d9833e1980b6ba96334c9a8ec172b4e2aa1d15d8, block 85,326,751 |

@@ -8,7 +8,7 @@
 |---|---|
 | Date | 2026-03-10 |
 | Chain / block | BSC |
-| Vulnerable contract | see registry |
+| Vulnerable contract | Movie Token (MT) 0xb32979f3A5b426a4A6Ae920f2B391D885Abf4C18 |
 | Victim / pool | 0xb32979f3A5b426a4A6Ae920f2B391D885Abf4C18 (Movie Token / MT) |
 | Attacker | 0xDB0901A3254f47c0CE57fFFCE2C730Bc33A1c0e1 |
 | Attacker contract | 0xDf7eD22d1FA65eAc11A0806b7bb5F35d4A1e957D |

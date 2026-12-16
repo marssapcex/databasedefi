@@ -8,7 +8,7 @@
 |---|---|
 | Date | Ethereum mainnet / fork 25360695 / ~2026-06-20 |
 | Chain / block | 1,474.582523004994977792 WETH + 2,870,573.127680 USDC + 2,035,760.155871 USDT |
-| Vulnerable contract | see registry |
+| Vulnerable contract | JaredFromSubway MEV bot 0x1f2F10D1C40777AE1Da742455c65828FF36Df387 |
 | Victim / pool | Exact amount moved (sweep) |
 | Attacker | 0x5aF38735B215b00aa7C9f93fEd7ee415CeCB36e1 |
 | Loss | CertiK ~4,424 ETH (~$7.5M) after stables → ETH conversion; other outlets cite ~$7.5–15M class |

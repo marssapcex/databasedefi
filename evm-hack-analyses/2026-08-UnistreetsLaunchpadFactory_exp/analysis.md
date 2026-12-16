@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | 2026-08-07 (Ethereum) |
 | Chain / block | Ethereum mainnet |
 | Vulnerable contract | Unistreets (@unistreetsx) — one-tx memecoin launchpad, LaunchpadFactoryAuto |
 | Victim / pool | 0xFB60CD0B…d825 — held 15 positions before the attack |

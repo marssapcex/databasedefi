@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Jul 2026 (Ethereum) |
 | Chain / block | Ethereum |
 | Vulnerable contract | 0xbd4fd5a3… (Finding #2026: BondMaker) |
 | Loss | ~542,144 USDC |

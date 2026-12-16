@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | 2026-08-01 (Base) |
 | Chain / block | Base (8453) |
 | Vulnerable contract | Unverified helper 0xA31722CA2a32695280d0E7e325b3dd6d699Fc170 |
 | Victim / pool | 0x386218744a2053D949a1cafAE0b7B49a35e03F53 |

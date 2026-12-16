@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Aug 2026 (Base) |
 | Chain / block | Base |
 | Vulnerable contract | Moonwell (@MoonwellDeFi) |
 | Attacker | 0x719eae70…919D (EIP-7702) |

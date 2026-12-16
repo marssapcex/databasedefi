@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Aug 2026 (Base) |
 | Chain / block | Base |
 | Vulnerable contract | 0xce01759b… (Finding #2026: RealityModule) |
 | Loss | ~5.12M ZKP moved (pre-launch, no user funds lost) |

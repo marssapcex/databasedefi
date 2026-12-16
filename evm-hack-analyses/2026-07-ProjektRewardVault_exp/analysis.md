@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Jul 2026 (Ethereum) |
 | Chain / block | Ethereum |
 | Vulnerable contract | 0xce01759b… (Finding #2026: RewardVault) |
 | Loss | ~301.7 ETH |

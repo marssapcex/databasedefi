@@ -8,7 +8,7 @@
 |---|---|
 | Date | Ethereum (chainId 1) / fork parent 25,987,505 / alert 2026-09-16 |
 | Chain / block | Ethereum (chainId 1) / fork parent 25,987,505 / alert 2026-09-16 |
-| Vulnerable contract | see registry |
+| Vulnerable contract | StartaleSmartAccount 0x000000b8f5f723A680d3D7EE624Fe0bC84a6E05A |
 | Victim / pool | USDC 0xA0b86991…eB48 |
 | Attacker | 0x901DafdE…7AAB. Live collector 0xe2719E3b…EcdE. |
 | Attack tx | 0x1a021a27c8db5ecd6428a567cedf008872f205c55e590d4dcd2ea10e31a036a2 @ block 25,987,506. The tx to is empty: the drain runs in the constructor. |

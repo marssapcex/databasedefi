@@ -8,7 +8,7 @@
 |---|---|
 | Date | Polygon / fork block 97,338,783 / 2026-11-15 |
 | Chain / block | Polygon / fork block 97,338,783 / 2026-11-15 |
-| Vulnerable contract | see registry |
+| Vulnerable contract | CHAIN / StakeManager (Polygon) 0xd55fce7cdab84d84f2ef3f99816d765a2a94a509 |
 | Victim / pool | 0xa4e9cff312f719bf663cd88d2118aaa16a0b574f, Uniswap V3, 0.3% |
 | Attacker | 0x571d0ec17d84fdee89f5c9cf6b2fd930205e776f |
 | Attacker contract | 0xc11dce2b74ce1717909c4c8d95e32b4cec5691fe |

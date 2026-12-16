@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Aug 2026 (Cronos) |
 | Chain / block | Cronos (chainId 25) |
 | Vulnerable contract | Tectonic (@TectonicFi) — Compound-fork money market |
 | Attacker | 0x4266a0E6…3652 |

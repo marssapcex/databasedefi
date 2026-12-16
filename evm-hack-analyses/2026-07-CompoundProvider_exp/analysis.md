@@ -8,7 +8,7 @@
 |---|---|
 | Date | Ethereum mainnet / fork 25535096 (pre-execute) / 2026-07-15 |
 | Chain / block | Ethereum mainnet / fork 25535096 (pre-execute) / 2026-07-15 |
-| Vulnerable contract | see registry |
+| Vulnerable contract | BarnBridge CompoundProvider 0xdaa037… (Controller swap) |
 | Victim / pool | 0x0391D2021f89DC339F60Fff84546EA23E337750f (10,000,000 supply) |
 | Attacker | 0x66c6f3b4B4b458e6d764759Ecf122484ebEf7580 (admin = attacker #1) |
 | Loss | 776,575.547933 USDC (drain #1 774,943.379409 + drain #2 1,632.168524) |

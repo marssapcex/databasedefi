@@ -8,7 +8,7 @@
 |---|---|
 | Date | Ethereum (chainId 1) / fork 25,884,984 (YAM already bought, not yet delegated) / proposal ~2026-09-02, drain confirmed 2026-09-14 |
 | Chain / block | Ethereum (chainId 1) / fork 25,884,984 (YAM already bought, not yet delegated) / proposal ~2026-09-02, drain confirmed 2026-09-14 |
-| Vulnerable contract | see registry |
+| Vulnerable contract | YamGovernorAlpha 0x2DA253835967D6E721C6c077157F9c9742934aeA |
 | Attacker | 0x26881Eac…f982 |
 | Loss | 48.085375043290366770 WETH and 763.101265318097645247 UMA to the attacker. MAR 23.499119440368500920 WETH + the UMA; FEB 24.586255602921865850 WETH. |
 | Bug class | vuln/governance/quorum-manipulation · vuln/governance/admin-takeover · vuln/access-control/live-admin-power-on-dormant-protocol · vuln/logic/arbitrary-external-call |

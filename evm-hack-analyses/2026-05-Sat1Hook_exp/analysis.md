@@ -8,7 +8,7 @@
 |---|---|
 | Date | Ethereum · 25,050,731 · 2026-05-08 13:46:11 UTC |
 | Chain / block | Ethereum · 25,050,731 · 2026-05-08 13:46:11 UTC |
-| Vulnerable contract | see registry |
+| Vulnerable contract | Sat1Hook 0x2a0a30dd78af7698e6f40212b8b8324fce2ee888 |
 | Victim / pool | 0x8f66337a0c2a02202fd91dd596c411cf977c6060 |
 | Loss | None demonstrated by the cited transactions |
 | Bug class | vuln/input-validation/missing · vuln/logic/missing-validation · vuln/logic/state-update |

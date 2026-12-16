@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Jul 2026 (BNB Chain) |
 | Chain / block | BNB Chain |
 | Vulnerable contract | 0xce01759b… (Finding #2026: ProToken) |
 | Loss | ~605K USDT (~$8.2M cumulative) |

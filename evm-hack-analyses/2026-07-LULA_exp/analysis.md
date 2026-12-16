@@ -1,4 +1,4 @@
-# 2026-07 — LULA: LULA: pre-accumulated reward redeemed against a manipulable pool
+# 2026-07 — LULA: pre-accumulated reward redeemed against a manipulable pool
 
 **Incident summary:** LULA's reward payout redeems a pre-accumulated referral/team reward credit by SELLING the credited LULA into the LULA/USDT pair for USDT at the live spot, with no cap and no TWAP. Weeks earlier the attacker accumulated a large reward credit for free; redeeming it against the pool pays out far more USDT than was ever deposited, draining the pair (~578,295 USDT). In the live tx the attacker also flash-loaned USDT to sweep LULA out of the pair first, maximising the pool deflation and the payout. Every step is a public function driven by attacker-controlled on-chain state - no owner key, no privileged signer. LULA's reward payout redeems a pre-accumulated referral/team reward credit by SELLING the credited LULA into the LULA/USDT pair for USDT at the live spot, with no cap and no TWAP. Weeks earlier the attacker accumulated a large reward credit for free; redeeming it against the pool pays out far more USDT than was ever deposited, draining the pair (~578,295 USDT). In the live tx the attacker also flash-loaned USDT to sweep LULA out of the pair first, maximising the pool deflation and t
 
@@ -6,7 +6,7 @@
 
 | Field | Value |
 |---|---|
-| Date | see registry |
+| Date | Jul 2026 (BNB Chain) |
 | Chain / block | BNB Chain |
 | Vulnerable contract | 0xbd4fd5a3… (Finding #2026: LulaReward) |
 | Loss | ~578,295 USDT |

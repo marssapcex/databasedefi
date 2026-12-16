@@ -1,4 +1,4 @@
-# 2026-11 — Aramid: Aramid — one signed bridge transfer is paid once for every proof carve
+# 2026-11 — Aramid: one signed bridge transfer is paid once for every proof carve
 
 **Incident summary:** claim takes a transfer id, the source transaction, a proof tuple, the chain id, the token, the amount, the recipient, a note, and the validator signatures. The two signatures authenticate the transfer fields and not the proof tuple. The duplicate-claim guard hashes data that includes the decoded proof. A fresh submitter keeps the signed fields and the two signatures, and changes only how the same 78-byte payload is split across the proof tuple. Each split is a new guard key. Each claim still pays 99,800,100 aVOI to the signed recipient. Sixteen splits release 1,596,801,600 aVOI. Submitting the first split again reverts, so the guard is on and is keyed on the proof. The forge test then sells the recipient's aVOI into the Uniswap v3 pool for 3,564.801457 USDC. Offline, from this folder: testExploit asserts the bridge and the recipient both move 1,596,801,600 aVOI, the repeated carve reverts, and the pool swap returns USDC.
 
