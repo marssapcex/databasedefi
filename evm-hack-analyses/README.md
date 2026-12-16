@@ -16,7 +16,7 @@ Each folder corresponds to one hack. Inside each `analysis.md` you will find:
 - a full English rewrite of the content of each article (facts, numbers and addresses kept, wording
   re-written), so the material can be read without following the links.
 
-Batches: **2017–2018** (5 incidents), **2020** (9 incidents), **2021** (37 incidents — complete), **2022** (129 incidents — complete; 133 registry entries, 4 duplicate-entry merges) and **2023** (in progress — 567 incidents added so far).
+Batches: **2017–2018** (5 incidents), **2020** (9 incidents), **2021** (37 incidents — complete), **2022** (129 incidents — complete; 133 registry entries, 4 duplicate-entry merges) and **2023** (in progress — 578 incidents added so far).
 
 ## 2017–2018
 
@@ -794,6 +794,17 @@ Batches: **2017–2018** (5 incidents), **2020** (9 incidents), **2021** (37 inc
 | [`2025-08-d3xai_exp`](2025-08-d3xai_exp/analysis.md) | D3X AI swap desk BSC | Aug 2025, 190 BNB (~135,919 USDT) |
 | [`2025-08-unverified_6f7a_exp`](2025-08-unverified_6f7a_exp/analysis.md) | Unverified 0x6f7a proxy ETH | Aug 2025, 7,630.46 USD reported |
 | [`2025-08-unverified_d132_exp`](2025-08-unverified_d132_exp/analysis.md) | Unverified 0xd132 Polygon swap router | Aug 2025, 3,131.11 DAI |
+| [`2025-09-Kame_exp`](2025-09-Kame_exp/analysis.md) | Kame Aggregator Sei | Sep 2025, ~$1.32M (PoC 18,167.88 USDC) |
+| [`2025-09-NGP_exp`](2025-09-NGP_exp/analysis.md) | NGP Token BSC | Sep 2025, ~493,467 USDT single tx |
+| [`2025-10-BaseSwapCallback_exp`](2025-10-BaseSwapCallback_exp/analysis.md) | BaseSwapCallback Base | ~30 Oct 2025, ~55.51 WETH (~$220K) |
+| [`2025-10-MIMSpell3_exp`](2025-10-MIMSpell3_exp/analysis.md) | MIM Spell MIMSpell3 ETH | 4 Oct 2025, 1,793,766 MIM (~$1.7M) |
+| [`2025-10-SharwaFinance_exp`](2025-10-SharwaFinance_exp/analysis.md) | Sharwa Finance Arbitrum | Oct 2025, ~$146K |
+| [`2025-10-TokenHolder_exp`](2025-10-TokenHolder_exp/analysis.md) | TokenHolder / BorrowerOperationsV6 BSC | Oct 2025, 20 WBNB/call |
+| [`2025-11-BalancerV2_exp`](2025-11-BalancerV2_exp/analysis.md) | Balancer V2 ComposableStablePool ETH | 3 Nov 2025, ~$120M |
+| [`2025-11-DRLVaultV3_exp`](2025-11-DRLVaultV3_exp/analysis.md) | DRLVaultV3 ETH | Nov 2025, ~$100K (100,000 USDC) |
+| [`2025-11-Moonwell_exp`](2025-11-Moonwell_exp/analysis.md) | Moonwell Base | Nov 2025, ~$1M (~$88K single tx) |
+| [`2025-12-RibbonMarginPool_exp`](2025-12-RibbonMarginPool_exp/analysis.md) | Ribbon Finance MarginPool ETH | 14 Dec 2025, ~$2.7M |
+| [`2025-12-yETH_exp`](2025-12-yETH_exp/analysis.md) | yETH weighted stableswap ETH | Dec 2025, ~$9M (2,587 ETH-eq) |
 
 ## Notes
 
