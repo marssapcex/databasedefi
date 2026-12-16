@@ -63,10 +63,8 @@ The hack took advantage of a flaw in the **error-checking code of the protocol's
 
 **Contract vulnerability analysis.** In function `calcMint`, the contract uses the following formula:
 
-```
 _xftmOut = (_fantasmIn * _fantasmPrice * COLLATERAL_RATIO_MAX * (PRECISION - mintingFee))
           / PRECISION / (COLLATERAL_RATIO_MAX - collateralRatio) / PRICE_PRECISION;
-```
 
 Due to the **decimal error**, the `_xftmOut` is **bigger than it is supposed to be**.
 

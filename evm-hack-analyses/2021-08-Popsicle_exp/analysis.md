@@ -41,9 +41,7 @@ In `collectFees`, `token0Reward` and `token1Reward` (the rewards for the LP toke
 
 `_fee0Earned` and `_fee1Earned` share the same logic:
 
-```
 user.token0Rewards += PLP.balanceOf(account) * (fee0PerShare - user.token0PerSharePaid) / 1e18
-```
 
 The calculation is **incremental**: even if the user does NOT hold PLP tokens, the calculated reward remains the value stored in `token0Rewards`. Hence two observations:
 

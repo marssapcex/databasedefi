@@ -54,12 +54,10 @@ Tracing through bloxy.info: the attacker first exchanged some imBTC to Uniswap v
 
 `ethToTokenSwapInput()` calls `ethToTokenInput()`, which first obtains the amount of tokens exchanged via `getInputPrice`, then sends the ETH to the user via `send`, and finally transfers tokens into the contract via `transferFrom`. In `getInputPrice`:
 
-```
 input_amount_with_fee = input_amount * 997
 numerator   = input_amount_with_fee * output_reserve
 denominator = (input_reserve * 1000) + input_amount_with_fee
 return numerator / denominator
-```
 
 In a normal imBTC→ETH exchange the imBTC reserve that acts as the denominator grows after the exchange, and the ETH reserve (which acts as the numerator) shrinks.
 

@@ -27,13 +27,11 @@
 
 The **"two-contract" implementation of TUSD** was already in place when the Compound TUSD market was inaugurated. Because the cToken contract template can only hold one underlying token, the TUSD team configured the template to interact with the **newer TUSD contract implementation**. Unfortunately, this created a **double-entry point through two different token addresses**, which allowed an attacker to **sweep *all* TUSD tokens in** the cTUSD contract into the Timelock — **not just stray tokens**. This behavior could be triggered by anyone by calling:
 
-```solidity
 function sweepToken(EIP20NonStandardInterface token) override external {
     require(address(token) != underlying, "CErc20::sweepToken: can not sweep underlying token");
     uint256 balance = token.balanceOf(address(this));
     token.transfer(admin, balance);
 }
-```
 
 The behavior described above has implications for the redemption of TUSD deposited with Compound. Compound's underlying token/cToken exchange rate is calculated based, in part, on the amount of underlying tokens available to be borrowed. **If all of a market's underlying tokens are swept, the interest rate on positions opened before the exploit decreases** — and has the potential to drop below zero. To take advantage of this phenomenon, an attacker would call `sweepToken` and then **deposit a large amount of TUSD**. It would be possible to return the swept tokens to the cTUSD contract, but **deposits made before that could be done would cause irreparable damage.**
 

@@ -132,14 +132,12 @@ LP-token rewards from pools are periodically deposited to the SushiMaker (`0xe11
 
 `_convertStep` handles a series of cases: `token0 == token1`, `token0 == sushi`, `token1 == sushi`, `token0 == weth`, `token1 == weth`, and finally the generic `else` (e.g. MIC–USDT), which reads `bridge0 = bridgeFor(token0)` and `bridge1 = bridgeFor(token1)`. The vulnerability arises precisely in that final `else`: `bridgeFor` looks the token up in `mapping(address => address) internal _bridges;` and, if nothing is found, returns `weth`:
 
-```solidity
 function bridgeFor(address token) public view returns (address bridge) {
     bridge = _bridges[token];
     if (bridge == address(0)) {
         bridge = weth;
     }
 }
-```
 
 Neither bridge equals the other token, so the final `else` calls `_convertStep` again with two `_swap` calls; for `digg/wbtc` that is `_swap(digg, weth, amount0, address(this))` and `_swap(wbtc, weth, amount1, address(this))`. And that is where the opportunity appears, because `_swap` first looks for a matching pair and reverts if there is none: it reads `IUniswapV2Pair pair = IUniswapV2Pair(factory.getPair(fromToken, toToken));` followed by `require(address(pair) != address(0), "SushiMaker: Cannot convert");`.
 
@@ -155,7 +153,6 @@ The key was to create the `digg/weth` pool with low liquidity. In transaction `0
 
 What happens when a large amount of DIGG is sold into the pool from the WBTC/DIGG LP rewards (numbers from transaction `0x747088ed3054d66fbd2c2ec6f6e0b077e71c3155dab0d56ccea2b5841903738f`):
 
-```
 digg to sell   = 1.140602218
 digg in pool   = 0.00017211
 digg total     = 1.140774328        (new balance of digg in the pool)
@@ -163,11 +160,9 @@ weth required  = k / digg total = 0.00000000150871207
 weth in pool   = 0.001
 weth to remain = 0.00000000150871207
 weth sold out  = 0.00099999849      (weth the digg seller receives)
-```
 
 The successful `convert` dumped 1.14 DIGG (worth close to 2.8 WBTC at the time) into the thin WETH/DIGG pool and received **0.00099999849 WETH** of rewards to hand to stakers. The exploiter then sold **0.001 WETH** into the pool and extracted the 1.14 DIGG:
 
-```
 weth to sell   = 0.001
 weth in pool   = 0.00000000150871207
 weth total     = 0.00100000150871207
@@ -175,7 +170,6 @@ digg required  = k / weth total = 0.00001721097
 digg in pool   = 1.140774328
 digg to remain = 0.00001721097
 digg sold out  = 1.14075711703       (digg the weth seller receives)
-```
 
 That DIGG was then **sold for over 64 ETH** in transaction `0xba833487c09f934c7ed77ad415ff4f322d470a1fa508120aacea8a8f0bb656a9`.
 

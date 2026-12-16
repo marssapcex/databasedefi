@@ -35,11 +35,9 @@ PeckShield's reading of the pair contract's `swap()` check: in Uniswap V2 the in
 
 ### Registry source detail — the buggy code (from the extracted `NimbusPair.sol`)
 
-```solidity
 uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(15));
 uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(15));
 require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'Nimbus: K');
-```
 
 Since `balanceAdjusted × balanceAdjusted` is scaled by `10000² = 10⁸` and the invariant threshold by `1000² = 10⁶`, the check reduces to `balance0·balance1 ≥ reserve0·reserve1 / 100`. A flash-swap caller can therefore legitimately extract up to ~99% of a reserve and return ~10%, which is exactly the ratio the PoC executes: it asks for 99% of the pool's USDT (81.78 USDT), repays `amount0Out / 10` (8.18 USDT) inside the `NimbusCall` callback, and nets 73.60 USDT with the broken check passing at ~10.9× headroom (the correct invariant would have reverted by a factor of ~9). The pair also routes a small referral fee (`amountIn × 3 / 1994`) to the factory's `nimbusReferralProgram`; `mint`, `burn`, `swap`, `skim`, `sync` and the `lock` modifier are otherwise standard Uniswap V2.
 

@@ -2,14 +2,12 @@
 
 **Incident summary:** **QIXI** is a BSC token — `0x65F11B2de17c4af7A8f70858D6CcB63AAC215697` (Solidity v0.4.25, optimizer 200 runs) — traded in the **QIXI/WBNB PancakeSwap pair** `0x88fF4f62A75733C0f5afe58672121568a680DE84`. Its transfer primitive **`_basicTransfer`** is written in the pre-0.8 unchecked style and **never verifies that the sender has enough balance**:
 
-```solidity
 function _basicTransfer(address sender, address recipient, uint256 value) internal returns (bool) {
     balanceOf[sender] -= value;      // no require(balanceOf[sender] >= value)
     balanceOf[recipient] += value;
     emit Transfer(sender, recipient, value);
     return true;
 }
-```
 
 In Solidity 0.4, `balanceOf[sender] -= value` **wraps around** when `value > balanceOf[sender]`: the sender's balance becomes `2^256 − (value − balance)`, and the recipient receives the full `value`. On **~August 2022** (fork block **20,120,884**; tx `0x16be4fe1c8fcab578fcb999cbc40885ba0d4ba9f3782a67bd215fb56dc579062`) the attacker combined this with a **PancakeSwap flash swap from the QIXI/WBNB pair**:
 1. flash-borrowed (swapped out) nearly the **pool's whole WBNB** from the QIXI/WBNB pair, triggering the swap callback;
@@ -44,14 +42,12 @@ The registry's bug class: **"mintable / fee-skimming token used to repay a Unisw
 
 In English: below Solidity 0.8 there is no overflow/underflow check. The QIXI token underflows: `_basicTransfer` **does not check the sender's wallet balance**, so any call to transfer the token can underflow to obtain a huge amount of QIXI. The attacker **flash-loans (swaps out) the BNB from the QIXI–BNB LP pool**, and in the **flash-loan callback** transfers QIXI tokens to the LP pool — satisfying the `k` value check — **without having to repay the BNB**:
 
-```solidity
 function _basicTransfer(address sender, address recipient, uint256 value) internal returns (bool) {
     balanceOf[sender] -= value;
     balanceOf[recipient] += value;
     emit Transfer(sender, recipient, value);
     return true;
 }
-```
 
 Run: `forge test --contracts "./src/QIXI-exp.sol" -vvv`. **Profit: ~6 WBNB.** Attack tx: `0x16be4fe1c8fcab578fcb999cbc40885ba0d4ba9f3782a67bd215fb56dc579062`.
 

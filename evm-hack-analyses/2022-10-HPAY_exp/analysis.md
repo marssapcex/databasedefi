@@ -2,12 +2,10 @@
 
 **Incident summary:** The **HPAY "bonus" staking contract** `MintableAutoCompundRelockBonus` — proxy `0xF8bC1434f3C5a7af0BE18c00C675F7B034a002F0`, impl `0xE9bc03Ef08E991a99F1bd095a8590499931DcC30` (Solidity v0.8.9, optimizer 1 run) — exposes a **public, completely unauthenticated setter**:
 
-```solidity
 function setToken(address _addr) public {        // no onlyRole / onlyOwner
     configuration.stakingToken = ERC20(_addr);
     configuration.rewardsToken = ERC20(_addr);
 }
-```
 
 `stakingToken` is what the contract pulls in on `stake()` and pays back on `withdraw()`. The pool's *internal accounting* (`_balances`, `_totalSupply`) is a single **token-agnostic** set of numbers that just counts units. So on **~17 October 2022** (BSC, fork block **22,280,853**; EOA `0xaB74FBd735Cd2ED826b64e0F850a890930A91094`, contracts `0xe3eA6e35A6F88DB9d342352B056139803A94b586` and `0x10FC0476a67c84D8b8ddb143a0fE9eE207b71d2C`):
 1. **`setToken(SHIT)`** — point the pool at a freshly-minted worthless ERC20;

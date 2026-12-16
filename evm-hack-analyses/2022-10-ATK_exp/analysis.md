@@ -2,14 +2,12 @@
 
 **Incident summary:** **ATK** ("Journey of Awakening", `0x9cB928Bf50ED220aC8f703bce35BE5ce7F56C99c`, Solidity v0.8.7, optimizer 200 runs) is a BSC fee-on-transfer / dividend token that exposes an on-chain "price" helper used by the protocol's reward/claim logic:
 
-```solidity
 function getPrice() public view returns(uint256){
     uint256 UDAmount   = balanceOf(_uniswapV2Pair);       // ATK held by the pair
     uint256 USDTAmount = USDT.balanceOf(_uniswapV2Pair);  // BUSDT held by the pair
     UDPrice = UDAmount.mul(10**18).div(USDTAmount);       // ATK_reserve * 1e18 / BUSDT_reserve
     return UDPrice;
 }
-```
 
 This is a **raw spot-price read of the AMM reserves** — exactly the value an attacker can move at will inside one transaction. The reward/dividend contract (`0x96bF2E6CC029363B57Ffa5984b943f825D333614`, closed source, holding 83.27M ATK) consumes `getPrice()` / `getEqUSDT()` to size payouts. On **12 October 2022** (BSC block **22,102,838**, tx `0xb181e88e6b37ee9986f2a57aefb94779402fdb928654aa7c1dda5138b90d0e14`) the attacker (`0x3DF6cd58716d22855aFb3B828F82F10708AfbB4f`, contract `0xD7ba198ce82f4c46AD8F6148CCFDB41866750231`):
 1. **flash-borrows** all but 3 BUSDT out of the ATK/BUSDT pair `0xd228fAee4f73a73fcC73B6d9a1BD25EE1D6ee611` via a PancakeSwap flash swap — the pair's BUSDT balance drops **131,002 → 3 BUSDT**;

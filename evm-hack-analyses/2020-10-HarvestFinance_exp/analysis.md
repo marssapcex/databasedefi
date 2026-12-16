@@ -94,9 +94,7 @@ On 26 October 2020, per information from SlowMist Zone, the Harvest Finance proj
 3. The attacker first used Curve's `exchange_underlying` function to change USDT into USDC. At that time the `investedUnderlyingBalance` in the Curve yUSDC pool becomes correspondingly smaller.
 4. The attacker then deposited a huge amount of USDC into the vault through Harvest's deposit. When depositing, the vault mints fUSDC, computed as
 
-   ```
    amount.mul(totalSupply()).div(underlyingBalanceWithInvestment())
-   ```
 
    The `underlyingBalanceWithInvestment` part takes the value of `investedUnderlyingBalance` from Curve, so the change in Curve's `investedUnderlyingBalance` causes the vault to mint more fUSDC.
 5. The attacker then used Curve to change USDC back into USDT, bringing the unbalanced price back to normal.
@@ -125,7 +123,6 @@ At around 19:00 UTC the same day a post-mortem was posted on Medium. All WETH, U
 
 Tudor Gheorghiu's post quotes the Harvest vault/strategy code path that made the attack possible:
 
-```solidity
 uint256 toMint = amount.mul(totalSupply()).div(underlyingBalanceWithInvestment());
 _mint(beneficiary, toMint);
 
@@ -145,7 +142,6 @@ function underlyingValueFromYCrv(uint256 ycrvBalance) public view returns (uint2
 function yCrvToUnderlying(uint256 _token_amount, uint256 i) public view returns (uint256) {
     return zap.calc_withdraw_one_coin(_token_amount, int128(i));
 }
-```
 
 The author's point: the last line `return zap.calc_withdraw_one_coin(_token_amount, int128(i));` is the "$24,000,000 line" — the *virtual price* should have been used instead. The contract calculates the value of its yCRV tokens in terms of its underlying asset (USDC) using the exact market price; when USDC has a higher value in the Y pool (because of the huge buy), `yCrvToUnderlying()` is lower → `underlyingValueFromYCrv()` is lower → `ycrvValue` is lower → `investedUnderlyingBalance()` is lower → `underlyingBalanceWithInvestment()` is lower → `toMint` is higher, so more shares are minted.
 

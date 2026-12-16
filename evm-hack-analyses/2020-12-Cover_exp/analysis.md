@@ -146,12 +146,10 @@ The registry entry `2020-12-Cover_exp` reproduces the exploit on a mainnet fork 
 - `deposit(BPT, 15255.552810089260015361e18)` triggers `updatePool()`, which computes `coverRewards / lpTotal` with `lpTotal = 1`, pushing `accRewardsPerToken` to **2,642,721,455,708,858,231,723,817,130** (a ~7.84e17× jump). The same call sets `miner.rewardWriteoff = 51,403,402,065,939,829,310` — computed from the stale memory `pool` (old acc ≈ 3.37e9), not from the value `updatePool` just wrote.
 - `claimRewards(BPT)` runs `updatePool` once more (acc → `2,642,721,455,708,858,231,723,990,360`) and computes
 
-  ```
   minted = miner.amount × acc_new / CAL_MULTIPLIER − rewardWriteoff
          = 15255552810089260015361 × 2642721455708858231723990360 / 1e12
            − 51403402065939829310
          = 40,316,176,729,922,452,045.196… COVER
-  ```
 
   matching the mint figure cited in the registry write-up (and close to the 40,796,131,214,802,500,000.212114436030863813 minted by Grap Finance's claim in the live incident, which differed because the pool state at that block was slightly different).
 - Had `deposit()` re-read the pool from storage after `updatePool`, the writeoff would have been `amount × acc_new / CAL ≈ 4.03e19`, exactly cancelling the claim and yielding zero pending rewards.

@@ -53,7 +53,6 @@ In an interesting turn of events, SpankChain was able to contact the hacker and 
 
 The attacker used a reentrant call to `LCOpenTimeout` to drain funds. `LCOpenTimeout` lets a user exit a channel if the hub does not automatically join it: after the timeout period set when calling `openChannel`, the user can call `LCOpenTimeout`, which transfers the user's ETH and tokens back. The exploited code:
 
-```solidity
 function LCOpenTimeout(bytes32 _lcID) public {
   require(msg.sender == Channels[_lcID].partyAddresses[0], "Sender not part of party");
   require(Channels[_lcID].isOpen == false, "Channel is joined");
@@ -68,11 +67,9 @@ function LCOpenTimeout(bytes32 _lcID) public {
   // only safe to delete since no action was taken on this channel
   delete Channels[_lcID];
 }
-```
 
 `LCOpenTimeout` calls the ERC20 `transfer` function of the token the channel was opened with, and the channel state is only deleted **after** that `transfer` is called. `createChannel()` takes a `channelID`, `partyI` (hub address), initial ETH/ERC20 balances, a `confirmTime` and a token contract address:
 
-```solidity
 function createChannel(
   bytes32 _lcID,
   address _partyI,
@@ -100,7 +97,6 @@ function createChannel(
   Channels[_lcID].initialDeposit = _balances;
   emit DidLCOpen(_lcID, msg.sender, _partyI, _balances[0], _token, _balances[1], Channels[_lcID].LCopenTimeout);
 }
-```
 
 The attacker created a new channel with their own ERC20 contract and a `confirmTime` of 0, allowing them to create the channel and call timeout atomically, ensuring the hub could not join before the hack executed. The attacker's token had a malicious `transfer` function that also called `LCOpenTimeout` with the same parameters. Because channel state was not deleted until *after* the ERC20 and ETH transfers, a recursive `LCOpenTimeout` would use the same channel state, so `LCOpenTimeout` could be called repeatedly, draining the same ETH value each time.
 

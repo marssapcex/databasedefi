@@ -30,15 +30,11 @@
 
 DPC ships a "stake LP, earn an airdrop quota over time" mechanism. The accrued quota is computed by `getClaimQuota()` as:
 
-```
 ClaimQuota = (now - QuotastartTime) * secondQuota   +   oldClaimQuota[addr]
-```
 
 i.e. *time-since-last-checkpoint × rate*, **plus a carried-over balance** `oldClaimQuota`. Both `stakeLp()` and `claimStakeLp()` "checkpoint" the user by doing `oldClaimQuota[_from] += getClaimQuota(_from)`. Because `getClaimQuota()` **already includes `oldClaimQuota[addr]` in its return value**, this update reads `oldClaimQuota += (timeComponent + oldClaimQuota)`. After the first checkpoint sets the time anchor to "now" (time component → 0 on the next call), every subsequent `claimStakeLp()` collapses to:
 
-```
 oldClaimQuota := oldClaimQuota + oldClaimQuota   // DOUBLES
-```
 
 `claimStakeLp` is permissionless, has no per-block / per-day rate limit, and the caller may unstake **1 wei of LP at a time** — so the attacker calls it in a tight loop, doubling the quota on every iteration. Nine calls turn a legitimate 24-hour accrual of **1.09 DPC** into **279.77 DPC (`= 2⁸ × 1.09`)**, all of which `claimDpcAirdrop()` then mints from the contract's reserve straight to the attacker — who sells it for BNB.
 

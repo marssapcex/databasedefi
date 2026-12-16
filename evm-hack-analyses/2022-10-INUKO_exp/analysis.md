@@ -2,9 +2,7 @@
 
 **Incident summary:** The **`Bond`** contract (`0x09beDDae85a9b5Ada57a5bd7979bb7b3dd08B538`, Solidity v0.8.11, optimizer off; header warns "this contract has not been independently tested or audited") of the **SIG / Inuko** bond program lets users lock **INUKO/USDT LP tokens** and receive a "SIG" reward paid in **INUKO** (`0xEa51801b8F5B88543DdaD3D1727400c15b209D8f`, v0.8.7), sized on-chain from the **current spot value** of the deposited LP. The valuation chain `buyBond → LpToSig → LpToToken` prices an LP token as:
 
-```
 LpToToken = balanceOf(otherToken, pair) * 2 * lpAmount / pair.totalSupply()
-```
 
 It reads the pair's **live `balanceOf`** for the non-INUKO side (USDT), **not** the synced `getReserves()` — so an attacker can simply transfer USDT **directly into the pair** (no LP minted, no `sync()`), and every LP instantly appears far more valuable; because no LP is minted, `totalSupply()` doesn't move and the inflation lands entirely on the attacker's small LP position.
 

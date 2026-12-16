@@ -2,10 +2,8 @@
 
 **Incident summary:** **`Dexible`** proxy `0xDE62E1b0edAa55aAc5ffBE21984D321706418024` (logic impl `0x33e690aEa97E4Ef25F0d140F1bf044d663091DAf`, Solidity v0.8.17, optimizer 100 runs) is an off-chain-relayed DEX aggregator: a trader signs an order, a **permissioned relayer** submits it via `swap()` (`onlyRelay`). But `SwapHandler.fill` loops over `RouterRequest` hops and does
 
-```solidity
 safeApprove(rr.spender, rr.routeAmount.amount);
 (bool s, ) = rr.router.call(rr.routerData);   // arbitrary target, arbitrary calldata
-```
 
 with **zero validation** on `rr.router` or `rr.routerData` — the NatSpec's "Only approved router addresses will execute successfully" is aspirational; no modifier enforces it. And **`selfSwap` is `external notPaused` with no relayer/allowlist gate** — anyone can call it directly, unlike `swap()`. Dexible holds each trader's `approve(Dexible, …)`, so the attacker submits a `selfSwap` whose single route points `router` at the **TRU token itself** (`0x4C19596f…`) with `routerData = transferFrom(victim, attacker, amount)`.
 

@@ -32,20 +32,16 @@ PeckShield flagged on **5 February 2022** that the token **TecraSpace (TCR)** ha
 
 This is a public write-up of the **same bug class** ("burnt REKT"). Almost all USDC liquidity in the REKT/USDC Uniswap pool can be stolen due to an **authorization issue with `burnFrom()`** on the REKT token. Currently REKT and USDC are fairly priced in the pool: if there were suddenly very little REKT in the pool but the same amount of USDC, then very little REKT would buy a lot of USDC. The `burnFrom()` function in the token contract has a bug in the `_allowances` check — the sender and from arguments are in the incorrect order:
 
-```solidity
 function burnFrom(address from, uint256 amount) external {
     require(_allowances[msg.sender][from] >= amount);
     require(_balances[from] >= amount);
     _approve(msg.sender, from, _allowances[msg.sender][from] - amount);
     _burn(from, amount);
 }
-```
 
 You will notice that the `from` mapping key is in a different place when compared with the correct check used by `transferFrom()`:
 
-```solidity
 require(_allowances[from][spender] >= amount);
-```
 
 Because the parameters are switched, anyone can burn another address's tokens by allowing that address to spend their tokens. This lets the attacker burn almost all REKT tokens from the Uniswap pool and then swap for almost all the USDC in the pool. The PoC (Brownie):
 1. `rekt.approve(rekt_usdc_pool, 1e70)` — anyone can approve the victim pool; the buggy mapping then reads it as the pool's allowance to the attacker.

@@ -50,20 +50,16 @@ Every ERC20 token has a `transferFrom()` function responsible for transferring t
 2. Immediately `_internalTransferFrom` was called with the same arguments.
 3. The following lines of code are at fault:
 
-```solidity
 uint256 _balancesFrom = balances[_from];
 uint256 _balancesTo = balances[_to];
-```
 
 At this point, having `_from` and `_to` the same address results in `_balancesFrom` and `_balancesTo` being equal. Then:
 
-```solidity
 uint256 _balancesFromNew = _balancesFrom.sub(_value, "16");
 balances[_from] = _balancesFromNew;
 
 uint256 _balancesToNew = _balancesTo.add(_value);
 balances[_to] = _balancesToNew;
-```
 
 The above decreases the balance of `_balancesFrom` and increases the balance of `_balancesTo` — and last, and most importantly, stores `_balancesFromNew` and `_balancesToNew`. The user was effectively able to increase their balance artificially.
 
@@ -141,12 +137,10 @@ The iToken smart contract is an interest-accumulating ERC20 token used as part o
 
 The vulnerability was in the token's `transferFrom`, used to transfer tokens between users. The transfer logic was implemented as:
 
-```solidity
 uint256 balanceFrom = balances[from];
 uint256 balanceTo   = balances[to];
 balances[from] = balanceFrom.sub(amount);
 balances[to]   = balanceTo.add(amount);
-```
 
 This logic would have been safe had lines 2 and 3 been swapped. To see where it goes wrong, consider the case where `from = to`: the transferred amount is subtracted from the sender's balance in line 3, but in line 4 the **original** balance of the sender is used to add the transferred amount to the sender's balance — the sender ends up gaining tokens through the self-transfer.
 
@@ -156,9 +150,7 @@ This bug could be found with the PBT framework by writing a test checking that t
 
 In ConCert such a property defines `msg_is_not_mint_or_burn` (matching `mint _` and `burn _` to `false`, otherwise `true`), and `sum_balances_unchanged`, which computes the sum of `balances` before and after a successful call and checks equality (returning true if the call made no change). Running
 
-```
 QuickChick ({{msg_is_not_mint_or_burn}} iTokenContract {{sum_balances_unchanged}})
-```
 
 indeed yields a **minimal counterexample showing that self-transfers violate the property**.
 

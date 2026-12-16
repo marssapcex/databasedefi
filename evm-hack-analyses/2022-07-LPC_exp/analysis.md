@@ -2,10 +2,8 @@
 
 **Incident summary:** **LPC** (`0x1E813fA05739Bf145c1F182CB950dA7af046778d`, Solidity ^0.8.0) is a **fee-on-transfer "social/referral" token** on BSC: on each non-whitelisted transfer, `_calcTransferFees` splits the amount into five buckets — burn 2.0%, feeTo 1.5%, holders dividend 2.0%, referrer 1.5%, referrer's referrer 1.0% (**8% total**; rates set by `setFeeRates(2e7, 15e6, 2e7, 15e6, 1e7, 21_000_000e18)`). Its **`_transfer`** function reads the **sender's and recipient's balances into separate local variables** and writes them back to storage in two separate statements:
 
-```solidity
 _balances[sender]    = senderBalance.sub(amount);              // write 1: debit
 _balances[recipient] = recipientBalance.add(recipientAmount);  // write 2: credit
-```
 
 When **`sender == recipient`** both refer to the **same storage slot**, and both local variables were snapshotted *before* either write — so the second write (`balance + recipientAmount`) **silently clobbers the first** (`balance − amount`): the intended debit never persists. The net effect of a self-transfer of `amount` is `new balance = old + recipientAmount ≈ old + 0.92 × amount` instead of flat. On **24 July 2022** (fork block **19,852,596**; tx `0x0e970ed84424d8ea51f6460ce6105ab68441d4450a80bc8d749fdf01e504ed8c`) the attacker (`0xd9936EA91a461aA4B727a7e3661bcD6cD257481c`, contract `0xcfb7909b7eb27b71fdc482a2883049351a1749d7`) turned this into a money printer:
 1. **flash-borrowed essentially the entire LPC reserve** of the **PancakeSwap LPC/USDT pair** (`0x2ecD8Ce228D534D8740617673F31b7541f6A0099`, ≈1,353,900 LPC after the pair's own transfer fees) via `pair.swap(...)`;
@@ -38,16 +36,12 @@ The attacker being a **contract** matters: LPC treats contracts as non-reward-ho
 
 `LPC._transfer` reads the sender's and recipient's balances into **separate local variables**, then writes them back to storage in two separate statements (`LPC.sol:1235-1236`):
 
-```solidity
 _balances[sender]    = senderBalance.sub(amount);             // write 1: debit
 _balances[recipient] = recipientBalance.add(recipientAmount); // write 2: credit
-```
 
 When `sender == recipient`, both refer to **the same storage slot**, and both `senderBalance` and `recipientBalance` were snapshotted from that slot *before* either write. The second write (`balance + recipientAmount`) silently clobbers the first (`balance − amount`). The intended debit **never persists**. Net effect of a self-transfer of `amount`:
 
-```
 new balance = old balance + recipientAmount   (≈ old balance + 0.92·amount)
-```
 
 instead of staying flat. The attacker turned this into a money printer:
 

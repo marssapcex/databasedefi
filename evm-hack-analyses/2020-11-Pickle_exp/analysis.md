@@ -41,7 +41,6 @@ Pickle Jars are forked versions of Yearn Vaults v1 with modifications. The Jars 
 
 Pickle ControllerV4's `swapExactJarForJar()` function can be used to drain non-Jar tokens from Strategies or tokens that end up in the Controller:
 
-```solidity
 // Function to swap between jars
 function swapExactJarForJar(
     address _fromJar, // From which Jar
@@ -51,36 +50,29 @@ function swapExactJarForJar(
     address payable[] calldata _targets,
     bytes[] calldata _data
 ) external returns (uint256)
-```
 
 An attacker can craft an **EvilJar** contract with part of the exploit payload, plus a **FakeUnderlying** contract holding another part. EvilJar is passed as both `_fromJar` and `_toJar`. Since the Controller doesn't verify whether a Jar contract is legit, it is enough to implement `token`, `getRatio`, `decimals`, `transfer`, `transferFrom`, `approve`, `allowance`, `balanceOf`, `withdraw` and `deposit` to make it work as a Jar. The `deposit()` function holds the payload and transfers the tokens from the Controller to the attacker:
 
-```python
 @external
 def deposit(amt: uint256):  # payload
     self.token.transferFrom(msg.sender, self.owner, amt)
-```
 
 It is called here, with `_toJar` being the EvilJar and `_toBal` being the token balance in the Controller:
 
-```solidity
 // Deposit into new Jar
 uint256 _toBal = IERC20(_toJarToken).balanceOf(address(this));
 IERC20(_toJarToken).safeApprove(_toJar, 0);
 IERC20(_toJarToken).safeApprove(_toJar, _toBal);
 IJar(_toJar).deposit(_toBal);  // call to EvilJar
-```
 
 This makes it possible to drain funds from the Controller. For that to have effect there must be funds there to drain.
 
 A user can provide a list of arbitrary `_targets` and `_data`. Each target must be marked as `approvedJarConverter`:
 
-```solidity
 for (uint256 i = 0; i < _targets.length; i++) {
     require(_targets[i] != address(0), "!converter");
     require(approvedJarConverters[_targets[i]], "!converter");
 }
-```
 
 At the time of writing there are two Jar Converters approved:
 
@@ -91,7 +83,6 @@ After withdrawing funds from the fabricated EvilJar, the controller **delegate c
 
 `CurveProxyLogic` has the following function that can be used to inject an arbitrary call:
 
-```solidity
 function add_liquidity(
     address curve,
     bytes4 curveFunctionSig,
@@ -110,16 +101,13 @@ function add_liquidity(
     ...
     (bool success, ) = curve.call(callData);
 }
-```
 
 By supplying a target address as `curve`, a function 4-byte identifier as `curveFunctionSig` and **FakeUnderlying** as `underlying`, an attacker can make the Controller call a function in the target Strategy, with the limitation that the function requires zero or one argument. FakeUnderlying needs to implement `balanceOf`, `allowance` and `approve`; the exploit payload goes in `balanceOf`, which sets the first argument of the function to be called:
 
-```python
 @view
 @external
 def balanceOf(src: address) -> (address):
     return self.target
-```
 
 In this case, calling `Strategy.withdraw(address)` seizes dust that is sent to the Controller. As a preventive measure, the function disallows withdrawing the `want` token (the deposit token of the Jar). So for the pDAI Jar it would not allow stealing DAI this way. However, the pDAI Jar's Strategy holds cDAI — a tokenized Compound deposit — and incorrectly considers that to be dust.
 
@@ -151,12 +139,10 @@ The first part of mitigating the problem was to prevent further deposits into th
 
 The logic that allows arbitrary code injection is in `CurveProxyLogic`, a Converter approved for use within the Controller. To revoke this Converter, this function in the Controller must be called:
 
-```solidity
 function revokeJarConverter(address _converter) public {
     require(msg.sender == governance, "!governance");
     approvedJarConverters[_converter] = false;
 }
-```
 
 At the time the `governance` role was set to a 12-hour Timelock, so it was decided to set the governance multisig address as the new `governance` role so the Pickle Finance team could invoke the function without waiting for a Timelock. The transaction was queued (`0x605d50b0cd8b43f799f0fc7b4d5128ce480223cdf004bd46e5beebf39dac5dff`) and executed (`0xe3e89ac4eed9d3d5dd43dfa97cf53aa0c32d13844ccf746f00eb263e4e05345a`) by **2020-11-22 03:15 PM (UTC)**, granting the team the ability to revoke `CurveProxyLogic` by calling `revokeJarConverter()` (tx `0x718495b34b1fa33945aea2c694568f099b84198be9490386c36cd456be3539f8`).
 

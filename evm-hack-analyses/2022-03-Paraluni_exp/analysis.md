@@ -36,7 +36,6 @@ The **`depositByAddLiquidity`** function within the MasterChef contract **does n
 
 **Steps:** (1) create a malicious token that spoofs allowances/balances and implements a reentrant call while `transferFrom` is called; (2) send stablecoins to drain to the malicious token contract (here USDT and BUSD); (3) deposit into Paraluni using the malicious token as if it were a regular admitted token.
 
-```solidity
 function depositByAddLiquidity(uint256 _pid, address[2] memory _tokens, uint256[2] memory _amounts) external {
     require(_amounts[0] > 0 && _amounts[1] > 0, "!0");
     address[2] memory tokens; uint256[2] memory amounts;
@@ -51,7 +50,6 @@ function depositByAddLiquidityInternal(address _user, uint256 _pid, address[2] m
     uint liquidity = addLiquidityInternal(address(pool.lpToken), _user, _tokens, _amounts);
     _deposit(_pid, liquidity, _user);
 }
-```
 
 1. The deposit flow **does not ensure the token addresses provided match the addresses of the pools called** (`_pid`).
 2. The liquidity and internal balances (`vars`) are **updated after adding liquidity** inside `addLiquidityInternal()`.

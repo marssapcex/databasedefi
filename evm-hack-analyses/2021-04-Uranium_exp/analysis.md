@@ -56,19 +56,15 @@ The deployed Uniswap V2 code is one of the most battle-tested contracts in Ether
 
 Uniswap V2's check (Snippet 1):
 
-```solidity
 uint balance0Adjusted = balance0.mul(1000).sub(amount0In.mul(3));
 uint balance1Adjusted = balance1.mul(1000).sub(amount1In.mul(3));
 require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UniswapV2: K');
-```
 
 Uranium's check (Snippet 2):
 
-```solidity
 uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(16));
 uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(16));
 require(balance0Adjusted.mul(balance1Adjusted) >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'UraniumSwap: K');
-```
 
 In the original code a magic value of **1000** scales both the fee-adjusted balances and the enforcement of `K`, so every term in the check is scaled by the same factor. In Uranium's implementation the magic value for the fee calculation is **10000** instead of 1000 — which by itself is not an issue — but the `require` that follows **did not adopt the new value and still uses 1000**. Consequently the `K` after a swap is guaranteed to be **100 times larger** than the `K` before the swap even when no token balances change. A bad actor can therefore swap a minimal amount of one token for more of the other than the algorithm would have allowed under a correct implementation — in this case draining the pair's liquidity.
 
@@ -80,7 +76,6 @@ The stages: 1) send BNB to the attack contract; 2) wrap BNB; 3) send some WBNB t
 
 The core helper:
 
-```solidity
 function takeFunds(address token0, address token1, uint amount) internal {
     IUniswapV2Factory factory = IUniswapV2Factory(uraniumFactory); // 0xA943eA143cd7E79806d670f4a7cf08F8922a454F
     IUniswapV2Pair pair = IUniswapV2Pair(factory.getPair(address(token1), address(token0)));
@@ -93,7 +88,6 @@ function takeFunds(address token0, address token1, uint amount) internal {
         new bytes(0)
     );
 }
-```
 
 The function takes a deposit token, a token to steal and an amount; it looks up the pair via the factory, transfers the input, computes **99% of the pair's balance of the output token**, and calls `swap()`. Because the input has already been sent, the `X` balance is amplified, letting the call pass the broken `K` invariant; without sending anything the call may fail. `startAttack()` then runs `wrap(); takeFunds(wbnb, busd, 1 ether); takeFunds(busd, wbnb, 1 ether);` — from the article: after the first call the contract has **$8m in BUSD**, and after the second another **$8m in BNB**, "over $16m in illicit profit" from that pair, in under 50 lines of Solidity. The conclusion: the exploit shows how valuable a single check is, and how devastating a single line is if implemented incorrectly; the reader is invited to extend the PoC to all pairs.
 

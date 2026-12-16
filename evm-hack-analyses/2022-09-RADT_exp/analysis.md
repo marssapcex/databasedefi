@@ -40,14 +40,12 @@ Steps: flash-borrow **200,000 USDT** from the fee-free DODO DPP pool; buy 1,000 
 
 **Background.** `TWN` is a minimal ERC-20 with one unusual design choice: it externalises its reflection/reward logic to a separate "WRAP" contract held in a private immutable-ish field `_wrap = IWRAP(0x01112eA0679110cbc0ddeA567b51ec36825aeF9b)`. On every balance movement the token calls into the WRAP:
 
-```solidity
 function transfer(address to, uint256 amount) public returns (bool) {
     address owner = _msgSender();
     _transfer(owner, to, amount);
     _wrap.withdraw(owner, to, amount);   // external reward hook on every transfer
     return true;
 }
-```
 
 ---
 

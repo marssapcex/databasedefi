@@ -38,12 +38,10 @@ The issue originates from a function that `transferFrom()` calls:
 - `_getStandardAmount()` in `SchnoodleV9Base.sol:92` calls →
 - `_getReflectRate()` in `SchnoodleV9Base.sol:97`.
 
-```solidity
 function _getStandardAmount(uint256 reflectedAmount) internal view returns (uint256) {
     // Condition prevents a divide-by-zero error when the total supply is zero
     return reflectedAmount == 0 ? 0 : reflectedAmount / _getReflectRate();
 }
-```
 
 `reflectedAmount` is divided by the return value of `_getReflectRate()`, and this is **integer division** — hence, if `_getReflectRate()` returns a large enough value such that the numerator is smaller, it results in a **0 value**, and this in turn results in **zero allowance being spent on any call to `transferFrom()`**, effectively allowing anyone calling `transferFrom` to spend as much money as they want. The value of the numerator `ERC777Upgradeable._totalSupply` is just **too high compared to the `_totalSupply` variable in the SchnoodleV9Base contract**. This results in a large value for the `reflectedTotalSupply` variable, which is in turn returned by `_getReflectRate()` — the denominator part in the division mentioned above — thereby resulting in the 0 value on integer division.
 

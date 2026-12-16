@@ -149,7 +149,6 @@ Starting at 09:25:54 AM UTC on 4 August 2020, the decentralized insurance produc
 
 **Details.** Opyn allows anyone to **exercise** a vault with adequate underlying assets and oTokens. By burning the oTokens and taking in the underlying assets, the `OptionContracts` pays out collateral assets to the caller of `exercise()`.
 
-```solidity
 function exercise(
     uint256 oTokensToExercise,
     address payable[] memory vaultsToExerciseFrom
@@ -169,7 +168,6 @@ function exercise(
     }
     ...
 }
-```
 
 `exercise()` loops through the given list of vaults, `vaultsToExerciseFrom[]`, until `oTokensToExercise` is consumed, invoking `_exercise()` in each iteration.
 

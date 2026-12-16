@@ -2,13 +2,11 @@
 
 **Incident summary:** **`consumptionReturnPool`** (`0x970A76aEa6a0D531096b566340C0de9B027dd39D`, Solidity v0.6.12+commit.27d51765, optimizer 200) is the "consume-and-earn" cash-back back-end for the **YYDS** token (`0xB19463ad610ea472a886d77a8ca4b983E4fAf245`). Consumers (`withdrawReturnAmountByConsumer`), merchants (`withdrawReturnAmountByMerchant`) and referrers (`withdrawReturnAmountByReferral`) accrue USDT-denominated return amounts; at withdrawal the pool converts USDT→YYDS using **`getPriceOfUSDT()`**, which reads the **instantaneous token balances of the YYDS/USDT PancakeSwap pair** `0xd5cA448b06F8eb5acC6921502e33912FA3D63b12`:
 
-```solidity
 function getPriceOfUSDT() public view returns (uint256 price){
     uint256 balancePath1 = IERC20(usdtAddress()).balanceOf(pair());   // USDT in pair (18 dec)
     uint256 balancePath2 = IERC20(yydsAddress()).balanceOf(pair());   // YYDS in pair (18 dec)
     price = (balancePath1/10**18*10**18) / (balancePath2/10**18);
 }
-```
 
 The payout is `yydsAmount = totalReturnAmount * 1e18 / priceOfUSDT`. Because the price comes straight from the pair's live reserves, it is manipulable inside a single transaction:
 1. take a **flash swap** from the YYDS/USDT pair, borrowing **1,186,470.12 USDT** — almost the whole USDT reserve — leaving only **1 USDT** in the pair;

@@ -4,10 +4,8 @@
 
 Attack (Ethereum mainnet, block **16,157,843**, 11 December 2022, tx `0x313d23bdd9277717e3088f32c976479c09d4b8a94d5d94deb835d157fd0850ce`; attacker EOA `0xb61e7f192a9ad5d11e2452f53d0ddf91b58239dc`, attacker contract `0x0757d02596ef9840048def00eeb8e0f3862cc7ca`; DODO V2 StablePool DSP USDC/USDT `0x3058EF90929cb8180174D74C507176ccA6835D73`, proxy, impl `0xC9f93163c99695c6526b799EbcA2207Fdf7D61aD`): the PoC calls
 
-```solidity
 DODO.flashLoan(0, 16_777_120, MevBot_addr, data);
 // where data = abi.encode(address(this), 16_777_120 * 110 / 100, 0, 0);
-```
 
 - `assetTo = MevBot_addr` ⇒ the 16,777,120 USDT loaned by the DSP is delivered to the **victim bot**;
 - the DSP then invokes `MevBot.DSPFlashLoanCall(...)` with the attacker's `data`;

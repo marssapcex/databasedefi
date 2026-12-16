@@ -61,7 +61,6 @@ The CVE describes an integer overflow in the `transferProxy` function of a Smart
 
 The article shows the `transferProxy` method of the MESH contract. The method already has integer overflow in mind — lines 10 and 11 perform post-update balance checks to detect overflow — but the pre-update balance check on line 4 did not handle addition overflow of `_fee` + `_value`, both directly controlled by user input. With integer overflow each variable can be large enough that their truncated sum becomes small enough to satisfy the check. That was used to exploit the contract at block 5497602 (`0xa850ce29dac8cefd0cf3250486a8080ca32b0a94308b9ac3ac6639140e601344`):
 
-```
 Function: transferProxy(address _from, address _to, uint256 _value, uint256 _fee, uint8 _v, bytes32 _r, bytes32 _s)
 MethodID: 0xeb502d45
 [0]:  00000000000000000000000024e62761adad4e64be580efa6180282004bae866
@@ -71,7 +70,6 @@ MethodID: 0xeb502d45
 [4]:  000000000000000000000000000000000000000000000000000000000000001b
 [5]:  aebbb9bbb393b69eabc44fea38860cf7fbf274d179b37a1d6444569b734f17f3
 [6]:  16565f08cb904fe6c00ff33618acc13ca6bd269150353648851525beb9d048ec
-```
 
 With that input, `_value` is `0x8fff…ffff` and `_fee` is `0x7000…0001`, which sum to 0 in 256-bit unsigned arithmetic.
 
@@ -81,7 +79,6 @@ The CVE describes an integer overflow in the `batchTransfer` function of the Bea
 
 Here the overflow is a multiplication on line 3: with a large enough `_value` and `cnt`, the computed `amount` becomes small enough to exploit the contract, as in block 5512547 (`0x8f7dbac45a4b8a5374b736ccff1b79f6ef95467029acb86edab5f36d9e44418a`, the MTC contract):
 
-```
 Function: batchTransfer(address[] _receivers, uint256 _value)
 MethodID: 0x83f12fec
 [0]:  0000000000000000000000000000000000000000000000000000000000000040
@@ -89,7 +86,6 @@ MethodID: 0x83f12fec
 [2]:  0000000000000000000000000000000000000000000000000000000000000002
 [3]:  0000000000000000000000004473c6396eba3d737f953a8849b0f4296be8c3e7
 [4]:  00000000000000000000000066f471fd1c471bb3ee15d81a3cea4a7f21282355
-```
 
 That input sent `_value = 0x8000…0000` and `_receivers` as an array of length 2, making `amount = 0x8000…0000 × 2 = 0`.
 
@@ -137,7 +133,6 @@ Integer overflow or underflow happens when a variable exceeds the maximum or min
 
 The vulnerable function in the SmartMesh token contract (`0x55f93985431fc9304077687a35a1ba103dc1e081`) is `transferProxy`. An attacker exploited it in transaction `0x1abab4c8…`:
 
-```
 transferProxy(address _from, address _to, uint256 _value, uint256 _feeSmt, uint8 _v, bytes32 _r, bytes32 _s)
 MethodID: 0xeb502d45
 [0]:  000000000000000000000000df31a499a5a8358b74564f1e2214b31bb34eb46f
@@ -147,7 +142,6 @@ MethodID: 0xeb502d45
 [4]:  000000000000000000000000000000000000000000000000000000000000001b
 [5]:  87790587c256045860b8fe624e5807a658424fad18c2348460e40ecf10fc8799
 [6]:  6c879b1e8a0a62f23b47aa57a3369d416dd783966bd1dda0394c04163a98d8d8
-```
 
 The transaction occurred at block 5499035. At that point on-chain, `balances[_from]` (`0xdf31a49…`) had 0 tokens, `balances[_to]` (`0xdf31a49…`) had 0 tokens and `balances[msg.sender]` (`0xd6a09bd…`) had 0 tokens. `_value` is `0x8ffff…` and `_feeSmt` is `0x70000…1`: the addition of the two overflows to 0 (`0x8ffff…f + 0x70000…1 = 0`).
 
@@ -155,9 +149,7 @@ The first `if` statement checks `balances[_from] < _feeSmt + _value`. Because `b
 
 The second check is:
 
-```solidity
 if (balances[_to] + _value < balances[_to] || balances[msg.sender] + _feeSmt < balances[msg.sender]) revert();
-```
 
 The author probably meant this as an overflow check, but at this point no overflow happens: `balances[_to]` is 0 so `balances[_to] + _value < balances[_to]` is false; `balances[msg.sender]` is 0 so `balances[msg.sender] + _feeSmt < balances[msg.sender]` is false. Both conditions are false and `revert()` is not triggered. The state variables are then modified:
 
@@ -168,9 +160,7 @@ The author probably meant this as an overflow check, but at this point no overfl
 
 While the authors of the BeautyChain token contract (`0xc5d105e63711398af9bbff092d4b6769c82f793d`) used the SafeMath library — whose functions prevent overflow exploits if used correctly — they did not use it on one particular line of `batchTransfer`:
 
-```solidity
 uint256 amount = uint256(cnt) * _value;
-```
 
 In the transaction used to trigger the exploit (`0xad89ff16fd1ebe3a0a7cf4ed282302c06626c1af33221ebe0d3a470aba4a660f`), the overflow occurs when `_value` is multiplied by `uint256(cnt)`: `cnt == 2` and `_value == 0x8000000000000000000000000000000000000000000000000000000000000000`, so `amount` overflows and becomes exactly 0. The second `require()` therefore does not throw, and the balance state variable is massively incremented in the for loop. Whoever exploited this was very smart to realise that a particular combination of inputs would cause the require statements or SafeMath functions not to throw while still allowing the exploit; a careless auditor would simply have assumed that the mere presence of SafeMath library functions made `batchTransfer` secure.
 

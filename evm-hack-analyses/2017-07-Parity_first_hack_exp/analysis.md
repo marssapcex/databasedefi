@@ -40,16 +40,13 @@ The attacker sent two transactions to each affected contract:
 
 The first transaction is a call to `initWallet`, defined at line 216 of `WalletLibrary`:
 
-```solidity
 function initWallet(address[] _owners, uint _required, uint _daylimit) {
   initDaylimit(_daylimit);
   initMultiowned(_owners, _required);
 }
-```
 
 The function was probably created to pull the wallet's constructor logic out into a separate library—conceptually similar to the proxy-library pattern OpenZeppelin had discussed before. The `Wallet` contract forwards every unmatched function call to the library through `delegatecall`, at line 424 of `Wallet`:
 
-```solidity
 function() payable {
   // just being sent some cash?
   if (msg.value > 0)
@@ -57,29 +54,24 @@ function() payable {
   else if (msg.data.length > 0)
     _walletLibrary.delegatecall(msg.data);
 }
-```
 
 As a result, **all public functions of the library are callable by anyone**, including `initWallet`, which can change the contract's owners. `initWallet` had no check preventing it from being called after the contract had already been initialised.
 
 The attacker exploited this in the first transaction: the call changed the contract's `m_owners` state variable to a one-element list containing only the attacker's address, with only one confirmation required to execute any transaction. The decoded calldata of that transaction (`initWallet(address[] _owners, uint256 _required, uint256 _daylimit)`, method ID `0xe46dcfeb`) was:
 
-```
 [0]: 0x60                                // offset of the _owners array
 [1]: 0                                   // _required = 0
 [2]: 0x116779808c03e4140000              // _daylimit = 82,189 ETH
 [3]: 0x1                                 // owners array length = 1
 [4]: 0xb3764761e297d6f121e79c32a65829cd1ddb4d32   // owners[0] = attacker
-```
 
 After that, it only remained to invoke the `execute` function (`execute(address _to, uint256 _value, bytes _data)`, method ID `0xb61d27f6`) to send all the funds to an account the attacker controlled:
 
-```
 [0]: 0xb3764761e297d6f121e79c32a65829cd1ddb4d32   // _to = attacker
 [1]: 0x116779808c03e4140000                       // _value = 82,189 ETH
 [2]: 0x60                                         // offset of _data
 [3]: 0x0                                          // _data length = 0
 [4]: 0x0
-```
 
 The execution was automatically authorised because the attacker was then the only owner of the multisig, which effectively drained the contract of all its funds.
 

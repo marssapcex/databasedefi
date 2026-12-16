@@ -2,14 +2,12 @@
 
 **Incident summary:** **LuckyTiger** is an Ethereum NFT contract — `luckytiger` at `0x9c87A5726e98F2f404cdd8ac8968E9b2C80C0967` (Solidity v0.8.16, optimizer disabled, 200 runs) — with a **pay-to-win mint**: in `publicMint()` the buyer pays `price`, mints 1 NFT, and a "lucky" outcome **refunds `(price * 190) / 100` — 1.9× the mint price** — to `msg.sender` (with 10% to `withdrawAddress`). The lucky check is **`_getRandom()`**, built from public on-chain values:
 
-```solidity
 function _getRandom() private returns(bool) {
     uint256 random = uint256(keccak256(abi.encodePacked(block.difficulty, block.timestamp)));
     uint256 rand = random % 2;
     if (rand == 0) { return lucky = false; }
     else { return lucky = true; }
 }
-```
 
 Since `block.difficulty` and `block.timestamp` are **public and predictable within the same block**, an attacker contract can compute the outcome in advance and **only execute the mint when the outcome is "lucky"** — "Due to bad randomness we can predict it and mint the NFT infinite times" (QuillAudits). On **~August 2022** (fork block **15,403,430**, attacker `0x3392c91403f09ad3b7e7243dbd4441436c7f443c`, tx `0x804ff3801542bff435a5d733f4d8a93a535d73d0de0f843fd979756a7eab26af`) the attacker repeatedly minted and was **refunded 1.9× the mint price each time**, netting **+0.009 ETH per mint at zero risk** and draining the contract's **bonus pool** (funded via `addBonusPool()` plus accumulated mint fees — the ETH the LPs of the prize fund expected to keep). The registry's loss line notes the net is small and the amount drained depends on the contract's pool; the PoC (`2022-08-LuckyTiger_exp`) reproduces the guaranteed-win loop (reported profit "negligible" per the reproduction notes, but per-mint edge is strictly positive). Mitigation: Chainlink VRF or commit-reveal — never `block.difficulty`/`block.timestamp` gating value.
 
@@ -36,7 +34,6 @@ Since `block.difficulty` and `block.timestamp` are **public and predictable with
 
 ## 1. Poor4ever / DeFiHackLabs — "luckytiger-exp" (rewrite)
 
-```solidity
 function publicMint() public payable {
     uint256 supply = totalSupply();
     require(!pauseMint, "Pause mint");
@@ -58,7 +55,6 @@ function _getRandom() private returns(bool) {
     if (rand == 0) { return lucky = false; }
     else { return lucky = true; }
 }
-```
 
 The "randomness" depends only on `block.difficulty` and `block.timestamp`, both known before the transaction executes; a contract can compute the outcome and choose when to call `publicMint`. Test: `luckytiger-exp.sol`. Attack tx: `0x804ff3801542bff435a5d733f4d8a93a535d73d0de0f843fd979756a7eab26af`.
 

@@ -33,9 +33,7 @@ The registry carries **two entries for the same bug** (`SheepFarm_exp` — the s
 
 The onboarding function `register(neighbor)` hands every new user **20 gems** — a referral bonus — and is supposed to be callable **once per address**:
 
-```solidity
 require(villages[user].timestamp == 0, "just new users");   // L105
-```
 
 But `register()` **never writes `villages[user].timestamp`**; the timestamp is only set later, inside `addGems()` and `syncVillage()`. As long as the attacker never calls `addGems` first, `timestamp` stays `0` and the "one-time" guard passes **forever**. So:
 

@@ -48,7 +48,6 @@ Another attack that relies on an arbitrary **`token` parameter**. Multichain int
 
 The contract **fails to take into account that WETH is special**: WETH's fallback function triggers its `deposit()` method and **returns `true`**, and WETH does not implement `permit`, so calls to `permit` on WETH simply return `true`. To make matters worse, most Multichain users had given an **unlimited token allowance** to the protocol, so when the contract uses `transferFrom` it can use an arbitrary amount.
 
-```solidity
 function anySwapOutUnderlyingWithPermit(
     address from, address token, address to,
     uint amount, uint deadline, uint8 v, bytes32 r, bytes32 s, uint toChainID
@@ -64,7 +63,6 @@ function _anySwapOut(address from, address token, address to, uint amount, uint 
     AnyswapV1ERC20(token).burn(from, amount);
     emit LogAnySwapOut(token, from, to, amount, cID(), toChainID);
 }
-```
 
 Here, the attacker deployed a contract that returned **WETH as the underlying**:
 

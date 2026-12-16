@@ -49,12 +49,10 @@ PeckShield: "Indeed, the current implementation only enforces **1/10 of K**! The
 
 As analysed in the Nimbus entry (`2021-09-Nimbus_exp`), the `NimbusPair.swap()` code that both protocols share writes:
 
-```solidity
 uint balance0Adjusted = balance0.mul(10000).sub(amount0In.mul(15));   // LHS × 10000
 uint balance1Adjusted = balance1.mul(10000).sub(amount1In.mul(15));   // LHS × 10000
 require(balance0Adjusted.mul(balance1Adjusted)
         >= uint(_reserve0).mul(_reserve1).mul(1000**2), 'Nimbus: K'); // RHS × 1000²
-```
 
 The left-hand product is scaled by `10000² = 10⁸` and the right by `1000² = 10⁶` — a factor of 100. Put differently, the pool may be left with as little as **1/100 of its original `k`** after a swap.
 

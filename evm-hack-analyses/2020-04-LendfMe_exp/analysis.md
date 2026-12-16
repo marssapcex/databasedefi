@@ -102,11 +102,9 @@ To deposit user coins into the contract, Lendf.Me's `supply()` calls a function 
 
 Looking at `supply()`: the balance of both the market and the user are updated at the end of the function's execution. Before that, the user's balance is obtained and stored in `localResults.userSupplyCurrent` when `supply()` begins:
 
-```solidity
 (err, localResults.userSupplyCurrent) = calculateBalance(balance.principal, balance.interestIndex, localResults.newSupplyIndex);
 ...
 (err, localResults.userSupplyUpdated) = add(localResults.userSupplyCurrent, amount);
-```
 
 By assigning values to `localResults`, the user's transaction input data is temporarily kept in that local variable. `withdraw()` is then executed by the attacker. Two points matter:
 

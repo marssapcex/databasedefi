@@ -35,7 +35,6 @@ At 9:44 AM he skimmed the contract: the commit functions (`commitEth`, `commitTo
 
 `BoringBatchable` is a mixin library that introduces batch calls to any contract that imports it, performing a **`delegatecall` on the current contract** for each calldata item provided:
 
-```solidity
 function batch(bytes[] calldata calls, bool revertOnFail) external payable returns (bool[] memory successes, bytes[] memory results) {
     successes = new bool[](calls.length);
     results = new bytes[](calls.length);
@@ -46,7 +45,6 @@ function batch(bytes[] calldata calls, bool revertOnFail) external payable retur
         results[i] = result;
     }
 }
-```
 
 The function looked correctly implemented — but something nagged. He had seen something very similar before.
 

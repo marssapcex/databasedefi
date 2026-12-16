@@ -57,9 +57,7 @@ The BeautyChain team announced on 22 April that BEC tokens had experienced abnor
 
 `batchTransfer(..)` lets a user make multiple transfers to different recipients in one step. The first argument is a dynamic array of addresses and the second is the amount of tokens sent to each. Two `require` checks try to ensure the sender's balance is valid. One line is obviously susceptible to integer overflow:
 
-```solidity
 uint256 amount = uint256(cnt) * _value;
-```
 
 In the attack, the hacker invoked the function with an array of length 2 and `_value = 0x8000000000000000000000000000000000000000000000000000000000000000`. Under the Ethereum ABI encoding, the first `uint256` of the argument block points to the dynamic array, whose data actually starts at the third `uint256` with the array length (2), followed by the two addresses. Thus `amount` becomes zero, which is less than any balance, so the checks pass. In the loop each of the two receivers receives `0x8000000000000000000000000000000000000000000000000000000000000000` BEC. In theory, the bug allows users to withdraw unlimited BEC.
 

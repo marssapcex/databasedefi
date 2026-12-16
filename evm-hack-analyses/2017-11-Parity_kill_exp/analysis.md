@@ -30,7 +30,6 @@ On 7 November 2017 the Ethereum community witnessed what appeared to be a major 
 
 The Parity MultiSig wallet is structured as a very thin contract that delegates all calls to a main library contract through a `delegatecall` in its fallback function:
 
-```solidity
   // gets called when no other function matches
   function() payable {
     // just being sent some cash?
@@ -39,7 +38,6 @@ The Parity MultiSig wallet is structured as a very thin contract that delegates 
     else if (msg.data.length > 0)
       _walletLibrary.delegatecall(msg.data);
   }
-```
 
 It is critical to understand how `delegatecall` works: it runs the library's code **in the context of the calling contract's storage**. Whenever a thin wallet delegates to the library, the library code refers to the calling contract's storage, not the library's, and it preserves the original `msg.sender` and `msg.value` — effectively as if the library code had been inlined into the calling contract. This lets every deployed wallet reuse the same code, greatly reducing deployment gas costs. (OpenZeppelin notes it is developing similar ideas for the zeppelin_os kernel.)
 
@@ -51,9 +49,7 @@ July's attack exploited exactly that: `initWallet` was public and **had no modif
 
 To protect `initWallet`, a modifier was added (commit `b640df8f`) ensuring it could only be invoked once, during construction:
 
-```solidity
 modifier only_uninitialized { if (m_numOwners > 0) throw; _; }
-```
 
 If an attacker attempted to invoke `initWallet` through the `delegatecall` mechanism in any of the thin wallet contracts, the modifier would reject it.
 
@@ -91,7 +87,6 @@ On 6 November 2017 a user playing with the Parity multisig wallet library contra
 
 User `devops199` (whom the article calls "the attacker" for simplicity) caused the havoc with only two transactions. The first transaction (`0x05f71e1b2cb4f03e547739db15d080fd30c989eda04d37ce6264c5686e0722c9`) called `initWallet` to set the owner state variable to devops199's address:
 
-```
 Function: initWallet(address[] _owners, uint256 _required, uint256 _daylimit)
 MethodID: 0xe46dcfeb
 [0]: 0000000000000000000000000000000000000000000000000000000000000060
@@ -99,28 +94,23 @@ MethodID: 0xe46dcfeb
 [2]: 0000000000000000000000000000000000000000000000000000000000000000
 [3]: 0000000000000000000000000000000000000000000000000000000000000001
 [4]: 000000000000000000000000ae7168deb525862f4fee37d987a971b385b96952
-```
 
 Why did that work so easily — weren't there checks preventing random senders from calling `initWallet`? In the source code, access is restricted with the `only_uninitialized` modifier:
 
-```solidity
 // throw unless the contract is not yet initialized.
 modifier only_uninitialized { if (m_numOwners > 0) throw; _; }
 
 // constructor — just pass on the owner array to the multiowned and
 // the limit to daylimit
 function initWallet(address[] _owners, uint _required, uint _daylimit) only_uninitialized
-```
 
 This modifier allows the wallet to be initialised once. Normally, when a new wallet is set up, this library function is called immediately during creation. However, `WalletLibrary` itself was never meant to be used as a wallet; its only purpose was to provide code to other contracts calling it via `DELEGATECALL`. Therefore — very unfortunately — the library contract instance itself had never been initialised. That was an oversight by the developers, partly attributable to Ethereum's confusing library/CALL semantics.
 
 Being the contract owner, the attacker then called the `kill` function in the second transaction (`0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690`):
 
-```
 Function: kill(address _to)
 MethodID: 0xcbf0b0c0
 [0]: 000000000000000000000000ae7168deb525862f4fee37d987a971b385b96952
-```
 
 This terminated the library contract, making all wallets that depend on the library code unusable.
 

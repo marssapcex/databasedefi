@@ -2,7 +2,6 @@
 
 **Incident summary:** **DDC** is the token of **BananaSwap** (BSC): `BananaSwapToken` at `0x443195AA3a4357242a7427Fc8ce5f20c1E71fcB1` (Solidity v0.8.4, optimizer on, 9,999 runs), traded in the **DDC/USDT PancakeSwap pair** `0x4EFdcabA42cC31cF5198ec99BDC025aff1e32Bb0` (USDT `0x55d398326f99059fF775485246999027B3197955`), with a custom BananaSwap router `0x22Dc25866BB53c52BAfA6cB80570FC83FC7dd125`. The token exposes an **`external`** function **`handleDeductFee(ActionType actionType, uint256 feeAmount, address from, address user)`** that merely forwards its completely **caller-controlled arguments** to `distributeFee`, which immediately does **`_balances[from] = _balances[from].sub(feeAmount);`** — **no access control, no validation of `feeAmount` or the `from` address**:
 
-```solidity
 function handleDeductFee(ActionType actionType, uint256 feeAmount, address from, address user) external override {
     distributeFee(actionType, feeAmount, from, user);
 }
@@ -10,7 +9,6 @@ function distributeFee(ActionType actionType, uint feeAmount, address from, addr
     _balances[from] = _balances[from].sub(feeAmount);
     ...
 }
-```
 
 On **28 August 2022** (block **20,840,079**, block timestamp 15:11:05 UTC) an attacker:
 1. **swapped 1.3 USDT for 26 DDC** to get a starting balance;

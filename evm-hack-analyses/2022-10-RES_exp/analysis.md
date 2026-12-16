@@ -4,7 +4,6 @@
 
 **Incident summary:** **`RES`** (`BEP20TokenA` `0xecCD8B08Ac3B587B7175D40Fb9C60a20990F8D21`, Solidity v0.5.16, optimizer off) is a fee-on-transfer "DeFi" token. Every buy/sell skims a fee and a slice of it is parked in the **token contract's own balance** (`_distSellFee` / `_distBuyFee` → `_distB(…, address(this))`). A routine called **`_thisAToB()`** — reachable through the **permissionless wrapper `thisAToB()`** — is meant to convert that parked RES into the sister token `ALL` and "burn the equivalent RES from the LP". Its implementation:
 
-```solidity
 function _thisAToB() internal{
     if (_balances[address(this)] > _minAToB){
         uint256 burnNumber = _balances[address(this)];
@@ -15,7 +14,6 @@ function _thisAToB() internal{
         IPancakePair(_swapV2Pair).sync();         // forces the smaller balance to be the reserve
     }
 }
-```
 
 It does **two** value-destroying things at once: (1) it swaps the contract's RES through the USDT/RES pool (`_pathAToB = [RES, USDT, ALL]`) — RES goes in, **USDT comes out**; (2) it then **burns `burnNumber` RES straight out of the pair's balance** and `sync()`s. `burnNumber` is the *pre-swap* contract balance — exactly the amount the swap just deposited — so the burn **erases the RES the swap added back to the pool**, leaving the pair's RES reserve effectively unchanged but its **USDT reserve permanently drained**.
 

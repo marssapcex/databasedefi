@@ -134,7 +134,6 @@ Two questions deserve deeper analysis:
 
 **On the first question**: tracing `safeTransferFrom` calls shows it is only called inside `handleSourceToken`, to transfer the user's tokens to the contract:
 
-```solidity
 function handleSourceToken(IERC20Token _sourceToken, IConverterAnchor _anchor, uint256 _amount) private {
     ...
     else {
@@ -144,7 +143,6 @@ function handleSourceToken(IERC20Token _sourceToken, IConverterAnchor _anchor, u
             safeTransferFrom(_sourceToken, msg.sender, this, _amount);
     }
 }
-```
 
 Since it is only called from `handleSourceToken`, there was no need to make it public — BancorNetwork is a conversion contract and users do not need to call `safeTransferFrom` themselves. Comparing other functions in the contract shows they were also set to public. Chengdu LianAn infers these public visibilities were a developer oversight, and notes that the newly deployed BancorNetwork contract changed the permissions of the relevant functions (even those unrelated to the incident), which supports that inference.
 

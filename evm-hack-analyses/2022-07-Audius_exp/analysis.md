@@ -33,9 +33,7 @@ Audius was alerted ~30 minutes after the first delegation attempt, found the bug
 
 The attacker's re-initialization of Audius contracts caused a **collision with OpenZeppelin's `Initializable` contract's `initialized` and `initializing` boolean state**, which are also stored in **slot 0** (the first and second bytes). Because the **last byte of the proxyAdmin address is `0xac`**, `initialized` was interpreted as a truthy value; similarly, because the **second byte of the proxyAdmin address is `0xab`**, `initializing` was also interpreted as a truthy value. This caused the `initializer()` modifier to always succeed:
 
-```solidity
 require(initializing || isConstructor() || !initialized, "Contract instance has already been initialized");
-```
 
 Furthermore, because `initializing` was already true, the call was **not considered to be a top-level call**, which meant that both `initializing` and `initialized` were left unchanged. This allowed for **repeated invocations of any function which used the `initializer` modifier**. Using this bug, the attacker was able to call the initializer method of deployed Audius contracts that implement `Initializable` and change storage state intended to be set only once in initialization. Specifically, the attacker called `initialize` on the **Governance, Staking & DelegateManagerV2** contracts.
 

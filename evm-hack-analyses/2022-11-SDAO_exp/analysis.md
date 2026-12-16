@@ -6,9 +6,7 @@
 
 The per-token reward index is `Δ(totalStakeReward) · 1e18 / LP_balance`. By (a) staking a chunk of LP, (b) snapshotting the baseline via the `updateReward` modifier, (c) inflating `totalStakeReward` with a 7%-hook transfer, (d) calling `withdrawTeam` to wipe the contract's LP balance, then (e) re-donating a **dust** amount of LP so the divisor is **0.013** instead of ~1,894, the attacker makes `getReward()` mint:
 
-```
 241.98 LP_staked × 198.69 SDAO_delta / 0.013 LP_divisor = 3,698,480 SDAO
-```
 
 — inflating a legitimate ~199-SDAO reward pool into **3.7 million SDAO**, dumped into the **sDAO/USDT PancakeSwap pair** `0x333896437125fF680f146f18c8A164Be831C4C71` for **13,662 USDT**. Bootstrapped from a **500-USDT DODO flash loan** (`DPPOracle` `0x26d0c625e5F5D6de034495fbDe1F6e9377185618`).
 
