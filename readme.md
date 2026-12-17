@@ -5,7 +5,7 @@ This repository hosts two security-research corpora. The protocol contracts, tes
 | | Corpus | Contents | Size |
 |---|---|---|---|
 | 1 | [`evm-hack-analyses/`](evm-hack-analyses/README.md) | incident write-ups, one folder per hack — what happened, why the code broke, what it cost | **982** incidents, `2017-07` → `2026-12` |
-| 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 4 projects (`xrp`, `zkfreebug`, `jolt`, `aleo`) |
+| 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 5 projects (`xrp`, `zkfreebug`, `jolt`, `aleo`, `injective`) |
 
 ## 1. Incident analyses — `evm-hack-analyses/`
 
@@ -23,6 +23,7 @@ One folder per project, all Markdown: `audit.md` (title, date, src links, the fu
 - [`audit-findings/zkfreebug`](audit-findings/zkfreebug/audit.md) — zkSync Lite circuit, Sep 2025 ($200,000, Immunefi): `ChangePubKeyOffchain` with a mismatched `pub_nonce` is still `tx_valid`, so the fee accrues and is credited to the operator while the user is never debited — repeatable because the nonce never increments. PoC: [src.md](audit-findings/zkfreebug/src.md).
 - [`audit-findings/jolt`](audit-findings/jolt/audit.md) — Jolt zkVM (a16z), Jul 2026: the Dory ZK verifier never bound the opening point, and sumcheck's Fiat-Shamir ordering let the prover back-solve the hidden output claims — full soundness break in ZK mode (`is_seven(6) == true`), fixed in dory-pcs 0.4.0. Source: [src.md](audit-findings/jolt/src.md) · PoC: [poc.md](audit-findings/jolt/poc.md) · patch: [fix.md](audit-findings/jolt/fix.md).
 - [`audit-findings/aleo`](audit-findings/aleo/audit.md) — Aleo / `snarkVM` (`ProvableHQ/snarkVM`, May 2026, $65,000 maximum bounty): the SonicKZG10 batch check squeezed the batch randomizers and challenges out of the Fiat-Shamir sponge before the witness commitments `proof.w` were absorbed, so a prover can predict every coefficient and back-solve the KZG witnesses — any caller forges a Varuna proof, rewriting `credits.aleo::transfer_public` to pay itself from an arbitrary account (unaffected on chain). Source: [src.md](audit-findings/aleo/src.md) · PoC: [poc.md](audit-findings/aleo/poc.md) · patch: [fix.md](audit-findings/aleo/fix.md).
+- [`audit-findings/injective`](audit-findings/injective/audit.md) — Injective (injective-core v1.17.0, fixed v1.17.1, Dec 2025): `MsgBatchUpdateOrders.ValidateBasic` validated cancel and limit orders but never the three market-order arrays, so the subaccount ownership check was skipped — any user could submit a market order naming a stranger's subaccount and force-fill it against a worthless token of their own making, draining the victim's USDT (reported >$500M at risk). Source: [src.md](audit-findings/injective/src.md) · PoC: [poc.md](audit-findings/injective/poc.md) · patch: [fix.md](audit-findings/injective/fix.md).
 
 ## Conventions
 
