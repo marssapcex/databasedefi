@@ -1,11 +1,12 @@
 # EVM hack analyses + pre-patch audit findings
 
-This repository hosts two security-research corpora. The protocol contracts, tests, specs and deploy tooling that previously lived here have been removed from this branch (they remain in the git history and on `tranches`/`main`).
+This repository hosts three security-research corpora. The protocol contracts, tests, specs and deploy tooling that previously lived here have been removed from this branch (they remain in the git history and on `tranches`/`main`).
 
 | | Corpus | Contents | Size |
 |---|---|---|---|
 | 1 | [`evm-hack-analyses/`](evm-hack-analyses/README.md) | incident write-ups, one folder per hack — what happened, why the code broke, what it cost | **982** incidents, `2017-07` → `2026-12` |
 | 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 50 projects (`xrp`, `zkfreebug`, `jolt`, `aleo`, `injective`, `liquid`, `nomic`, `chainflip`, `hyperbridge`, `syscoin`, `omnipair`, `hylo`, `goonfi`, `lavarage`, `thorchain`, `thorchain-parser`, `mango`, `peraire`, `bonzo`, `wormhole`, `retoswap`, `tokenhub`, `foomcash`, `orchard`, `balancer`, `qubic`, `coldcard`, `profanity`, `cryptojs`, `initia`, `apechain`, `formal-verification`, `thorchain-ebifrost`, `miso`, `solana-direct-mapping`, `solana-zk-transcript`, `solana-zk-cap-proof`, `cetus`, `cashio`, `spl-token-2022-token-ception`, `polkadot-xcm-dotusd`, `frontier-truncation`, `papertrade-bbo-oracle`, `neutron-governance-takeover`, `barnbridge-dormant-dao-approvals`, `top-aragon-dao-mint`, `rujira-ccl-skew`, `avici-rain-ed25519-reuse`, `across-svm-cpi-event-forgery`, `rhea-burrowland-route-double-count`) |
+| 3 | [`corner-cases.md`](corner-cases.md) | teaching note — *the edge of the edge*: where a boundary becomes a point, with KyberSwap (one wei short of a tick), Balancer (an output that rounds to zero), Indexed (a flag that switches the price formula) and Rhea (a corner with no numbers) | **4 cases**, verbatim source for 3 of them |
 
 ## 1. Incident analyses — `evm-hack-analyses/`
 
@@ -64,6 +65,26 @@ One folder per project, all Markdown: `audit.md` (title, date, src links, the fu
 - [`audit-findings/retoswap`](audit-findings/retoswap/audit.md) — RetoSwap / Haveno (Monero P2P DEX, 2026-05-20, ~7,000 XMR ≈ $2.7M): `TradeProtocol.onAckMessageAux` resolved the trade peer with `trade.getTradePeer(sender)` — the .onion address the *message* carried — and then wrote that address into the peer record (`peer.setNodeAddress(sender)`) with no check that the message was signed by the peer's key and no test of the trade phase, so an out-of-order ACK claiming to be the arbitrator re-pointed the victim's third-key request to the attacker, who held 2-of-3 before any deposit. Fix: [fix.md](audit-findings/retoswap/fix.md) (PR #2315: `getVerifiedTradePeer(decryptedMessageWithPubKey)` + gate on `trade.isDepositRequested()`, 2026-05-20). Source: [src.md](audit-findings/retoswap/src.md) · [poc.md](audit-findings/retoswap/poc.md). Java, not Solidity — Haveno is a Bisq fork and there is no on-chain transaction.
 - [`audit-findings/tokenhub`](audit-findings/tokenhub/audit.md) — BNB Chain Token Hub bridge (2022-10-06, 2,000,000 BNB ≈ $570M nominal, ~$110M estimated escaped): `ProofInnerNode.Hash` in `cosmos/iavl` encodes `left ‖ child` whenever `pin.Left` is set and never reads `pin.Right`, so a range proof can carry a forged leaf in the right field without moving the root — a borrowed legitimate proof plus one inserted leaf made `Verify(root)` and `VerifyItem(key, value)` both pass, and the `iavlMerkleProofValidate` precompile (0x65) released 1,000,000 BNB twice. Fix: [fix.md](audit-findings/tokenhub/fix.md) (iavl rejects a node with both children set; BSC PR #1121 / v1.1.16 adds `singleValueOpVerifier`, whose regression test embeds the exploit's own calldata). Source: [src.md](audit-findings/tokenhub/src.md) · [poc.md](audit-findings/tokenhub/poc.md).
 - [`audit-findings/foomcash`](audit-findings/foomcash/audit.md) — FoomCash ZK lottery (Ethereum + Base, 2026-02-26, $2.26M gross, $1.84M rescued, ~$420K net): the Groth16 verifier shipped with `gamma2 == delta2 == ` the BN254 G2 generator because the snarkjs Phase 2 contribution was never run — the pairings merge into `e(vk_x + C, G2)`, so `C = −vk_x` and `A = α`, `B = β` satisfy the check for any public input, and `collect()` pays out with no witness. Ten iterations on Base, thirty on Ethereum. PoC: [poc.md](audit-findings/foomcash/poc.md) (`DK27ss/FoomClub-1.6M-PoC`, both files verbatim) · verification key: [src.md](audit-findings/foomcash/src.md) · no patch possible: [fix.md](audit-findings/foomcash/fix.md).
+## 3. Corner cases — `corner-cases.md`
+
+[`corner-cases.md`](corner-cases.md) is a teaching note on the class of bug that costs the most and is
+found the least: not the edge case (a bound you can enumerate) but the *corner* — a product of conditions
+that collapses to a single point, priced one wei away from the safe number. Four incidents, in increasing
+distance from "numeric": **KyberSwap Elastic** (2023-11, ~$48.8M — `estimateIncrementalLiquidity` floors
+`deltaL` under a comment that says round up, so `nextSqrtP` overshoots the tick, the loop's `!=` treats it
+as "swap finished", `_updateLiquidityAndCrossTick` never runs, and the reverse swap counts the liquidity
+twice; the trigger is `reach − 1` wei, and our own arithmetic shows one unit of `deltaL` moves the price
+**74×** further than the remaining distance to the boundary), **Balancer** (2023-08, ~$2.12M — `_downscaleDown(amountOut, 1e12)`
+returns `0` for every output below the scaling factor, so a swap that takes nothing out is accounted as a
+donation and the cached BPT rate rises), **Indexed Finance** (2021-10, ~$16.5M — `_getInputToken` prices an
+un-`ready` token from `_minimumBalances` instead of its real balance, `gulp` flips `ready` on
+`balance >= minimumBalance` and exact equality assigns `MIN_WEIGHT`, the cheapest valuation the pool can
+produce, while a plain `transfer` moves the real balance outside every check), and **Rhea/Burrowland**
+(2026-04, ~$18.4M — no magic number at all: the corner is a predicate over the shape of the caller's route).
+It closes with the search problem stated formally (`A*` is a function of the state you manufacture, so
+compute the state first and bisect on the amount), twelve concrete audit checks, the fix patterns, and a
+short operator note on the Indexed→KyberSwap case.
+
 ## Conventions
 - [`audit-findings/orchard`](audit-findings/orchard/audit.md) — Zcash Orchard pool (`halo2_gadgets`, found 2026-05-29, fixed at NU6.2 block 3,364,600; GHSA-ww9q-8r59-xv46 / CVE-2026-54496, CVSS 9.3): the variable-base scalar-mul gadget wrote the incomplete-addition base with `assign_advice` instead of `copy_advice`, so `q_mul_2` enforced only that `(x_p, y_p)` was *constant* across the loop and never that it was `g_d` — a prover could pick a wrong `nk`, derive the wrong `ivk` honestly, then solve a base `B' = [ivk⁻¹] pk_d` that satisfies the diversified-address check anyway, giving a fresh nullifier per wrong `nk` and unbounded, undetectable counterfeit inside the pool (bounded only by the turnstiles on exit). Fix: [fix.md](audit-findings/orchard/fix.md) (commit `d8e48ef`, two `copy_advice` calls + `CircuitVersion` to keep the old verifying key for sync). Source: [src.md](audit-findings/orchard/src.md) · [poc.md](audit-findings/orchard/poc.md) (no public counterfeiting PoC; the fix's regression test proves the gap is exactly two copy constraints).
 

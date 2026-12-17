@@ -156,9 +156,10 @@ $9.2M of collateral that the attacker was willing to strand (at `L = 5`, ~$4.6M)
 that as a measured capital figure — the per-position sizes are not public and would need trace
 reconstruction — but the form of the bound is forced by the code, and it changes the character of
 the attack: this was a **capital-intensive** exploit (post value, extract `L-1` times it, repeat
-until the reserve pool is empty), not a code trick that minted money from nothing. It also explains
-the operational shape: 42 hours of preparation, 5 worker wallets within 10 seconds of each other,
-1,142 transactions — many positions, not a few.
+until the reserve pool is empty), not a code trick that minted money from nothing. The reported
+operational shape — 42 hours of preparation, 5 worker wallets within 10 seconds of each other,
+1,142 transactions — is **consistent with** a capital-intensive campaign of many positions rather than
+a few; we do not claim the preparation timeline was *caused* by the leverage bound.
 
 ---
 
@@ -212,7 +213,7 @@ why 123 fake-token contracts share one code hash (`BBeoVgxZC5Ce1ef7nErevX98QonNs
 and expose no NEP-141 metadata: uniformity was the point, not the tokens.
 
 So: trivial defect, non-trivial engineering to make the trivial defect *profitable at scale*, plus
-a capital requirement (§5) that forced a real funding operation through `intents.near`. The
+a capital requirement (§5) that is consistent with the funding operation routed through `intents.near`. The
 sophistication is in the plumbing, and the lesson is not "watch for clever bugs" but "a validation
 function that recomputes the caller's own number has authenticated nothing".
 
