@@ -1,0 +1,1090 @@
+slug,chain,net,tx_index,role,txhash,origin,status
+2017-07-Parity_first_hack_exp,Ethereum mainnet,eth-mainnet,1,Attack transactions (registry),0x9dbf0326a03a2a3719c27be4fa69aacc9857fd231a8d9dcaede4bb083def75ec,analysis-table,ok
+2017-07-Parity_first_hack_exp,Ethereum mainnet,eth-mainnet,2,Attack transactions (registry),0xeef10fc5170f669b86c4cd0444882a96087221325f8bf2f55d6188633aa7be7c,analysis-table,ok
+2017-11-Parity_kill_exp,Ethereum mainnet,eth-mainnet,1,Attack transactions,0x05f71e1b2cb4f03e547739db15d080fd30c989eda04d37ce6264c5686e0722c9,analysis-table,ok
+2017-11-Parity_kill_exp,Ethereum mainnet,eth-mainnet,2,Attack transactions,0x47f7cff7a5e671884629c93b368cb18f58a993f4b19c2a53a8662e3f1482f690,analysis-table,ok
+2018-04-BEC_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xad89ff16fd1ebe3a0a7cf4ed282302c06626c1af33221ebe0d3a470aba4a660f,analysis-table,ok
+2018-04-SmartMesh_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1abab4c8db9a30e703114528e31dee129a3a758f7f8abc3b6494aad3d304e43f,analysis-table,ok
+2018-10-SpankChain_exp,Ethereum mainnet,eth-mainnet,1,Attack transactions,0x21e9d20b57f6ae60dac23466c8395d47f42dc24628e5a31f224567a2b4effa88,analysis-table,ok
+2018-10-SpankChain_exp,Ethereum mainnet,eth-mainnet,2,Attack transactions,0x84033e0c908cab415359b5a1a54289a533b20b8450836ceb13190848c2aac6a8,analysis-table,ok
+2018-10-SpankChain_exp,Ethereum mainnet,eth-mainnet,3,Attack transactions,0xf95e87181d4f0ca831c15e3f401818d06b7c3a281fbccd9544a4669133078099,analysis-table,ok
+2020-04-LendfMe_exp,Ethereum mainnet,eth-mainnet,1,Example attack tx,0xae7d664bdfcc54220df4f18d339005c6faf6e62c9ca79c56387bc0389274363b,analysis-table,ok
+2020-04-uniswap-erc777,Ethereum mainnet,eth-mainnet,1,Reference attack tx,0x32c83905db61047834f29385ff8ce8cb6f3d24f97e24e6101d8301619efee96e,analysis-table,ok
+2020-04-uniswap-erc777,Ethereum mainnet,eth-mainnet,2,Another tx cited by PeckShield,0x9cb1d93d6859883361e8c2f9941f13d6156a1e8daa0ebe801b5d0b5a612723c1,analysis-table,ok
+2020-06-Balancer_20200628_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x013be97768b702fe8eccef1a40544d5ecb3c1961ad5f87fee4d16fdc08c78106,analysis-table,ok
+2020-06-Bancor_exp,Ethereum mainnet,eth-mainnet,1,Example attack tx,0x4643b63dcbfc385b8ab8c86cbc46da18c2e43d277de3e5bc3b4516d3c0fdeb9f,analysis-table,ok
+2020-08-Opyn_exp,Ethereum mainnet,eth-mainnet,1,Attack txs,0x56de6c4bd906ee0c067a332e64966db8b1e866c7965c044163a503de6ee6552a,analysis-table,ok
+2020-08-Opyn_exp,Ethereum mainnet,eth-mainnet,2,Attack txs,0xa858463f30a08c6f3410ed456e59277fbe62ff14225754d2bb0b4f6a75fdc8ad,analysis-table,ok
+2020-08-Opyn_exp,Ethereum mainnet,eth-mainnet,3,Attack txs,0xd06378b73536e7718895069a5219855774d362db47312dc304dfd4b6e39ef000,analysis-table,ok
+2020-09-bzx_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x85dc2a433fd9eaadaf56fd8156c956da23fc17e5ef83955c7e2c4c37efa20bb5,analysis-table,ok
+2020-10-HarvestFinance_exp,Ethereum mainnet,eth-mainnet,1,First USDC-vault attack tx,0x35f8d2f572fceaac9288e5d462117850ef2694786992a8c3f6d02612277b0877,analysis-table,ok
+2020-10-HarvestFinance_exp,Ethereum mainnet,eth-mainnet,2,First USDT-vault attack tx,0x0fc6d2ca064fc841bc9b1c1fad1fbb97bcea5c9a1b2b66ef837f1227e06519a6,analysis-table,ok
+2020-11-Pickle_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe72d4e7ba9b5af0cf2a8cfb1e30fd9f388df0ab3da79790be842bfbed11087b0,analysis-table,ok
+2020-12-Cover_exp,Ethereum mainnet,eth-mainnet,1,Example exploit txs,0xd721b0ef2886f14b75548b70d2d1fd82bea085ca24f5de29b833a64cfd8f7a50,analysis-table,ok
+2020-12-Cover_exp,Ethereum mainnet,eth-mainnet,2,Example exploit txs,0xadf27f5dd052482d46fdf69a5208a27cc7352522c7c19bbde5aee18f6ea4373b,analysis-table,ok
+2020-12-Cover_exp,Ethereum mainnet,eth-mainnet,3,Example exploit txs,0xca135d1c4268d6354a019b66946d4fbe4de6f7ddf0ff56389a5cc2ba695b035f,analysis-table,ok
+2021-01-Sushi_Badger_Digg_exp,Ethereum mainnet,eth-mainnet,1,Attack tx (swap),0x0af5a6d2d8b49f68dcfd4599a0e767450e76e08a5aeba9b3d534a604d308e60b,analysis-table,ok
+2021-01-Sushi_Badger_Digg_exp,Ethereum mainnet,eth-mainnet,2,Paired trigger tx,0x90fb0c9976361f537330a5617a404045ffb3fef5972cf67b531386014eeae7a9,analysis-table,ok
+2021-02-Yearn_ydai_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x59faab5a1911618064f1ffa1e4649d85c99cfd9f0d64dcebbc1af7d7630da98b,analysis-table,ok
+2021-02-Yearn_ydai_exp,Ethereum mainnet,eth-mainnet,2,Attack tx,0xf6022012b73770e7e2177129e648980a82aab555f9ac88b8a9cda3ec44b30779,analysis-table,ok
+2021-02-Yearn_ydai_exp,Ethereum mainnet,eth-mainnet,3,Mitigation tx,0x9875bec8588fe18facdb44bfa17a1fc396cd2f095f1426b8813e8cbc84302f72,analysis-table,ok
+2021-03-PAID_exp,Ethereum mainnet,eth-mainnet,1,Mint tx,0x4bb10927ea7afc2336033574b74ebd6f73ef35ac0db1bb96229627c9d77555a0,analysis-table,ok
+2021-03-dodo_flashloan_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x395675b56370a9f5fe8b32badfa80043f5291443bd6c8273900476880fb5221e,analysis-table,ok
+2021-04-Uranium_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x5a504fe72ef7fc76dfeb4d979e533af4e23fe37e90b5516186d5787893c37991,analysis-table,ok
+2021-05-BurgerSwap_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0xac8a739c1f668b13d065d56a03c37a686e0aa1c9339e79fcbc5a2d0a6311e333,analysis-table,ok
+2021-05-JulSwap_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x1751268e620767ff117c5c280e9214389b7c1961c42e77fc704fd88e22f4f77a,analysis-table,ok
+2021-05-PancakeBunny_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx (zap),0x88fcffc3256faac76cde4bbd0df6ea3603b1438a5a0409b2e2b91e7c2ba3371a,analysis-table,ok
+2021-05-PancakeBunny_exp,BNB Chain (BSC),bnb-mainnet,2,Attack tx (drain),0x897c2de73dd55d7701e1b69ffb3a17b0f4801ced88b0c75fe1551c5fcce6a979,analysis-table,ok
+2021-05-RariCapital_exp,Ethereum mainnet,eth-mainnet,1,Attack tx (one of),0x171072422efb5cd461546bfe986017d9b5aa427ff1c07ebe8acc064b13a7b7be,analysis-table,ok
+2021-05-Spartan_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0xb64ae25b0d836c25d115a9368319902c972a0215bd108ae17b1b9617dfb93af8,analysis-table,ok
+2021-05-ValueDefi_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx (registry),0xa00def91954ba9f1a1320ef582420d41ca886d417d996362bf3ac3fe2bfb9006,analysis-table,ok
+2021-05-bEarn_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x603b2bbe2a7d0877b22531735ff686a7caad866f6c0435c37b7b49e4bfd9a36c,analysis-table,ok
+2021-05-bEarn_exp,BNB Chain (BSC),bnb-mainnet,2,Attack tx,0x6bf610ecaf2f89f41bcad7aca4646199430839e7cf979fbcafa896e5126361d1,analysis-table,ok
+2021-06-88mph_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2021-06-Eleven_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x6450d8f4db09972853e948bee44f2cb54b9df786dace774106cd28820e906789,analysis-table,ok
+2021-06-PancakeHunny_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x765de8357994a206bb90af57dcf427f48a2021f2f28ca81f2c00bc3b9842be8e,analysis-table,ok
+2021-06-SafeDollar_exp,Polygon,polygon-mainnet,0,-,,none,no-txhash
+2021-06-xWin_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0xba0fa8c150b2408eec9bbbbfe63f9ca63e99f3ff53ac46ee08d691883ac05c1d,analysis-table,ok
+2021-06-xWin_exp,BNB Chain (BSC),bnb-mainnet,2,Attack tx,0xda1016b24b8982ea27671e3502691c0ca17231e1dbc0dfd00df41f0646217643,analysis-table,ok
+2021-07-Chainswap_exp1,Ethereum mainnet (this entry) and BNB Chain (see 2021-07-Chainswap_exp2),eth-mainnet,1,Attack tx,0x5c5688a9f981a07ed509481352f12f22a4bd7cea46a932c6d6bbe67cca3c54be,analysis-table,ok
+2021-07-Chainswap_exp2,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x83b4adaf73ad34c5c53aa9b805579ed74bc1391c5297201e6457cde709dff723,analysis-table,ok
+2021-07-Levyathan_exp,BNB Chain (BSC),bnb-mainnet,1,Attack txs,0xfd30def124c1345606598ae4817ae184fc1918fc638111c6e71bc9752361fd87,analysis-table,ok
+2021-07-Levyathan_exp,BNB Chain (BSC),bnb-mainnet,2,Attack txs,0xe6e504208ba90d121c3212a4f2547ae28e69790ab541d459c080ec8b1f3efab2,analysis-table,ok
+2021-08-Cream_exp,Ethereum mainnet,eth-mainnet,1,Attack tx (first),0x0016745693d68d734faa408b94cdf2d6c95f511b50f47b03909dc599c1dd9ff6,analysis-table,ok
+2021-08-Cream_exp,Ethereum mainnet,eth-mainnet,2,Attack tx (first),0xc90468d698700757f33543039c7cb10d4ca49d57b5417789e7656e73019de674,analysis-table,ok
+2021-08-PolyNetwork_exp,Ethereum mainnet (plus BSC; Polygon),eth-mainnet,1,Attack txs (Ethereum),0xb1f70464bd95b774c6ce60fc706eb5f9e35cb5f06e6cfe7c17dcda46ffd59581,analysis-table,ok
+2021-08-PolyNetwork_exp,Ethereum mainnet (plus BSC; Polygon),eth-mainnet,2,Attack txs (Ethereum),0xad7a2c70c958fcd3effbf374d0acf3774a9257577625ae4c838e24b0de17602a,analysis-table,ok
+2021-08-Popsicle_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcd7dae143a4c0223349c16237ce4cd7696b1638d116a72755231ede872ab70fc,analysis-table,ok
+2021-08-WaultFinance_exp,BNB Chain (BSC),bnb-mainnet,1,Attack tx,0x31262f15a5b82999bf8d9d0f7e58dcb1656108e6031a2797b612216a95e1670e,analysis-table,ok
+2021-08-XSURGE_exp,BNB Chain (BSC),flow-mainnet,1,Attack tx (family),0x8c93d6e5d6b3ec7478b4195123a696dbc82a3441be090e048fe4b33a242ef09d,analysis-table,ok
+2021-09-DaoMaker_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x96bf6bd14a81cf19939c0b966389daed778c3a9528a6c5dd7a4d980dec966388,analysis-table,ok
+2021-09-DaoMaker_exp,Ethereum mainnet,eth-mainnet,2,Attack tx,0xd5e2edd6089dcf5dca78c0ccbdf659acedab173a8ab3cb65720e35b640c0af7c,analysis-table,ok
+2021-09-Nimbus_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2021-09-NowSwap_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2021-09-Sushimiso_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2021-09-ZABU_exp,Avalanche C-Chain,avalanche-mainnet,1,Attack txs,0xf76b37ed46c218d4b791e9769b139c3e1f43d1888f37ff0a647c7a8bb58528fb,analysis-table,ok
+2021-09-ZABU_exp,Avalanche C-Chain,avalanche-mainnet,2,Attack txs,0x0d65ce5c7a0c072b14ec5da08488d07778f334a7ddb6b7a30df97f274f3e1eb3,analysis-table,ok
+2021-09-ZABU_exp,Avalanche C-Chain,avalanche-mainnet,3,Attack txs,0x8b3042e55a63f39bb388240a089cf4d51e59abe7cb0bff303c6dbb19eaeb75ac,analysis-table,ok
+2021-10-Cream_2_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x0fe2542079644e107cbf13690eb9c2c65963ccb79089ff96bfaf8dced2331c92,analysis-table,ok
+2021-10-IndexedFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack txs,0x44aad3b853866468161735496a5d9cc961ce5aa872924c5d78673076b1cd95aa,analysis-table,ok
+2021-10-IndexedFinance_exp,Ethereum mainnet,eth-mainnet,2,Attack txs,0xbde4521c5ac08d0033019993b0e7e1d29b1457e80e7743d318a3c27649ca4417,analysis-table,ok
+2021-11-Mono_exp,Ethereum mainnet (+ Polygon),eth-mainnet,1,Attack tx,0x9f185c75bb0d3c0c282d8aef333c2a82a89c0c3043b6cd9d8ed4a26afd6f8e89,analysis-table,ok
+2021-11-Ploutoz_exp,BSC,bnb-mainnet,1,cited in summary,0x7fe46c2746855dd57e18f4d33522849ff192e4e26c74835799ba8dab89099457,analysis-head,ok
+2021-12-Grim_exp,Fantom Opera,fantom-mainnet,1,cited in summary,0x19315e5b150d0a83e797203bb9c957ec1fa8a6f404f4f761d970cb29a74a5dd6,analysis-head,ok
+2021-12-NerveBridge_exp,BSC,bnb-mainnet,1,Attack tx,0xea95925eb0438e04d0d81dc270a99ca9fa18b94ca8c6e34272fc9e09266fcf1d,analysis-table,ok
+2021-12-Visor_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x69272d8c84d67d1da2f6425b339192fa472898dce936f24818fec3cee8d8906d,analysis-head,ok
+2022-01-Anyswap_exp,Ethereum mainnet (+ attacks on BNB Chain; Polygon; Avalanche; Moonriver etc.),eth-mainnet,1,Attack tx,0xe50ed602bd916fc304d53c4fed236698b71691a95774ff0aeeb74b699c6227f7,analysis-table,ok
+2022-01-Qubit_exp,Ethereum mainnet (Ethereum→BSC bridge,eth-mainnet,1,Attack tx,0xc6f4dde74fdbf9f907ca7ba5f4f5e83a2ad45d3e1f9f76e5c8e2a16a4c8b2f8a,analysis-table,ok
+2022-01-Qubit_exp,Ethereum mainnet (Ethereum→BSC bridge,eth-mainnet,2,Attack tx,0x50946e3e4ccb7d39f3512b7ecb75df66e6868b9af0eee8a7e4b61ef8a459518e,analysis-table,ok
+2022-02-BuildF_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-02-Meter_exp,Moonriver (PoC fork); with the incident spanning Ethereum; BSC; Moonriver; Meter Network,moonriver-mainnet,1,Attack tx,0x5a87c24d0665c8f67958099d1ad22e39a03aa08d47d00b7276b8d42294ee0591,analysis-table,ok
+2022-02-Sandbox_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-02-TecraSpace_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x81e9918e248d14d78ff7b697355fd9f456c6d7881486ed14fdfb69db16631154,analysis-table,ok
+2022-03-Agave_exp,Gnosis (xDai),gnosis-mainnet,1,Attack tx,0xa262141abcf7c127b88b4042aee8bf601f4f3372c9471dbd75cb54e76524f18e,analysis-table,ok
+2022-03-Auctus_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-03-Bacon_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-03-CompoundTusd_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-03-Fantasm_exp,Fantom (+ BNB Chain and Ethereum for funding/laundering),eth-mainnet,0,-,,none,no-txhash
+2022-03-HundredFinance_exp,Gnosis (xDai),gnosis-mainnet,1,Attack tx,0x534b84f657883ddc1b66a314e8b392feb35024afdec61dfe8e7c510cfac1a098,analysis-table,ok
+2022-03-LiFi_exp,Ethereum mainnet (cross-chain aggregator,eth-mainnet,1,Attack tx,0xa055c1e29bfb3a71e752e2ef8dc5bf348f59d97884bb704abbf88b557139f790,analysis-table,ok
+2022-03-OneRing_exp,Fantom,fantom-mainnet,1,Attack tx,0xca8dd33850e29cf138c8382e17a19e77d7331b57c7a8451648788bbb26a70145,analysis-table,ok
+2022-03-Paraluni_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-03-RedactedCartel_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-03-Revest_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0xe0b0c2672b760bef4e2851e91c69c8c0ad135c6987bbf1f43f5846d89e691428,analysis-head,ok
+2022-03-Ronin_exp,Ethereum mainnet (bridge contract),eth-mainnet,0,-,,none,no-txhash
+2022-03-TreasureDAO_exp,Arbitrum,arb-mainnet,1,Attack tx,0x82a5ff772c186fb3f62bf9a8461aeadd8ea0904025c3330a4d247822ff34bc02,analysis-table,ok
+2022-03-Umbrella_exp,Ethereum mainnet + BSC,bnb-mainnet,1,Attack tx,0x33479bcfbc792aa0f8103ab0d7a3784788b5b0e1467c81ffbed1b7682660b4fa,analysis-table,ok
+2022-03-Umbrella_exp,Ethereum mainnet + BSC,bnb-mainnet,2,Attack tx,0x784b68dc7d06ee181f3127d5eb5331850b5e690cc63dd099cd7b8dc863204bf6,analysis-table,ok
+2022-04-AkutarNFT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x62d280abc60f8b604175ab24896c989e6092e496ac01f2f5399b2a62e9feaacf,analysis-table,ok
+2022-04-Beanstalk_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcd314668aaa9bb442bf1d273f1d1c8a7a47ef0f1d01d6c2030b0ff4af2da1198,analysis-table,ok
+2022-04-Elephant_Money_exp,BSC (chainId 56),eth-mainnet,1,cited in summary,0xf678370cf3ee8d5df5ae319577b46bf3834ec6ffb44f2c1ebe86ed702b0b22a2,analysis-head,ok
+2022-04-Gym_1_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-04-Rari_exp,Ethereum mainnet (+ an Arbitrum deployment,eth-mainnet,0,-,,none,no-txhash
+2022-04-Rikkei_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x93a9b022df260f1953420cd3e18789e7d1e095459e36fe2eb534918ed1687492,analysis-table,ok
+2022-04-Saddle_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-04-Wdoge_exp,BSC,bnb-mainnet,1,Attack tx,0x4f2005e3815c15d1a9abd8588dd1464769a00414a6b7adcbfd75a5331d378e1d,analysis-table,ok
+2022-04-Zeed_exp,BSC,bnb-mainnet,1,Attack tx,0x0507476234193a9a5c7ae2c47e4c4b833a7c3923cefc6fd7667b72f3ca3fa83a,analysis-table,ok
+2022-04-cftoken_exp,BSC,bnb-mainnet,1,Attack tx,0xc7647406542f8f2473a06fea142d223022370aa5722c044c2b7ea030b8965dd0,analysis-table,ok
+2022-04-deus_exp,Fantom (chainId 250),fantom-mainnet,1,Attack tx,0x39825ff84b44d9c9983b4cff464d4746d1ae5432977b9a65a92ab47edac9c9b5,analysis-table,ok
+2022-04-deus_exp,Fantom (chainId 250),fantom-mainnet,2,Attack tx,0x33e48143c6ea17476eeabfa202d8034190ea3f2280b643e2570c54265fe33c98,analysis-table,ok
+2022-05-Bayc_apecoin_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xeb8c3bebed11e2e4fcd30cbfc2fb3c55c4ca166003c7f7d319e78eaab9747098,analysis-table,ok
+2022-05-FortressLoans_exp,BSC (with Ethereum-side laundering,eth-mainnet,1,Attack tx,0x13d19809b19ac512da6d110764caee75e2157ea62cb70937c8d9471afcb061bf,analysis-table,ok
+2022-05-HackDao_exp,BSC,bnb-mainnet,1,cited in summary,0x04673c95054247588bb8380dbc7d361f08f8f0baa319366f48ad46e51d08422d,analysis-head,ok
+2022-05-Novo_exp,BSC,bnb-mainnet,1,Attack tx,0xc346adf14e5082e6df5aeae650f3d7f606d7e08247c2b856510766b4dfcdc57f,analysis-table,ok
+2022-06-Discover_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-06-Gym_2_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-06-Harmony_multisig_exp,Ethereum mainnet (Ethereum-side manager),eth-mainnet,1,Attack tx,0x27981c7289c372e601c9475e5b5466310be18ed10b59d1ac840145f6e7804c97,analysis-table,ok
+2022-06-InverseFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x600373f67521324c8068cfd025f121a0843d57ec813411661b07edc5ff781842,analysis-table,ok
+2022-06-Optimism_exp,Optimism (L2) — with the matching L1 Gnosis Safe at the same address,opt-mainnet,0,-,,none,no-txhash
+2022-06-Snood_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-06-XCarnival_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x422e7b0a449deba30bfe922b5c34282efbdbf860205ff04b14fd8129c5b91433,analysis-table,ok
+2022-06-XCarnival_exp,Ethereum mainnet,eth-mainnet,2,Attack tx,0xabfcfaf3620bbb2d41a3ffea6e31e93b9b5f61c061b9cfc5a53c74ebe890294d,analysis-table,ok
+2022-07-Audius_exp,Ethereum mainnet,eth-mainnet,1,Attack txs,0xfefd829e246002a8fd061eede7501bccb6e244a9aacea0ebceaecef5d877a984,analysis-table,ok
+2022-07-Audius_exp,Ethereum mainnet,eth-mainnet,2,Attack txs,0x3c09c6306b67737227edc24c663462d870e7c2bf39e9ab66877a980c900dd5d5,analysis-table,ok
+2022-07-Audius_exp,Ethereum mainnet,eth-mainnet,3,Attack txs,0x4227bca8ed4b8915c7eec0e14ad3748a88c4371d4176e716e8007249b9980dc9,analysis-table,ok
+2022-07-Audius_exp,Ethereum mainnet,eth-mainnet,4,Attack txs,0x82fc23992c7433fffad0e28a1b8d11211dc4377de83e88088d79f24f4a3f28b3,analysis-table,ok
+2022-07-FlippazOne_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8bded20c1db5a1d5f595b15e682a95ce11d3c895d6031147fa49c4ffa5729a30,analysis-table,ok
+2022-07-FlippazOne_exp,Ethereum mainnet,eth-mainnet,2,Attack tx,0xf2cc19d4c8bfb04e35789e9b716c5f1ba8b893df3a821b104ed5f845230a3762,analysis-table,ok
+2022-07-LPC_exp,BSC,bnb-mainnet,1,Attack tx,0x0e970ed84424d8ea51f6460ce6105ab68441d4450a80bc8d749fdf01e504ed8c,analysis-table,ok
+2022-07-Omni_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-07-Quixotic_exp,Optimism,opt-mainnet,0,-,,none,no-txhash
+2022-07-SpaceGodzilla_exp,BSC,bnb-mainnet,1,Attack tx,0x7f183df11f1a0225b5eb5bb2296b5dc51c0f3570e8cc15f0754de8e6f8b4cca4,analysis-table,ok
+2022-08-ANCH_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-08-Circle_exp1,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa4e650772f6e6b7ecc0964fe4c3854850669d1467570a2fa2b6edfa0f112c4b7,analysis-table,ok
+2022-08-Circle_exp2,Ethereum mainnet,eth-mainnet,1,Attack tx,0xf1818f62c635e5c80ef16b7857da812c74ce330ebed46682b4d173bffe84c666,analysis-table,ok
+2022-08-DDC_exp,BSC,bnb-mainnet,1,Attack tx,0xd08cfb22d14bc4f2808970b5ce2557124ae3d7dc9fda756647a3427b8275f054,analysis-table,ok
+2022-08-EGD_Finance_exp,BSC,bnb-mainnet,1,Attack tx,0x50da0b1b6e34bce59769157df769eb45fa11efc7d0e292900d6b0a86ae66a2b3,analysis-table,ok
+2022-08-EtnProduct_exp,BSC,bnb-mainnet,1,Attack tx,0x72321a3b50bb68ac3b46b0ab973b0e87b6c48ab73d23c4ba2cb73527f978d995,analysis-table,ok
+2022-08-LuckyTiger_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x804ff3801542bff435a5d733f4d8a93a535d73d0de0f843fd979756a7eab26af,analysis-table,ok
+2022-08-NomadBridge_exp,Ethereum mainnet (Nomad Bridge),eth-mainnet,1,Attack tx / PoC,0xa5fe9d044e4f3e5aa5bc4c0709333cd2190cba0f4e7f16bcf73f49f83e4a5460,analysis-table,ok
+2022-08-Qixi_exp,BSC,bnb-mainnet,1,Attack tx,0x16be4fe1c8fcab578fcb999cbc40885ba0d4ba9f3782a67bd215fb56dc579062,analysis-table,ok
+2022-08-ReaperFarm_exp,Fantom Opera,fantom-mainnet,0,-,,none,no-txhash
+2022-08-XST_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x873f7c77d5489c1990f701e9bb312c103c5ebcdcf0a472db726730814bfd55f3,analysis-table,ok
+2022-09-BNB48MEVBot_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-09-BXH_exp,BSC,bnb-mainnet,1,Attack tx,0xa13c8c7a0c97093dba3096c88044273c29cebeee109e23622cd412dcca8f50f4,analysis-table,ok
+2022-09-BadGuysbyRPF_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb613c68b00c532fe9b28a50a91c021d61a98d907d0217ab9b44cd8d6ae441d9f,analysis-table,ok
+2022-09-DPC_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-09-MEVbadc0de_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2022-09-NXUSD_exp,Avalanche C-Chain,avalanche-mainnet,1,Attack tx,0x0ab12913f9232b27b0664cd2d50e482ad6aa896aeb811b53081712f42d54c026,analysis-table,ok
+2022-09-NewFreeDAO_exp,BSC,bnb-mainnet,1,Attack tx (Tx1),0x1fea385acf7ff046d928d4041db017e1d7ead66727ce7aacb3296b9d485d4a26,analysis-table,ok
+2022-09-RADT_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-09-ROI_exp,BSC,bnb-mainnet,1,Attack txs,0x0e14cb7eabeeb2a819c52f313c986a877c1fa19824e899d1b91875c11ba053b0,analysis-table,ok
+2022-09-ROI_exp,BSC,bnb-mainnet,2,Attack txs,0x1c0be5ed5f6b22a0073d4013a15fef38b18786e9acfd5ac1c22bc77bbc13de2a,analysis-table,ok
+2022-09-Shadowfi_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-09-THB_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-09-Yyds_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-09-ZoomproFinance_exp,BSC,bnb-mainnet,1,Attack tx,0xe176bd9cfefd40dc03508e91d856bd1fe72ffc1e9260cd63502db68962b4de1a,analysis-table,ok
+2022-10-ATK_exp,BSC,bnb-mainnet,1,Attack tx,0xb181e88e6b37ee9986f2a57aefb94779402fdb928654aa7c1dda5138b90d0e14,analysis-table,ok
+2022-10-BEGO_exp,BSC,bnb-mainnet,1,Attack tx,0x9f4ef3cc55b016ea6b867807a09f80d1b2e36f6cd6fccfaf0182f46060332c57,analysis-table,ok
+2022-10-BabySwap_exp,BSC,bnb-mainnet,1,Attack tx,0xcca7ea9d48e00e7e32e5d005b57ec3cac28bc3ad0181e4ca208832e62aa52efe,analysis-table,ok
+2022-10-Carrot_exp,BSC,bnb-mainnet,1,Attack tx,0xa624660c29ee97f3f4ebd36232d8199e7c97533c9db711fa4027994aa11e01b9,analysis-table,ok
+2022-10-EFLeverVault_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x160c5950a01b88953648ba90ec0a29b0c5383e055d35a7835d905c53a3dda01e,analysis-head,ok
+2022-10-HEALTH_exp,BSC,bnb-mainnet,1,Attack tx,0xae8ca9dc8258ae32899fe641985739c3fa53ab1f603973ac74b424e165c66ccf,analysis-table,ok
+2022-10-HPAY_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-10-INUKO_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2022-10-MEVa47b_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x35ecf595864400696853c53edf3e3d60096639b6071cadea6076c9c6ceb921c1,analysis-table,ok
+2022-10-Market_exp,Polygon,polygon-mainnet,1,Attack tx,0xb8efe839da0c89daa763f39f30577dc21937ae351c6f99336a0017e63d387558,analysis-table,ok
+2022-10-MulticallWithoutCheck_exp,Polygon PoS,polygon-mainnet,0,-,,none,no-txhash
+2022-10-N00d_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8037b3dc0bf9d5d396c10506824096afb8125ea96ada011d35faa89fa3893aea,analysis-table,ok
+2022-10-OlympusDao_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x3ed75df83d907412af874b7998d911fdf990704da87c2b1a8cf95ca5d21504cf,analysis-table,ok
+2022-10-PLTD_exp,BSC,bnb-mainnet,1,Attack tx,0x8385625e9d8011f4ad5d023d64dc7985f0315b6a4be37424c7212fe4c10dafe0,analysis-table,ok
+2022-10-RES_exp,BSC,bnb-mainnet,1,cited in summary,0xe59fa48212c4ee716c03e648e04f0ca390f4a4fc921a890fded0e01afa4ba96d,analysis-head,ok
+2022-10-RES_exp,BSC,bnb-mainnet,2,cited in summary,0xef19a4dfd69874d5efda3e38b5a19cae4e0b0bdc95769760bd85ede4d15609ac,analysis-head,ok
+2022-10-RL_exp,BSC,bnb-mainnet,1,Attack tx,0xe15d261403612571edf8ea8be78458b88989cf1877f0b51af9159a76b74cb466,analysis-table,ok
+2022-10-RabbyWallet_SwapRouter_exp,Ethereum mainnet (same contract on 19 chains),eth-mainnet,1,Attack tx,0x914c1ae4f03657064f0b1d5ddc6e06f39e82bce6fb2f726efdca52c092fbfc26,analysis-table,ok
+2022-10-TeamFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb2e3ea72d353da43a2ac9a8f1670fd16463ab370e563b9b5b26119b2601277ce,analysis-table,ok
+2022-10-Templedao_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8c3f442fc6d640a6ff3ea0b12be64f1d4609ea94edd2966f42c01cd9bdcf04b5,analysis-table,ok
+2022-10-TransitSwap_exp,BSC; Ethereum; Polygon; Tron; Avalanche (PoC: BSC),eth-mainnet,1,Attack tx,0x181a7882aac0eab1036eedda25bc95a16e10f61b5df2e99d240a16c334b9b189,analysis-table,ok
+2022-10-ULME_exp,BSC,bnb-mainnet,1,Attack tx,0xdb9a13bc970b97824e082782e838bdff0b76b30d268f1d66aac507f1d43ff4ed,analysis-table,ok
+2022-10-Uerii_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xf4a3d0e01bbca6c114954d4a49503fc94dfdbc864bded5530b51a207640d86b5,analysis-table,ok
+2022-10-VTF_exp,BSC,bnb-mainnet,1,Attack txs,0xeeaf7e9662a7488ea724223c5156e209b630cdc21c961b85868fe45b64d9b086,analysis-table,ok
+2022-10-VTF_exp,BSC,bnb-mainnet,2,Attack txs,0xc2d2d7164a9d3cfce1e1dac7dc328b350c693feb0a492a6989ceca7104eef9b7,analysis-table,ok
+2022-10-XaveFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc18ec2eb7d41638d9982281e766945d0428aaeda6211b4ccb6626ea7cff31f4a,analysis-table,ok
+2022-11-AUR_exp,BSC,bnb-mainnet,1,Attack txs,0xb3bc6ca257387eae1cea3b997eb489c1a9c208d09ec4d117198029277468e25d,analysis-table,ok
+2022-11-AUR_exp,BSC,bnb-mainnet,2,Attack txs,0x7f031e8543e75bd5c85168558be89d2e08b7c02a32d07d76517cdbb10e279782,analysis-table,ok
+2022-11-Annex_exp,BSC,bnb-mainnet,1,Attack tx,0x3757d177482171dcfad7066c5e88d6f0f0fe74b28f32e41dd77137cad859c777,analysis-table,ok
+2022-11-BDEX_exp,BSC,bnb-mainnet,1,Attacker tx,0xe7b7c974e51d8bca3617f927f86bf907a25991fe654f457991cbf656b190fe94,analysis-table,ok
+2022-11-BrahTOPG_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xeaef2831d4d6bca04e4e9035613be637ae3b0034977673c1c2f10903926f29c0,analysis-table,ok
+2022-11-DFX_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6bfd9e286e37061ed279e4f139fbc03c8bd707a2cdd15f7260549052cbba79b7,analysis-table,ok
+2022-11-Kashi_exp,Ethereum,eth-mainnet,1,Attack tx,0x3d163bfbec5686d428a6d43e45e2626a220cc4fcfac7620c620b82c1f2537c78,analysis-table,ok
+2022-11-MBC_ZZSH_exp,BSC,bnb-mainnet,1,Attack tx,0xdc53a6b5bf8e2962cf0e0eada6451f10956f4c0845a3ce134ddb050365f15c86,analysis-table,ok
+2022-11-MEV_0ad8_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x674f74b30a3d7bdf15fa60a7c29d96a402ea894a055f624164a8009df98386a0,analysis-table,ok
+2022-11-MooCAKECTX_exp,BSC,bnb-mainnet,1,Attack tx,0x03d363462519029cf9a544d44046cad0c7e64c5fb1f2adf5dd5438a9a0d2ec8e,analysis-table,ok
+2022-11-NUM_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8a8145ab28b5d2a2e61d74c02c12350731f479b3175893de2014124f998bff32,analysis-table,ok
+2022-11-Polynomial_exp,Optimism,opt-mainnet,1,Attack tx,0x9f34ae044cbbf3f1603769dcd90163add48348dde7e1dda41817991935ebfa2f,analysis-table,ok
+2022-11-SDAO_exp,BSC,bnb-mainnet,1,Attacker tx,0xb3ac111d294ea9dedfd99349304a9606df0b572d05da8cedf47ba169d10791ed,analysis-table,ok
+2022-11-SEAMAN_exp,BSC,bnb-mainnet,1,Attack tx,0x6f1af27d08b10caa7e96ec3d580bf39e29fd5ece00abda7d8955715403bf34a8,analysis-table,ok
+2022-11-SheepFarm_exp,BSC,bnb-mainnet,1,Attack txs,0x5735026e5de6d1968ab5baef0cc436cc0a3f4de4ab735335c5b1bd31fa60c582,analysis-table,ok
+2022-11-SheepFarm_exp,BSC,bnb-mainnet,2,Attack txs,0x8b3e0e3ea04829f941ca24c85032c3b4aeb1f8b1b278262901c2c5847dc72f1c,analysis-table,ok
+2022-11-UEarnPool_exp,BSC,bnb-mainnet,1,Attacker txs,0xb83f9165952697f27b1c7f932bcece5dfa6f0d2f9f3c3be2bb325815bfd834ec,analysis-table,ok
+2022-11-UEarnPool_exp,BSC,bnb-mainnet,2,Attacker txs,0x824de0989f2ce3230866cb61d588153e5312151aebb1e905ad775864885cd418,analysis-table,ok
+2022-12-AES_exp,BSC,bnb-mainnet,1,Attack tx,0xca4d0d24aa448329b7d4eb81be653224a59e7b081fc7a1c9aad59c5a38d0ae19,analysis-table,ok
+2022-12-APC_exp,BSC,bnb-mainnet,1,Attack txs (live),0xbcaecea2044101c80f186ce5327bec796cd9e054f0c240ddce93e2aead337370,analysis-table,ok
+2022-12-APC_exp,BSC,bnb-mainnet,2,Attack txs (live),0xf2d4559aeb945fb8e4304da5320ce6a2a96415aa70286715c9fcaf5dbd9d7ed2,analysis-table,ok
+2022-12-BBOX_exp,BSC,bnb-mainnet,1,Attack tx,0xac57c78881a7c00dfbac0563e21b5ae3a8e3f9d1b07198a27313722a166cc0a3,analysis-table,ok
+2022-12-BGLD_exp,BSC,bnb-mainnet,1,Attack tx,0xea108fe94bfc9a71bb3e4dee4a1b0fd47572e6ad6aba8b2155ac44861be628ae,analysis-table,ok
+2022-12-DFS_exp,BSC,bnb-mainnet,1,Attack tx,0xcddcb447d64c2ce4b3ac5ebaa6d42e26d3ed0ff3831c08923c53ea998f598a7c,analysis-table,ok
+2022-12-Defrost_exp,Avalanche,avalanche-mainnet,1,Attack tx,0xc6fb8217e45870a93c25e2098f54f6e3b24674a3083c30664867de474bf0212d,analysis-table,ok
+2022-12-ElasticSwap_exp,Avalanche C-Chain; fork block 23563709,eth-mainnet,1,Reference tx,0xb36486f032a450782d5d2fac118ea90a6d3b08cac3409d949c59b43bcd6dbb8f,analysis-table,ok
+2022-12-FPR_exp,BSC,bnb-mainnet,1,registry,0xec1b969e1435a1449dd5179404c54b5c60e49f15a1bf6bf8922e8d2978102f4a,registry-src,ok
+2022-12-FPR_exp,BSC,bnb-mainnet,2,registry,0x1b66170220287bd90f72a97368f8dea2420a24c9585e9f39bf236af6d2a7dde6,registry-src,ok
+2022-12-FPR_exp,BSC,bnb-mainnet,3,registry,0x43da4322052b045f442cdfc03bcccc797d3bba467beda501222c35d8fd0ebd81,registry-src,ok
+2022-12-FPR_exp,BSC,bnb-mainnet,4,registry,0x1f8e814029a073c52a8668e6ff5bb3264445a8b29886cc9e3ca8ed5f89ccacd3,registry-src,ok
+2022-12-JAY_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd4fafa1261f6e4f9c8543228a67caf9d02811e4ad3058a2714323964a8db61f6,analysis-table,ok
+2022-12-Lodestar_exp,Arbitrum,arb-mainnet,1,Attack tx,0xc523c6307b025ebd9aef155ba792d1ba18d5d83f97c7a846f267d3d9a3004e8c,analysis-table,ok
+2022-12-MEVbot_0x28d9_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x313d23bdd9277717e3088f32c976479c09d4b8a94d5d94deb835d157fd0850ce,analysis-table,ok
+2022-12-MUMUG_exp,Avalanche,avalanche-mainnet,1,Attack tx,0xab39a17cdc200c812ecbb05aead6e6f574712170eafbd73736b053b168555680,analysis-table,ok
+2022-12-Nmbplatform_exp,BSC,bnb-mainnet,1,Attack txs,0x7d2d8d2cda2d81529e0e0af90c4bfb39b6e74fa363c60b031d719dd9d153b012,analysis-table,ok
+2022-12-Nmbplatform_exp,BSC,bnb-mainnet,2,Attack txs,0x42f56d3e86fb47e1edffa59222b33b73e7407d4b5bb05e23b83cb1771790f6c1,analysis-table,ok
+2022-12-NovaExchange_exp,BSC,bnb-mainnet,1,Attack tx,0xf743dba906255cf6f75f8243ef8192f2a211aacf03df99322584686b5c445c23,analysis-table,ok
+2022-12-Overnight_exp,Avalanche C-Chain,avalanche-mainnet,0,-,,none,no-txhash
+2022-12-RFB_exp,BSC,bnb-mainnet,1,Reference tx,0xcc8fdb3c6af8bb9dfd87e913b743a13bbf138a143c27e0f387037887d28e3c7a,analysis-table,ok
+2022-12-Rubic_exp,Ethereum mainnet,eth-mainnet,1,Reference tx,0x9a97d85642f956ad7a6b852cf7bed6f9669e2c2815f3279855acf7f1328e7d46,analysis-table,ok
+2022-12-TIFI_exp,BSC,bnb-mainnet,1,Attack tx,0x1c5272ce35338c57c6b9ea710a09766a17bbf14b61438940c3072ed49bfec402,analysis-table,ok
+2023-01-BEVO_exp,BSC,bnb-mainnet,1,Attack tx,0xb97502d3976322714c828a890857e776f25c79f187a32e2d548dda1c315d2a7d,analysis-table,ok
+2023-01-BRA_exp,BSC,bnb-mainnet,1,Attack tx (reproduced),0x6759db55a4edec4f6bedb5691fc42cf024be3a1a534ddcc7edd471ef205d4047,analysis-table,ok
+2023-01-GDS_exp,BSC,bnb-mainnet,1,Attack txs,0xf9b6cc083f6e0e41ce5e5dd65b294abf577ef47c7056d86315e5e53aa662251e,analysis-table,ok
+2023-01-Midas_exp,Polygon,polygon-mainnet,1,Attack tx,0x0053490215baf541362fc78be0de98e3147f40223238d5b12512b3e26c0a2c2f,analysis-table,ok
+2023-01-OmniEstate_exp,BSC,bnb-mainnet,1,Attack txs,0x49bed801b9a9432728b1939951acaa8f2e874453d39c7d881a62c2c157aa7613,analysis-table,ok
+2023-01-OmniEstate_exp,BSC,bnb-mainnet,2,Attack txs,0xa916674fb8203fac6d78f5f9afc604be468a514aa61ea36c6d6ef26ecfbd0e97,analysis-table,ok
+2023-01-QTN_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x37cb8626e45f0749296ef080acb218e5ccc7efb2ae4d39c952566dc378ca1c4c,analysis-table,ok
+2023-01-RoeFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x927b784148b60d5233e57287671cdf67d38e3e69e5b6d0ecacc7c1aeaa98985b,analysis-table,ok
+2023-01-SHOCO_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2e832f044b4a0a0b8d38166fe4d781ab330b05b9efa9e72a7a0895f1b984084b,analysis-table,ok
+2023-01-TINU_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6200bf5c43c214caa1177c3676293442059b4f39eb5dbae6cfd4e6ad16305668,analysis-table,ok
+2023-01-ThoreumFinance_exp,BSC,bnb-mainnet,1,Attack tx,0x3fe3a1883f0ae263a260f7d3e9b462468f4f83c2c88bb89d1dee5d7d24262b51,analysis-table,ok
+2023-01-UFDao_exp,BSC,bnb-mainnet,1,Attack tx,0x933d19d7d822e84e34ca47ac733226367fbee0d9c0c89d88d431c4f99629d77a,analysis-table,ok
+2023-01-Upswing_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x4b3df6e9c68ae482c71a02832f7f599ff58ff877ec05fed0abd95b31d2d7d912,analysis-table,ok
+2023-02-BonqDAO_exp,Polygon,polygon-mainnet,1,Attack txs,0x31957ecc43774d19f54d9968e95c69c882468b46860f921668f2c55fadd51b19,analysis-table,ok
+2023-02-BonqDAO_exp,Polygon,polygon-mainnet,2,Attack txs,0xa02d0c3d16d6ee0e0b6a42c3cc91997c2b40c87d777136dedebe8ee0f47f32b1,analysis-table,ok
+2023-02-CowSwap_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x90b468608fbcc7faef46502b198471311baca3baab49242a4a85b73d4924379b,analysis-table,ok
+2023-02-DYNA_exp,BSC,bnb-mainnet,1,Attack txs,0x06bbe093d9b84783b8ca92abab5eb8590cb2321285660f9b2a529d665d3f18e4,analysis-table,ok
+2023-02-DYNA_exp,BSC,bnb-mainnet,2,Attack txs,0xc09678fec49c643a30fc8e4dec36d0507dae7e9123c270e1f073d335deab6cf0,analysis-table,ok
+2023-02-Dexible_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x138daa4cbeaa3db42eefcec26e234fc2c89a4aa17d6b1870fc460b2856fd11a6,analysis-table,ok
+2023-02-EFVault_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1fe5a53405d00ce2f3e15b214c7486c69cbc5bf165cf9596e86f797f62e81914,analysis-table,ok
+2023-02-FDP_exp,BSC,bnb-mainnet,1,Attack tx,0x09925028ce5d6a54801d04ff8f39e79af6c24289e84b301ddcdb6adfa51e901b,analysis-table,ok
+2023-02-LaunchZone_exp,BSC,bnb-mainnet,1,Attack tx,0xaee8ef10ac816834cd7026ec34f35bdde568191fe2fa67724fcf2739e48c3cae,analysis-table,ok
+2023-02-Orion_exp,Ethereum mainnet (+ BSC),eth-mainnet,1,Attack txs,0xa6f63fcb6bec8818864d96a5b1bb19e8bd85ee37b2cc916412e720988440b2aa,analysis-table,ok
+2023-02-Orion_exp,Ethereum mainnet (+ BSC),eth-mainnet,2,Attack txs,0xfb153c572e304093023b4f9694ef39135b6ed5b2515453173e81ec02df2e2104,analysis-table,ok
+2023-02-Platypus_exp,Avalanche,avalanche-mainnet,1,Attack tx,0x1266a937c2ccd970e5d7929021eed3ec593a95c68a99b4920c2efa226679b430,analysis-table,ok
+2023-02-RevertFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xdaccbc437cb07427394704fbcc8366589ffccf974ec6524f3483844b043f31d5,analysis-table,ok
+2023-02-Sheep_exp,BSC,bnb-mainnet,1,Attack tx,0x61293c6dd5211a98f1a26c9f6821146e12fb5e20c850ad3ed2528195c8d4c98e,analysis-table,ok
+2023-02-Starlink_exp,BSC,bnb-mainnet,1,Attack tx,0x146586f05a4513136deab3557ad15df8f77ffbcdbd0dd0724bc66dbeab98a962,analysis-table,ok
+2023-02-SwapX_exp,BSC,bnb-mainnet,1,Attack tx,0x3ee23c1585474eaa4f976313cafbc09461abb781d263547c8397788c68a00160,analysis-table,ok
+2023-02-USDs_exp,Arbitrum,arb-mainnet,1,Attack tx,0xfaf84cabc3e1b0cf1ff1738dace1b2810f42d98baeea17b146ae032f0bdf82d5,analysis-table,ok
+2023-02-dForce_exp,Arbitrum,arb-mainnet,1,Attack tx,0x5db5c2400ab56db697b3cc9aa02a05deab658e1438ce2f8692ca009cc45171dd,analysis-table,ok
+2023-03-BIGFI_exp,BSC,bnb-mainnet,1,Attack tx,0x9fe19093a62a7037d04617b3ac4fbf5cb2d75d8cb6057e7e1b3c75cbbd5a5adc,analysis-table,ok
+2023-03-DBW_exp,BSC,bnb-mainnet,1,Attack tx,0x3b472f87431a52082bae7d8524b4e0af3cf930a105646259e1249f2218525607,analysis-table,ok
+2023-03-DKP_exp,BSC,bnb-mainnet,1,Attack txs,0x0c850f54c1b497c077109b3d2ef13c042bb70f7f697201bcf2a4d0cb95e74271,analysis-table,ok
+2023-03-DKP_exp,BSC,bnb-mainnet,2,Attack txs,0x2d31e45dce58572a99c51357164dc5283ff0c02d609250df1e6f4248bd62ee01,analysis-table,ok
+2023-03-Euler_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc310a0affe2169d1f6feec1c63dbc7f7c62a887fa48795d327d4d2da2d6b111d,analysis-table,ok
+2023-03-Paraspace_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe3f0d14cfb6076cabdc9057001c3fafe28767a192e88005bc37bd7d385a1116a,analysis-table,ok
+2023-03-Phoenix_exp,Polygon,polygon-mainnet,1,Attack tx,0x6fa6374d43df083679cdab97149af8207cda2471620a06d3f28b115136b8e2c4,analysis-table,ok
+2023-03-Thena_exp,BSC,bnb-mainnet,1,Attack tx,0xdf6252854362c3e96fd086d9c3a5397c303d265649aee0b023176bb49cf00d4b,analysis-table,ok
+2023-03-poolz_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2023-03-safeMoon_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2023-04-0vix_exp,Polygon,polygon-mainnet,1,Attack tx,0x10f2c28f5d6cd8d7b56210b4d5e0cece27e45a30808cd3d3443c05d4275bb008,analysis-table,ok
+2023-04-Allbridge_exp,BSC,bnb-mainnet,1,Attack tx,0x7ff1364c3b3b296b411965339ed956da5d17058f3164425ce800d64f1aef8210,analysis-table,ok
+2023-04-Allbridge_exp2,BSC,bnb-mainnet,1,Attack tx,0x7ff1364c3b3b296b411965339ed956da5d17058f3164425ce800d64f1aef8210,analysis-table,ok
+2023-04-Axioma_exp,BSC,bnb-mainnet,1,Attack tx,0x05eabbb665a5b99490510d0b3f93565f394914294ab4d609895e525b43ff16f2,analysis-table,ok
+2023-04-HundredFinance_2_exp,Optimism,opt-mainnet,1,Attack tx,0x6e9ebcdebbabda04fa9f2e3bc21ea8b2e4fb4bf4f4670cb8483e2f0b2604f451,analysis-table,ok
+2023-04-MetaPoint_exp,BSC,bnb-mainnet,1,Reference txs,0xdb01fa33bf5b79a3976ed149913ba0a18ddd444a072a2f34a0042bf32e4e7995,analysis-table,ok
+2023-04-MetaPoint_exp,BSC,bnb-mainnet,2,Reference txs,0x41853747231dcf01017cf419e6e4aa86757e59479964bafdce0921d3e616cc67,analysis-table,ok
+2023-04-OLIFE_exp,BSC,bnb-mainnet,1,Attack tx,0xa21692ffb561767a74a4cbd1b78ad48151d710efab723b1efa5f1e0147caab0a,analysis-table,ok
+2023-04-Paribus_exp,Arbitrum,arb-mainnet,1,Attack tx,0x0e29dcf4e9b211a811caf00fc8294024867bffe4ab2819cc1625d2e9d62390af,analysis-table,ok
+2023-04-Sentiment_exp,Arbitrum,arb-mainnet,1,Attack tx,0xa9ff2b587e2741575daf893864710a5cbb44bb64ccdc487a100fa20741e0f74d,analysis-table,ok
+2023-04-Sushi_Router_exp,Ethereum mainnet,eth-mainnet,1,Sample attack tx,0x04b166e7b4ab5105a8e9c85f08f6346de1c66368687215b0e0b58d6e5002bc32,analysis-table,ok
+2023-04-Swapos_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2023-04-YearnFinance_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x055cec4fa4614836e54ea2e5cd3d14247ff3d61b85aa2a41f8cc876d131e0328,analysis-head,ok
+2023-04-YearnFinance_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0xd55e43c1602b28d4fd4667ee445d570c8f298f5401cf04e62ec329759ecda95d,analysis-head,ok
+2023-04-silo_finance_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2023-05-BabyDogeCoin_exp,BSC,bnb-mainnet,1,Attack tx,0x098e7394a1733320e0887f0de22b18f5c71ee18d48a0f6d30c76890fb5c85375,analysis-table,ok
+2023-05-Bitpaidio_exp,BSC,bnb-mainnet,1,Attack tx,0x1ae499ccf292a2ee5e550702b81a4a7f65cd03af2c604e2d401d52786f459ba6,analysis-table,ok
+2023-05-CS_exp,BSC,bnb-mainnet,1,Attack tx,0x906394b2ee093720955a7d55bff1666f6cf6239e46bea8af99d6352b9687baa4,analysis-table,ok
+2023-05-DEI_exp,Arbitrum,arb-mainnet,1,Attack tx,0xb1141785b7b94eb37c39c37f0272744c6e79ca1517529fec3f4af59d4c3c37ef,analysis-table,ok
+2023-05-ERC20TokenBank_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x578a195e05f04b19fd8af6358dc6407aa1add87c3167f053beb990d6b4735f26,analysis-table,ok
+2023-05-FAPEN_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2023-05-GPT_exp,BSC,bnb-mainnet,1,Attack tx,0xb77cb34cd01204bdad930d8c172af12462eef58dea16199185b77147d6533391,analysis-table,ok
+2023-05-HODLCapital_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xedc214a62ff6fd764200ddaa8ceae54f842279eadab80900be5f29d0b75212df,analysis-table,ok
+2023-05-Jimbo_exp,Arbitrum,arb-mainnet,1,Attack txs,0xf9baf8cee8973cf9700ae1b1f41c625d7a2abdbcbc222582d24a8f2f790d0b5a,analysis-table,ok
+2023-05-LFI_exp,Polygon,polygon-mainnet,1,Attack tx,0xdd82fde0cc2fb7bdc078aead655f6d5e75a267a47c33fa92b658e3573b93ef0c,analysis-table,ok
+2023-05-LW_exp,BSC,bnb-mainnet,1,Attack tx,0xb846f3aeb9b3027fe138b23bbf41901c155bd6d4b24f08d6b83bd37a975e4e4a,analysis-table,ok
+2023-05-Level_exp,BSC,bnb-mainnet,1,Attack txs,0x6aef8bb501a53e290837d4398b34d5d4d881267512cfe78eb9ba7e59f41dad04,analysis-table,ok
+2023-05-Level_exp,BSC,bnb-mainnet,2,Attack txs,0xe1f257041872c075cbe6a1212827bc346df3def6d01a07914e4006ec43027165,analysis-table,ok
+2023-05-LocalTrader2_exp,BSC,bnb-mainnet,1,cited in summary,0x57b589f631f8ff20e2a89a649c4ec2e35be72eaecf155fdfde981c0fec2be5ba,analysis-head,ok
+2023-05-LocalTrader2_exp,BSC,bnb-mainnet,2,cited in summary,0xbea605b238c85aabe5edc636219155d8c4879d6b05c48091cf1f7286bd4702ba,analysis-head,ok
+2023-05-LocalTrader_exp,BSC,bnb-mainnet,1,Attack tx,0x57b589f631f8ff20e2a89a649c4ec2e35be72eaecf155fdfde981c0fec2be5ba,analysis-table,ok
+2023-05-Melo_exp,BSC,bnb-mainnet,1,Attack tx,0x3f1973fe56de5ecd59a815d3b14741cf48385903b0ccfe248f7f10c2765061f7,analysis-table,ok
+2023-05-MultiChainCapital_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xf72f1d10fc6923f87279ce6c0aef46e372c6652a696f280b0465a301a92f2e26,analysis-table,ok
+2023-05-NOON_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2023-05-NeverFall_exp,BSC,bnb-mainnet,1,Attack tx,0xccf513fa8a8ed762487a0dcfa54aa65c74285de1bc517bd68dbafa2813e4b7cb,analysis-table,ok
+2023-05-SELLC02_exp,BSC,bnb-mainnet,1,cited in summary,0xfe80df5d689137810df01e83b4bb51409f13c865e37b23059ecc6b3d32347136,analysis-head,ok
+2023-05-SELLC02_exp,BSC,bnb-mainnet,2,cited in summary,0x8a453c61f0024e8e11860729083088507a02a38100da8b0c3b2d558788662fa0,analysis-head,ok
+2023-05-SELLC_exp,BSC,bnb-mainnet,1,registry,0x59ed06fd0d44aec351bed54f57eccec65874da5a25a0aa71e348611710ec05f3,registry-src,ok
+2023-05-SELLC_exp,BSC,bnb-mainnet,2,registry,0x904e48ccc1a1eada85f2e3a6444debc428c55f8652ebbebe26e77d02be2902bf,registry-src,ok
+2023-05-SELLC_exp,BSC,bnb-mainnet,3,registry,0x247e61bd0f41f9ec56a99558e9bbb8210d6375c2ed6efa4663ee6a960349b46d,registry-src,ok
+2023-05-SNK_exp,BSC,bnb-mainnet,1,Attack txs,0xace112925935335d0d7460a2470a612494f910467e263c7ff477221deee90a2c,analysis-table,ok
+2023-05-SNK_exp,BSC,bnb-mainnet,2,Attack txs,0x7394f2520ff4e913321dd78f67dd84483e396eb7a25cbb02e06fe875fc47013a,analysis-table,ok
+2023-05-SellToken_exp,BSC,bnb-mainnet,1,Attack tx,0x7d04e953dad4c880ad72b655a9f56bc5638bf4908213ee9e74360e56fa8d7c6a,analysis-table,ok
+2023-05-landNFT_exp,BSC,bnb-mainnet,1,Attack tx,0xe4db1550e3aa78a05e93bfd8fbe21b6eba5cce50dc06688949ab479ebed18048,analysis-table,ok
+2023-06-ARA_exp,BSC,bnb-mainnet,1,Attack tx,0xd87cdecd5320301bf9a985cc17f6944e7e7c1fbb471c80076ef2d031cc3023b2,analysis-table,ok
+2023-06-BUNN_exp,BSC,bnb-mainnet,1,Attack tx,0x24a68d2a4bbb02f398d3601acfd87b09f543d935fc24862c314aaf64c295acdb,analysis-table,ok
+2023-06-BabyDogeCoin02_exp,BSC,bnb-mainnet,1,Attack tx,0xbaf3e4841614eca5480c63662b41cd058ee5c85dc69198b29e7ab63b84bc866c,analysis-table,ok
+2023-06-Biswap_exp,BSC,bnb-mainnet,1,Attack tx,0xebe5248820241d8de80bcf66f4f1bfaaca62962824efaaa662db84bd27f5e47e,analysis-table,ok
+2023-06-CFC_exp,BSC,bnb-mainnet,1,Attack tx,0xa3c130ed8348919f73cbefce0f22d46fa381c8def93654e391ddc95553240c1e,analysis-table,ok
+2023-06-Cellframe_exp,BSC,bnb-mainnet,1,Attack tx,0x943c2a5f89bc0c17f3fe1520ec6215ed8c6b897ce7f22f1b207fea3f79ae09a6,analysis-table,ok
+2023-06-CompounderFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcff84cc137c92e427f720ca1f2b36fbad793f34ec5117eed127060686e6797b1,analysis-table,ok
+2023-06-Contract_0x7657_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x74279a131dccd6479378b3454ea189a6ce350cce51de47d81a0ef23db1b134d5,analysis-table,ok
+2023-06-DDCoin_exp,BSC,bnb-mainnet,1,Attack tx,0xd92bf51b9bf464420e1261cfcd8b291ee05d5fbffbfbb316ec95131779f80809,analysis-table,ok
+2023-06-DEPUSDT_LEVUSDC_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0xf0a13b445674094c455de9e947a25bade75cac9f5176695fca418898ea25742f,analysis-head,ok
+2023-06-DEPUSDT_LEVUSDC_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0x800a5b3178f680feebb81af69bd3dff791b886d4ce31615e601f2bb1f543bb2e,analysis-head,ok
+2023-06-MIMSpell_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2c9f87e285026601a2c8903cf5f10e5b3655fbd0264490c41514ce073c42a9c3,analysis-table,ok
+2023-06-MidasCapitalXYZ_exp,BSC,bnb-mainnet,1,Attack tx,0x4a304ff08851106691f626045b0f55d403e3a0958363bdf82b96e8ce7209c3a6,analysis-table,ok
+2023-06-MyAi_exp,BSC,bnb-mainnet,1,Attack tx,0x346f65ac333eb6d69886f5614aaf569a561a53a8d93db4384bd7c0bec15ae9f6,analysis-table,ok
+2023-06-NST_exp,Polygon,polygon-mainnet,1,Attack tx,0xa1f2377fc6c24d7cd9ca084cafec29e5d5c8442a10aae4e7e304a4fbf548be6d,analysis-table,ok
+2023-06-Pawnfi_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8d3036371ccf27579d3cb3d4b4b71e99334cae8d7e8088247517ec640c7a59a5,analysis-table,ok
+2023-06-SELLC03_exp,BSC,bnb-mainnet,1,Attack tx,0xe968e648b2353cea06fc3da39714fb964b9354a1ee05750a3c5cc118da23444b,analysis-table,ok
+2023-06-SHIDO_exp,BSC,bnb-mainnet,1,Attack tx,0x72f8dd2bcfe2c9fbf0d933678170417802ac8a0d8995ff9a56bfbabe3aa712d6,analysis-table,ok
+2023-06-SHIDO_exp2,BSC,bnb-mainnet,1,Attack tx,0x72f8dd2bcfe2c9fbf0d933678170417802ac8a0d8995ff9a56bfbabe3aa712d6,analysis-table,ok
+2023-06-STRAC_exp,BSC,bnb-mainnet,1,Attack tx,0x1147b3c0f3ebdd524c4e58430bb736eba9f7fa522158f5ad81eb3e2394b466d0,analysis-table,ok
+2023-06-Sturdy_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xeb87ebc0a18aca7d2a9ffcabf61aa69c9e8d3c6efade9e2303f8857717fb9eb7,analysis-table,ok
+2023-06-Themis_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xff368294ccb3cd6e7e263526b5c820b22dea2b2fd8617119ba5c3ab8417403d8,analysis-table,ok
+2023-06-UN_exp,BSC,bnb-mainnet,1,Attack tx,0xff5515268d53df41d407036f547b206e288b226989da496fda367bfeb31c5b8b,analysis-table,ok
+2023-06-UnverifiedContr_9ad32_exp,BSC,bnb-mainnet,1,Attack tx,0xe1bf84b7a57498c0573361b20b16077cc933e4c47aa0821bcea5b158a60ef505,analysis-table,ok
+2023-06-VINU_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xaf46a42fe1ed7193b25c523723dc047c7500e50a00ecb7bbb822d665adb3e1f3,analysis-table,ok
+2023-07-ApeDAO_exp,BSC,bnb-mainnet,1,Attack tx,0x8d35dfd9968ce61fb969ffe8dcc29eeeae864e466d2cb0b7d26ce63644691994,analysis-table,ok
+2023-07-ArcadiaFi_exp,Optimism,opt-mainnet,1,Attack tx,0xca7c1a0fde444e1a68a8c2b8ae3fb76ec384d1f7ae9a50d26f8bfdd37c7a0afe,analysis-table,ok
+2023-07-AzukiDAO_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6233c9315dd3b6a6fcc7d653f4dca6c263e684a76b4ad3d93595e3b8e8714d34,analysis-table,ok
+2023-07-BNO_exp,BSC,bnb-mainnet,1,Attack tx,0x33fed54de490797b99b2fc7a159e43af57e9e6bdefc2c2d052dc814cfe0096b9,analysis-table,ok
+2023-07-Bamboo_exp,BSC,bnb-mainnet,1,Attack tx,0x88a6c2c3ce86d4e0b1356861b749175884293f4302dbfdbfb16a5e373ab58a10,analysis-table,ok
+2023-07-Bao_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xdd7dd68cd879d07cfc2cb74606baa2a5bf18df0e3bda9f6b43f904f4f7bbdfc1,analysis-table,ok
+2023-07-CIVNFT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x93a033917fcdbd5fe8ae24e9fe22f002949cba2f621a1c43a54f6519479caceb,analysis-table,ok
+2023-07-Carson_exp,BSC,bnb-mainnet,1,Attack tx,0x37d921a6bb0ecdd8f1ec918d795f9c354727a3ff6b0dba98a512fceb9662a3ac,analysis-table,ok
+2023-07-Civfund_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc42fc0e22a0f60cc299be80eb0c0ddce83c21c14a3dddd8430628011c3e20d6b,analysis-table,ok
+2023-07-Conic02_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x37acd17a80a5f95728459bfea85cb2e1f64b4c75cf4a4c8dcb61964e26860882,analysis-table,ok
+2023-07-Conic_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8b74995d1d61d3d7547575649136b8765acb22882960f0636941c44ec7bbe146,analysis-table,ok
+2023-07-Conic_exp2,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8b74995d1d61d3d7547575649136b8765acb22882960f0636941c44ec7bbe146,analysis-table,ok
+2023-07-Curve_exp01,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa84aa065ce61dbb1eb50ab6ae67fc31a9da50dd2c74eefd561661bfce2f1620c,analysis-table,ok
+2023-07-Curve_exp02,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2e7dc8b2fb7e25fd00ed9565dcc0ad4546363171d5e00f196d48103983ae477c,analysis-table,ok
+2023-07-FFIST_exp,BSC,bnb-mainnet,1,Attack tx,0x199c4b88cab6b4b495b9d91af98e746811dd8f82f43117c48205e6332db9f0e0,analysis-table,ok
+2023-07-GYMNET_exp,BSC,bnb-mainnet,1,Attack tx,0x7fe96c00880b329aa0fcb00f0ef3a0766c54e13965becf9cc5e0df6fbd0deca6,analysis-table,ok
+2023-07-LUSD_exp,BSC,bnb-mainnet,1,Attack tx,0x1eeef7b9a12b13f82ba04a7951c163eb566aa048050d6e9318b725d7bcec6bfa,analysis-table,ok
+2023-07-Libertify_exp,Polygon,polygon-mainnet,1,Attack tx,0x7320accea0ef1d7abca8100c82223533b624c82d3e8d445954731495d4388483,analysis-table,ok
+2023-07-MintoFinance_exp,BSC,bnb-mainnet,1,Attack tx,0x53be95dc8ffbc80060215133f76f48df35deef3cd7e1803e24b1e2f8aa53440b,analysis-table,ok
+2023-07-NewFi_exp,BSC,bnb-mainnet,1,Attack tx,0x557628123d137ea49564e4dccff5f5d1e508607e96dd20fe99a670519b679cb5,analysis-table,ok
+2023-07-Palmswap_exp,BSC,bnb-mainnet,1,Attack tx,0x62dba55054fa628845fecded658ff5b1ec1c5823f1a5e0118601aa455a30eac9,analysis-table,ok
+2023-07-Platypus02_exp,Avalanche C-Chain,avalanche-mainnet,1,Attack tx,0x4b544e5ffb0420977dacb589a6fb83e25347e0685275a3327ee202449b3bfac6,analysis-table,ok
+2023-07-RodeoFinance_exp,Arbitrum,arb-mainnet,1,Final attack tx,0xb1be5dee3852c818af742f5dd44def285b497ffc5c2eda0d893af542a09fb25a,analysis-table,ok
+2023-07-SUT_exp,BSC,bnb-mainnet,1,Attack tx,0xfa1ece5381b9e2b2b83cb10faefde7632ca411bb38dd6bafe1f1140b1360f6ae,analysis-table,ok
+2023-07-USDTStakingContract28_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xfc872bf5ca8f04b18b82041ec563e4abf2e31e1fc27d1ea5dee39bc8a79d2d06,analysis-table,ok
+2023-07-Utopia_exp,BSC,bnb-mainnet,1,Attack tx,0xeb4eb487f58d39c05778fed30cd001b986d3c52279e44f46b2de2773e7ee1d5e,analysis-table,ok
+2023-07-WGPT_exp,BSC,bnb-mainnet,1,Attack tx,0x258e53526e5a48feb1e4beadbf7ee53e07e816681ea297332533371032446bfd,analysis-table,ok
+2023-08-BTC20_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcdd93e37ba2991ce02d8ca07bf6563bf5cd5ae801cbbce3dd0babb22e30b2dbe,analysis-table,ok
+2023-08-Balancer_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2a027c8b915c3737942f512fc5d26fd15752d0332353b3059de771a35a606c2d,analysis-table,ok
+2023-08-CurveBurner_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd493c73397952049644c531309df3dd4134bf3db1e64eb6f0b68b016ee0bffde,analysis-table,ok
+2023-08-EAC_exp,BSC,bnb-mainnet,1,Attack tx,0x477f9ee698ac8ae800ffa012ab52fd8de39b58996245c5e39a4233c1ae5f1baa,analysis-table,ok
+2023-08-EHIVE_exp,Ethereum,eth-mainnet,1,Attack tx,0xad818ec910def08c70ac519ab0fffa084b4178014a91cd8aa2f882d972a511c1,analysis-table,ok
+2023-08-EarningFram_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6e6e556a5685980317cb2afdb628ed4a845b3cbd1c98bdaffd0561cb2c4790fa,analysis-table,ok
+2023-08-Exactly_exp,Optimism,opt-mainnet,1,Attack tx,0x3d6367de5c191204b44b8a5cf975f257472087a9aadc59b5d744ffdef33a520e,analysis-table,ok
+2023-08-GSS_exp,BSC,bnb-mainnet,1,Attack tx,0x4f8cb9efb3cc9930bd38af5f5d34d15ce683111599a80df7ae50b003e746e336,analysis-table,ok
+2023-08-Leetswap_exp,Base,base-mainnet,1,Attack tx,0xbb837d417b76dd237b4418e1695a50941a69259a1c4dee561ea57d982b9f10ec,analysis-table,ok
+2023-08-NeutraFinance_exp,Arbitrum,arb-mainnet,1,Reference tx,0x6301d4c9f7ac1c96a65e83be6ea2fff5000f0b1939ad24955e40890bd9fe6122,analysis-table,ok
+2023-08-SVT_exp,BSC,bnb-mainnet,1,Attack tx,0xf2a0c957fef493af44f55b201fbc6d82db2e4a045c5c856bfe3d8cb80fa30c12,analysis-table,ok
+2023-08-Uwerx_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x3b19e152943f31fe0830b67315ddc89be9a066dc89174256e17bc8c2d35b5af8,analysis-table,ok
+2023-08-Zunami_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x0788ba222970c7c68a738b0e08fb197e669e61f9b226ceec4cab9b85abe8cceb,analysis-table,ok
+2023-09-0x0DEX_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x00b375f8e90fc54c1345b33c686977ebec26877e2c8cac165429927a6c9bdbec,analysis-table,ok
+2023-09-APIG_exp,BSC,bnb-mainnet,1,Attack tx,0x66dee84591aeeba6e5f31e12fe728f2ddc79a06426036793487a980c3b952947,analysis-table,ok
+2023-09-BFCToken_exp,BSC,bnb-mainnet,1,Attack tx,0x8ee76291c1b46d267431d2a528fa7f3ea7035629500bba4f87a69b88fcaf6e23,analysis-table,ok
+2023-09-CEXISWAP_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xede72a74d8398875b42d92c550539d72c830d3c3271a7641ee1843dc105de59e,analysis-table,ok
+2023-09-DAppSocial_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbd72bccec6dd824f8cac5d9a3a2364794c9272d7f7348d074b580e3c6e44312e,analysis-table,ok
+2023-09-DEXRouter_exp,BSC,bnb-mainnet,1,Attack tx,0xf77c5904da98d3d4a6e651d0846d35545ef5ca0b969132ae81a9c63e1efc2113,analysis-table,ok
+2023-09-FireBirdPair_exp,Polygon,polygon-mainnet,1,Attack tx,0x96d80c609f7a39b45f2bb581c6ba23402c20c2b6cd528317692c31b8d3948328,analysis-table,ok
+2023-09-FloorDAO_exp,Ethereum,eth-mainnet,1,Attack tx,0x1274b32d4dfacd2703ad032e8bd669a83f012dde9d27ed92e4e7da0387adafe4,analysis-table,ok
+2023-09-HCT_exp,BSC,bnb-mainnet,1,Attack tx,0x84bd77f25cc0db493c339a187c920f104a69f89053ab2deabb93c35220e6dfc0,analysis-table,ok
+2023-09-HeavensGate_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0xe28ca1f43036f4768776805fb50906f8172f75eba3bf1d9866bcd64361fda834,analysis-head,ok
+2023-09-HeavensGate_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0x8e1b0ab098c4cc5f632e00b0842b5f825bbd15ded796d4a59880bb724f6c5372,analysis-head,ok
+2023-09-JumpFarm_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6189ad07894507d15c5dff83f547294e72f18561dc5662a8113f7eb932a5b079,analysis-table,ok
+2023-09-Kub_Split_exp,BSC,bnb-mainnet,1,Attack tx,0x2b0877b5495065e90d956e44ffde6aaee5e0fcf99dd3c86f5ff53e33774ea52d,analysis-table,ok
+2023-09-QuantumWN_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa4659632a983b3bfd1b6248fd52d8f247a9fcdc1915f7d38f01008cff285d0bf,analysis-table,ok
+2023-09-XSDWETHpool_exp,BSC,bnb-mainnet,1,Attack tx,0xbdf76f22c41fe212f07e24ca7266d436ef4517dc1395077fabf8125ebe304442,analysis-table,ok
+2023-09-uniclyNFT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc42fe1ce2516e125a386d198703b2422aa0190b25ef6a7b0a1d3c6f5d199ffad,analysis-table,ok
+2023-10-Astrid_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8af9b5fb3e2e3df8659ffb2e0f0c1f4c90d5a80f4f6fccef143b823ce673fb60,analysis-table,ok
+2023-10-BH_exp,BSC,bnb-mainnet,1,Attack tx,0xc11e4020c0830bcf84bfa197696d7bfad9ff503166337cb92ea3fade04007662,analysis-table,ok
+2023-10-BelugaDex_exp,Arbitrum,arb-mainnet,1,Attack tx,0x57c96e320a3b885fabd95dd476d43c0d0fb10500d940d9594d4a458471a87abe,analysis-table,ok
+2023-10-DePayRouter_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9a036058afb58169bfa91a826f5fcf4c0a376e650960669361d61bef99205f35,analysis-table,ok
+2023-10-Hopelend_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1a7ee0a7efc70ed7429edef069a1dd001fbff378748d91f17ab1876dc6d10392,analysis-table,ok
+2023-10-LaEeb_exp,BSC,bnb-mainnet,1,Attack tx,0x0d13a61e9dc81cfae324d3d80e49830d9bbae300f760e016a15600889a896a1b,analysis-table,ok
+2023-10-MaestroRouter2_exp,Ethereum mainnet,eth-mainnet,1,First attack tx,0xc087fbd68b9349b71838982e789e204454bfd00eebf9c8e101574376eb990d92,analysis-table,ok
+2023-10-MicDao_exp,BSC,bnb-mainnet,1,Attack tx,0x24a2fbb27d433d91372525954f0d7d1af7509547b9ada29cc6c078e732c6d075,analysis-table,ok
+2023-10-OpenLeverage_exp,BSC,bnb-mainnet,1,Attack tx,0xd88f26f2f9145fa413db0cfd5d3eb121e3a50a3fdcee16c9bd4731e68332ce4b,analysis-table,ok
+2023-10-Platypus03_exp,Avalanche C-Chain,avalanche-mainnet,1,Attack tx,0x4425f757715e23d392cda666bc0492d9e5d5848ff89851a1821eab5ed12bb867,analysis-table,ok
+2023-10-StarsArena_exp,Avalanche C-Chain,avalanche-mainnet,1,Attack tx,0x4f37ffecdad598f53b8d5a2d9df98e3c00fbda4328585eb9947a412b5fe17ac5,analysis-table,ok
+2023-10-UniBot_exp,Ethereum mainnet,eth-mainnet,1,First attack tx,0xcbe521aea28911fe9983030748028e12541e347b8b6b974d026fa5065c22f0cf,analysis-table,ok
+2023-10-WiseLending_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x7ac4a98599596adbf12fffa2bd23e2a2d2ac7e8989b6ea043fcc412a29126555,analysis-table,ok
+2023-10-ZS_exp,BSC,bnb-mainnet,1,cited in summary,0xe2e87090f47c82eed3697297763edfad8e9689d2da7a4325541087d77432f54f,analysis-head,ok
+2023-10-ZS_exp,BSC,bnb-mainnet,2,cited in summary,0xbc88aa6057f9da6f88e28bc908baad111ae7545e69fb0c90fbdfd485c9e72192,analysis-head,ok
+2023-10-kTAF_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x325999373f1aae98db2d89662ff1afbe0c842736f7564d16a7b52bf5c777d3a4,analysis-table,ok
+2023-10-pSeudoEth_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x4ab68b21799828a57ea99c1288036889b39bf85785240576e697ebff524b3930,analysis-table,ok
+2023-11-3913_exp,BSC,bnb-mainnet,1,Attack tx,0x8163738d6610ca32f048ee9d30f4aa1ffdb3ca1eddf95c0eba086c3e936199ed,analysis-table,ok
+2023-11-AIS_exp,BSC,bnb-mainnet,1,Attack tx,0x0be817b6a522a111e06293435c233dab6576d7437d0e148b45efcf7ab8a10de0,analysis-table,ok
+2023-11-BRAND_exp,BSC,bnb-mainnet,1,Attack tx,0x19ef4febcd272643642925d5d7e9ab8fd3ed8785c5e3268f5b6fee44ae6b4a34,analysis-table,ok
+2023-11-Burntbubba_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2b6d0af0dc513a15e325703405739057f9de6ef3f99934b957653b8a3fade4c6,analysis-table,ok
+2023-11-CAROLProtocol_exp,Base,base-mainnet,1,Attack tx,0xd962d397a7f8b3aadce1622e705b9e33b430e86e0d306d6fb8ccbc5957b4185c,analysis-table,ok
+2023-11-EEE_exp,BSC,bnb-mainnet,1,Attack tx,0x7312d9f9c13fc69f00f58e92a112a3e7f036ced7e65f7e0fa67382488d5557dc,analysis-table,ok
+2023-11-EHX_exp,BSC,bnb-mainnet,1,Attack tx,0x8b528372b743b4b8c4eb0904c96529482653187c19e13afaa22f3ba4e08fbfbb,analysis-table,ok
+2023-11-FiberRouter_exp,BSC,bnb-mainnet,1,Attack tx,0x7260ad0e4769ae68f0a680356c63140353c18d7be1b86a8c4e99a0fc3b6842c1,analysis-table,ok
+2023-11-KR_exp,BSC,bnb-mainnet,1,Attack tx,0x2abf871eb91d03bc8145bf2a415e79132a103ae9f2b5bbf18b8342ea9207ccd7,analysis-table,ok
+2023-11-KyberSwap_exp.eth.1,Ethereum mainnet,eth-mainnet,1,Attack tx,0x485e08dc2b6a4b3aeadcb89c3d18a37666dc7d9424961a2091d6b3696792f0f3,analysis-table,ok
+2023-11-LinkDao_exp,BSC,bnb-mainnet,1,Attack tx,0x4ed59e3013215c272536775a966f4365112997a6eec534d38325be014f2e15ee,analysis-table,ok
+2023-11-MEV_0x8c2d_exp,BSC,bnb-mainnet,1,Attack tx,0x3dcb26a1f49eb4d02ca29960b4833bfb2e83d7b5d9591aed1204168944c8c9b3,analysis-table,ok
+2023-11-MEV_0xa247_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x53eeab4447db331dbb47f93fd58a95d6faa230d559acde0687f8b5f5829e7a45,analysis-table,ok
+2023-11-MahaLend_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2881e839d4d562fad5356183e4f6a9d427ba6f475614ce8ef64dbfe557a4a2cc,analysis-table,ok
+2023-11-MetaLend_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x4c684fb2618c29743531dec9253ede1b757bda0b323dc2f305e3b50ab1773da7,analysis-table,ok
+2023-11-OKC_exp,BSC,bnb-mainnet,1,Attack tx,0xd85c603f71bb84437bc69b21d785f982f7630355573566fa365dbee4cd236f08,analysis-table,ok
+2023-11-OnyxProtocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xf7c21600452939a81b599017ee24ee0dfd92aaaccd0a55d02819a7658a6ef635,analysis-table,ok
+2023-11-RBalancer_exp,Ethereum,eth-mainnet,1,Attack tx,0xbf5b2d22fa88965ddfc6e6d685fc7cfc683340c49e126386759ed9e4027b1415,analysis-table,ok
+2023-11-Raft_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xfeedbf51b4e2338e38171f6e19501327294ab1907ab44cfd2d7e7336c975ace7,analysis-table,ok
+2023-11-ShibaToken_exp,BSC,bnb-mainnet,1,Attack tx,0x75a26224da9faf37c2b3a4a634a096af7fec561f631a02c93e11e4a19d159477,analysis-table,ok
+2023-11-SwampFinance_exp,BSC,bnb-mainnet,1,Attack tx,0x13e75878a21af9a9b2207f5d9e18f19a43083a9ffbac36df5a7d4d67a52c164f,analysis-table,ok
+2023-11-TheNFTV2_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd5b4d68432cbbd912130bbb5b93399031ddbb400d8f723c78050574de7533106,analysis-table,ok
+2023-11-TheStandard_io_exp,Arbitrum,arb-mainnet,1,Attack tx,0x51293c1155a1d33d8fc9389721362044c3a67e0ac732b3a6ec7661d47b03df9f,analysis-table,ok
+2023-11-Token8633_9419_exp,BSC,bnb-mainnet,1,Attack tx,0xf6ec3c22b718c3da17746416992bac7b65a4ef42ccf5b43cf0716c82bffc2844,analysis-table,ok
+2023-11-TrustPad_exp,BSC,bnb-mainnet,1,Attack tx,0x191a34e6c0780c3d1ab5c9bc04948e231d742b7d88e0e4f85568d57fcdc03182,analysis-table,ok
+2023-11-WECO_exp,BSC,bnb-mainnet,1,Attack tx,0x2040a481c933b50ee31aba257c2041c48bb7a0b4bf4b4fad1ac165f19c4269e8,analysis-table,ok
+2023-11-XAI_exp,BSC,bnb-mainnet,1,Attack tx,0x2b251e456c434992b9ac7ec56dc166550c4cd7db3adefbf7eb3ab91cef55f9bf,analysis-table,ok
+2023-11-bot_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbc08860cd0a08289c41033bdc84b2bb2b0c54a51ceae59620ed9904384287a38,analysis-table,ok
+2023-11-grok_exp,Ethereum,eth-mainnet,1,Attack tx,0x3e9bcee951cdad84805e0c82d2a1e982e71f2ec301a1cbd344c832e0acaee813,analysis-table,ok
+2023-12-BCT_exp,BSC,bnb-mainnet,1,Attack tx,0xdae0b85e01670e6b6b317657a72fb560fc388664cf8bfdd9e1b0ae88e0679103,analysis-table,ok
+2023-12-BEARNDAO_exp,BSC,bnb-mainnet,1,Attack tx,0x51913be3f31d5ddbfc77da789e5f9653ed6b219a52772309802226445a1edd5f,analysis-table,ok
+2023-12-Bob_exp,BSC,bnb-mainnet,1,Attack tx,0xfb14292a531411f852993e5a3ba4e7eb63ed548220267b9b3f4aacc5572d3a58,analysis-table,ok
+2023-12-CCV_exp,BSC,bnb-mainnet,1,Attack tx,0x6ba4152db9da45f5751f2c083bf77d4b3385373d5660c51fe2e4382718afd9b4,analysis-table,ok
+2023-12-ChannelsFinance_exp,BSC,bnb-mainnet,1,cited in summary,0x711cc4ceb9701d317fe9aa47187425e16dae7d5a0113f1430e891018262f8fb5,analysis-head,ok
+2023-12-ChannelsFinance_exp,BSC,bnb-mainnet,2,cited in summary,0x93372ce9c86a25f1477b0c3068e745b5b829d5b58025bb1ab234230d3473b776,analysis-head,ok
+2023-12-Channels_exp,BSC,bnb-mainnet,1,Attack tx,0xcf729a9392b0960cd315d7d49f53640f000ca6b8a0bd91866af5821fdf36afc5,analysis-table,ok
+2023-12-DominoTT_exp,BSC,bnb-mainnet,1,Attack tx,0x1ee617cd739b1afcc673a180e60b9a32ad3ba856226a68e8748d58fcccc877a8,analysis-table,ok
+2023-12-ElephantStatus_exp,BSC,bnb-mainnet,1,Attack tx,0xd423ae0e95e9d6c8a89dcfed243573867e4aad29ee99a9055728cbbe0a523439,analysis-table,ok
+2023-12-FloorProtocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xec8f6d8e114caf8425736e0a3d5be2f93bbea6c01a50a7eeb3d61d2634927b40,analysis-table,ok
+2023-12-GoodCompound_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1106418384414ed56cd7cbb9fedc66a02d39b663d580abc618f2d387348354ab,analysis-table,ok
+2023-12-GoodDollar_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x726459a46839c915ee2fb3d8de7f986e3c7391c605b7a622112161a84c7384d0,analysis-table,ok
+2023-12-HNet_exp,BSC,bnb-mainnet,1,Attack tx,0x1ee617cd739b1afcc673a180e60b9a32ad3ba856226a68e8748d58fcccc877a8,analysis-table,ok
+2023-12-HYPR_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x51ce3d9cfc85c1f6a532b908bb2debb16c7569eb8b76effe614016aac6635f65,analysis-table,ok
+2023-12-KEST_exp,BSC,bnb-mainnet,1,Attack tx,0x2fcee04e64e54f3dd9c15db9ae44e4cbdd57ab4c6f01941a3acf470dc60bfc16,analysis-table,ok
+2023-12-MAMO_exp,BSC,bnb-mainnet,1,Attack tx,0x189a8dc1e0fea34fd7f5fa78c6e9bdf099a8d575ff5c557fa30d90c6acd0b29f,analysis-table,ok
+2023-12-NFTTrader_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xec7523660f8b66d9e4a5931d97ad8b30acc679c973b20038ba4c15d4336b393d,analysis-table,ok
+2023-12-PHIL_exp,BSC,bnb-mainnet,1,Attack tx,0x20ecd8310a2cc7f7774aa5a045c8a99ad84a8451d6650f24e0911e9f4355b13a,analysis-table,ok
+2023-12-PineProtocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xec7523660f8b66d9e4a5931d97ad8b30acc679c973b20038ba4c15d4336b393d,analysis-table,ok
+2023-12-TIME_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xecdd111a60debfadc6533de30fb7f55dc5ceed01dfadd30e4a7ebdb416d2f6b6,analysis-table,ok
+2023-12-Telcoin_exp,Polygon,polygon-mainnet,1,Attack tx,0x35f50851c3b754b4565dc3e69af8f9bdb6555edecc84cf0badf8c1e8141d902d,analysis-table,ok
+2023-12-TransitFinance_exp,BSC,bnb-mainnet,1,Attack tx,0x93ae5f0a121d5e1aadae052c36bc5ecf2d406d35222f4c6a5d63fef1d6de1081,analysis-table,ok
+2023-12-UnverifiedContr_0x431abb_exp,BSC,bnb-mainnet,1,cited in summary,0xb650e9f4b9eb023ea65b55ca4d088323e3d5bda377880dedb149a7fd3fd5c15f,analysis-head,ok
+2023-12-UnverifiedContr_0x431abb_exp,BSC,bnb-mainnet,2,cited in summary,0xbeea4ff215b15870e22ed0e4d36ccd595974ffd55c3d75dad2230196cc379a52,analysis-head,ok
+2023-12-bZx_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x0fc5c0d41e5506fdb9434fab4815a4ff671afc834e47a533b3bed7182ece73b0,analysis-head,ok
+2023-12-bZx_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0xb072f2e88058c147d8ff643694b43a42e36525b7173ce1daf76e6c06170b0e77,analysis-head,ok
+2024-01-BarleyFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x995e880635f4a7462a420a58527023f946710167ea4c6c093d7d193062a33b01,analysis-table,ok
+2024-01-Bmizapper_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x97201900198d0054a2f7a914f5625591feb6a18e7fc6bb4f0c964b967a6c15f6,analysis-table,ok
+2024-01-CitadelFinance_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xf52a681bc76df1e3a61d9266e3a66c7388ef579d62373feb4fd0991d36006855,analysis-table,ok
+2024-01-DAO_SoulMate_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1ea0a2e88efceccb2dd93e6e5cb89e5421666caeefb1e6fc41b68168373da342,analysis-table,ok
+2024-01-Freedom_exp,BSC,bnb-mainnet,1,Attack tx,0x309523343cc1bb9d28b960ebf83175fac941b4a590830caccff44263d9a80ff0,analysis-table,ok
+2024-01-Gamma_exp,Arbitrum,arb-mainnet,1,Attack tx,0x025cf2858723369d606ee3abbc4ec01eab064a97cc9ec578bf91c6908679be75,analysis-table,ok
+2024-01-LQDX_alert_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2024-01-MIC_exp,BSC,bnb-mainnet,1,Attack tx,0x316c35d483b72700e6f4984650d217304146b3732bb148e32fa7f8017843eb24,analysis-table,ok
+2024-01-MIMSpell2_exp,Ethereum,eth-mainnet,1,Attack tx,0x26a83db7e28838dd9fee6fb7314ae58dcc6aee9a20bf224c386ff5e80f7e4cf2,analysis-table,ok
+2024-01-NBLGAME_exp,Optimism,opt-mainnet,1,Attack tx,0xf4fc3b638f1a377cf22b729199a9aeb27fc62fe2983a65c4d14b99ee5c5b2328,analysis-table,ok
+2024-01-OrbitChain_exp,Ethereum mainnet,eth-mainnet,1,Attack tx (WBTC leg),0xe0bada18fdc56dec125c31b1636490f85ba66016318060a066ed7050ff7271f9,analysis-table,ok
+2024-01-PeapodsFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x95c1604789c93f41940a7fd9eca11276975a9a65d250b89a247736287dbd2b7e,analysis-table,ok
+2024-01-RadiantCapital_exp,Arbitrum,arb-mainnet,1,Attack tx,0x1ce7e9a9e3b6dd3293c9067221ac3260858ce119ecb7ca860eac28b2474c7c9b,analysis-table,ok
+2024-01-Shell_MEV_0xa898_exp,BSC,bnb-mainnet,1,Attack tx,0x24f114c0ef65d39e0988d164e052ce8052fe4a4fd303399a8c1bb855e8da01e9,analysis-table,ok
+2024-01-SocketGateway_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc6c3331fa8c2d30e1ef208424c08c039a89e510df2fb6ae31e5aa40722e28fd6,analysis-table,ok
+2024-01-WiseLending02_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x04e16a79ff928db2fa88619cdd045cdfc7979a61d836c9c9e585b3d6f6d8bc31,analysis-table,ok
+2024-01-WiseLending03_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x04e16a79ff928db2fa88619cdd045cdfc7979a61d836c9c9e585b3d6f6d8bc31,analysis-table,ok
+2024-01-XSIJ_exp,BSC,bnb-mainnet,1,Attack tx,0xf477089602fefcfc1dbdce15834476267914d64a1e6a52f07d3f135f091e1d27,analysis-table,ok
+2024-02-ADC_exp,Ethereum,eth-mainnet,1,Attack tx,0xcf834aff4de9992f5da9c443600dad9c6277a8a00de5007842fece51564992db,analysis-table,ok
+2024-02-AffineDeFi_exp,Ethereum,eth-mainnet,1,Attack tx,0x03543ef96c26d6c79ff6c24219c686ae6d0eb5453b322e54d3b6a5ce456385e5,analysis-table,ok
+2024-02-Babyloogn_exp,BSC,bnb-mainnet,1,Attack tx,0xd081d6bb96326be5305a6c00dd51d1799971794941576554341738abc1ceb202,analysis-table,ok
+2024-02-BlueberryProtocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xf0464b01d962f714eee9d4392b2494524d0e10ce3eb3723873afd1346b8b06e4,analysis-table,ok
+2024-02-BurnsDefi_exp,BSC,bnb-mainnet,1,Attack tx,0x1d0af3a963682748493f21bf9e955ce3a950bee5817401bf2486db7a0af104b4,analysis-table,ok
+2024-02-CompoundUni_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xaee0f8d1235584a3212f233b655f87b89f22f1d4890782447c4ef742b37af58d,analysis-table,ok
+2024-02-DN404_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbeef09ee9d694d2b24f3f367568cc6ba1dad591ea9f969c36e5b181fd301be82,analysis-table,ok
+2024-02-DeezNutz404_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbeefd8faba2aa82704afe821fd41b670319203dd9090f7af8affdf6bcfec2d61,analysis-table,ok
+2024-02-DualPools_exp,BSC,bnb-mainnet,1,Attack tx,0x90f374ca33fbd5aaa0d01f5fcf5dee4c7af49a98dc56b47459d8b7ad52ef1e93,analysis-table,ok
+2024-02-EGGX_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2024-02-GAIN_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x7acc896b8d82874c67127ff3359d7437a15fdb4229ed83da00da1f4d8370764e,analysis-table,ok
+2024-02-Game_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x0eb8f8d148508e752d9643ccf49ac4cb0c21cbad346b5bbcf2d06974d31bd5c4,analysis-table,ok
+2024-02-MINER_bsc_exp,BSC,bnb-mainnet,1,Attack tx,0x15ab671c9bf918fa4b6a9eed9ccb527f32aca40e926ede2aec2c84dfa9c30512,analysis-table,ok
+2024-02-Miner_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x75e3aeb00df69882a1b15d424e5e642650326ca3b923d7fd1922d57c51bc2c78,analysis-table,ok
+2024-02-PANDORA_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x7c5a909b45014e35ddb89697f6be38d08eff30e7c3d3d553033a6efc3b444fdd,analysis-table,ok
+2024-02-ParticleTrade_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd9b3e229acc755881890394cc76fde0d7b83b1abd4d046b0f69c1fd9fd495ff6,analysis-table,ok
+2024-02-RuggedArt_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x5a63da39b5b83fccdd825fed0226f330f802e995b8e49e19fbdd246876c67e1f,analysis-table,ok
+2024-02-SMOOFSStaking_exp,Polygon,polygon-mainnet,1,Attack tx,0xde51af983193b1be3844934b2937a76c19610ddefcdd3ffcf127db3e68749a50,analysis-table,ok
+2024-02-Seneca_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x23fcf9d4517f7cc39815b09b0a80c023ab2c8196c826c93b4100f2e26b701286,analysis-table,ok
+2024-02-SwarmMarkets_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa4d7ee2ddb9db06961a17e2a5ae71743a266bcb720be138670f4a10e8dfc13e9,analysis-table,ok
+2024-02-Zoomer_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x06d7e7436414c658a33452d28400799f3637e83930dcec39b3bd065dabc6ef04,analysis-table,ok
+2024-03-ALP_exp,BSC,bnb-mainnet,1,Attack tx,0x9983ca8eaee9ee69629f74537eaf031272af75f1e5a7725911d8b06df17c67ca,analysis-table,ok
+2024-03-ARK_exp,BSC,bnb-mainnet,1,Attack tx,0xe8b0131fa14d0a96327f6b5690159ffa7650d66376db87366ba78d91f17cd677,analysis-table,ok
+2024-03-BBT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x4019890fe5a5bd527cd3b9f7ee6d94e55b331709b703317860d028745e33a8ca,analysis-table,ok
+2024-03-Binemon_exp,BSC,bnb-mainnet,1,Attack tx,0x1999bb5c11a8d8bfa7620fc5cc37f5bc59c1a99d7a9250a8d6076c93bbdbeb5f,analysis-table,ok
+2024-03-CGT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x4ff4028b03c3df468197358b99f5160e5709e7fce3884cc8ce818856d058e106,analysis-table,ok
+2024-03-ETHFIN_exp,BSC,bnb-mainnet,1,Attack tx,0xfe031685d84f3bae1785f5b2bd0ed480b87815c3f23ce6ced73b8573b7e367c6,analysis-table,ok
+2024-03-GHT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd17266bcdf30cbcbd7d0b5a006f43141981aeee2e1f860f68c9a1805ecacbc68,analysis-table,ok
+2024-03-IT_exp,BSC,bnb-mainnet,1,Attack tx,0xb33057f57ce451aa8cbb65508d298fe3c627509cc64a394736dace2671b6dcfa,analysis-table,ok
+2024-03-Juice_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc9b2cbc1437bbcd8c328b6d7cdbdae33d7d2a9ef07eca18b4922aac0430991e7,analysis-table,ok
+2024-03-LavaLending_exp,Arbitrum,arb-mainnet,1,Attack tx,0xcb1a2f5eeb1a767ea5ccbc3665351fadc1af135d12a38c504f8f6eb997e9e603,analysis-table,ok
+2024-03-MO_exp,Optimism,opt-mainnet,1,Attack tx,0x4ec3061724ca9f0b8d400866dd83b92647ad8c943a1c0ae9ae6c9bd1ef789417,analysis-table,ok
+2024-03-Paraswap_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x35a73969f582872c25c96c48d8bb31c23eab8a49c19282c67509b96186734e60,analysis-table,ok
+2024-03-Prisma_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x00c503b595946bccaea3d58025b5f9b3726177bbdc9674e634244135282116c7,analysis-table,ok
+2024-03-SSS_exp,Blast,blast-mainnet,1,Attack tx,0x62e6b906bb5aafdc57c72cd13e20a18d2de3a4a757cd2f24fde6003ce5c9f2c6,analysis-table,ok
+2024-03-TGBS_exp,BSC,bnb-mainnet,1,Attack tx,0xa0408770d158af99a10c60474d6433f4c20f3052e54423f4e590321341d4f2a4,analysis-table,ok
+2024-03-UnizenIO2_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xdd0636e2598f4d7b74f364fedb38f334365fd956747a04a6dd597444af0bc1c0,analysis-table,ok
+2024-03-UnizenIO_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x923d1d63a1165ebd3521516f6d22d015f2e1b4b22d5dc954152b6c089c765fcd,analysis-table,ok
+2024-03-Woofi_exp,Arbitrum,arb-mainnet,1,Attack tx,0x57e555328b7def90e1fc2a0f7aa6df8d601a8f15803800a5aaf0a20382f21fbd,analysis-table,ok
+2024-03-ZongZi_exp,BSC,bnb-mainnet,1,Attack tx,0x247f4b3dbde9d8ab95c9766588d80f8dae835129225775ebd05a6dd2c69cd79f,analysis-table,ok
+2024-04-ATM_exp,BSC,bnb-mainnet,1,Attack tx,0xee10553c26742bec9a4761fd717642d19012bab1704cbced048425070ee21a8a,analysis-table,ok
+2024-04-BNBX_exp,BSC,bnb-mainnet,1,Attack tx,0xea88dc6dbd81d09c572b5849e0d4508598edcf8f11c9a995cd8fe7e6c194f39e,analysis-table,ok
+2024-04-BigBangSwap_exp,BSC,bnb-mainnet,1,Attack tx,0x94055664287a565d4867a97ba6d5d2e28c55d10846e3f83355ba84bd1b9280fc,analysis-table,ok
+2024-04-ChaingeFinance_exp,BSC,bnb-mainnet,1,Attack tx,0x051276afa96f2a2bd2ac224339793d82f6076f76ffa8d1b9e6febd49a4ec11b2,analysis-table,ok
+2024-04-FIL314_exp,BSC,bnb-mainnet,1,Attack tx,0x9f2eb13417190e5139d57821422fc99bced025f24452a8b31f7d68133c9b0a6c,analysis-table,ok
+2024-04-GFA_exp,BSC,bnb-mainnet,1,Attack tx,0xe15d6f7fa891c2626819209edf2d5ded6948310eaada067b400062aa022ce718,analysis-table,ok
+2024-04-GROKD_exp,BSC,bnb-mainnet,1,cited in summary,0x383dbb44a91687b2b9bbd8b6779957a198d114f24af662776f384569b84fc549,analysis-head,ok
+2024-04-GROKD_exp,BSC,bnb-mainnet,2,cited in summary,0x8293946b5c88c4a21250ca6dc93c6d1a695fb5d067bb2d4aed0a11bd5af1fb32,analysis-head,ok
+2024-04-Hackathon_exp,BSC,bnb-mainnet,1,Attack tx,0xea181f730886ece947e255ab508f5af1d0f569fee3368b651d5dbb28549087b5,analysis-table,ok
+2024-04-HedgeyFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2606d459a50ca4920722a111745c2eeced1d8a01ff25ee762e22d5d4b1595739,analysis-table,ok
+2024-04-HoppyFrogERC_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6fb7f8e9eb09d6ae17dbe82b2b42f46f64fb9c3197438b68ecf03e832d5fc791,analysis-table,ok
+2024-04-MARS_exp,BSC,bnb-mainnet,1,Attack tx,0x25e2af0a55581d5629a933af9fedd3c70e6d0c320f0b72700ca80e5cdd36c80b,analysis-table,ok
+2024-04-NGFS_exp,BSC,bnb-mainnet,1,Attack tx,0x8ff764dde572928c353716358e271638fa05af54be69f043df72ad9ad054de25,analysis-table,ok
+2024-04-OpenLeverage2_exp,BSC,bnb-mainnet,1,cited in summary,0xf78a85eb32a193e3ed2e708803b57ea8ea22a7f25792851e3de2d7945e6d02d5,analysis-head,ok
+2024-04-OpenLeverage2_exp,BSC,bnb-mainnet,2,cited in summary,0x210071108f3e5cd24f49ef4b8bcdc11804984b0c0334e18a9a2cdb4cd5186067,analysis-head,ok
+2024-04-PikeFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe2912b8bf34d561983f2ae95f34e33ecc7792a2905a3e317fcc98052bce66431,analysis-table,ok
+2024-04-Rico_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x5d2a94785d95a740ec5f778e79ff014c880bcefec70d1a7c2440e611f84713d6,analysis-table,ok
+2024-04-SATX_exp,BSC,bnb-mainnet,1,Attack tx,0x7e02ee7242a672fb84458d12198fae4122d7029ba64f3673e7800d811a8de93f,analysis-table,ok
+2024-04-SQUID_exp,BSC,bnb-mainnet,1,Attack tx,0x9fcf38d0af4dd08f4d60f7658b623e35664e74bca0eaebdb0c3b9a6965d6257b,analysis-table,ok
+2024-04-SumerMoney_exp,Base,base-mainnet,1,Attack tx,0x619c44af9fedb8f5feea2dcae1da94b6d7e5e0e7f4f4a99352b6c4f5e43a4661,analysis-table,ok
+2024-04-UPS_exp,BSC,bnb-mainnet,1,Attack tx,0xd03702e17171a32464ce748b8797008d59e2dbcecd3b3847d5138414566c886d,analysis-table,ok
+2024-04-UnverifiedContr_0x00C409_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x998f1da472d927e74405b0aa1bbf5c1dbc50d74b39977bed3307ea2ada1f1d3f,analysis-table,ok
+2024-04-WSM_exp,BSC,bnb-mainnet,1,Attack tx,0x5a475a73343519f899527fdb9850f68f8fc73168073c72a3cff8c0c7b8a1e520,analysis-table,ok
+2024-04-XBridge_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0xe09d350d8574ac1728ab5797e3aa46841f6c97239940db010943f23ad4acf7ae,analysis-head,ok
+2024-04-XBridge_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0x903d88a92cbc0165a7f662305ac1bff97430dbcccaa0fe71e101e18aa9109c92,analysis-head,ok
+2024-04-YIEDL_exp,BSC,bnb-mainnet,1,Attack tx,0x49ca5e188c538b4f2efb45552f13309cc0dd1f3592eee54decfc9da54620c2ec,analysis-table,ok
+2024-04-Yield_exp,Arbitrum,arb-mainnet,1,Attack tx,0x6caa65b3fc5c8d4c7104574c3a15cd6208f742f9ada7d81ba027b20473137705,analysis-table,ok
+2024-04-Z123_exp,BSC,bnb-mainnet,1,Attack tx,0xc0c4e99a76da80a4cf43d3110364840151226c0a197c1728bb60dc3f1b3a6a27,analysis-table,ok
+2024-05-Burner_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x3bba4fb6de00dd38df3ad68e51c19fe575a95a296e0632028f101c5199b6f714,analysis-table,ok
+2024-05-EXcommunity_exp,BSC,bnb-mainnet,1,Attack tx,0x5446bf2b57749abdab01813a50ce36246177f3437599f3a56bc1554f596b2c3a,analysis-table,ok
+2024-05-GFOX_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x12fe79f1de8aed0ba947cec4dce5d33368d649903cb45a5d3e915cc459e751fc,analysis-table,ok
+2024-05-GPU_exp,BSC,bnb-mainnet,1,Attack tx,0x2c0ada695a507d7a03f4f308f545c7db4847b2b2c82de79e702d655d8c95dadb,analysis-table,ok
+2024-05-Liquiditytokens_exp,BSC,bnb-mainnet,1,Attack tx,0x1350cc72865420ba5d3c27234fd4665ad25c021b0a75ba03bc8340a1b1f98a45,analysis-table,ok
+2024-05-MetaDragon_exp,BSC,bnb-mainnet,1,Attack tx,0x3ad998a01ad1f1bbe6dba6a08e658c1749dabfa4a07da20ded3c73bcd6970d20,analysis-table,ok
+2024-05-MixedSwapRouter_exp,Arbitrum,arb-mainnet,1,Attack tx,0xf57f041cb6d8a10e11edab50b84e49b59ff834c7d114d1e049cedd654c36194d,analysis-table,ok
+2024-05-NORMIE_exp,Base,base-mainnet,1,Attack tx,0xa618933a0e0ffd0b9f4f0835cc94e523d0941032821692c01aa96cd6f80fc3fd,analysis-table,ok
+2024-05-OSN_exp,BSC,bnb-mainnet,1,Attack tx,0xc7927a68464ebab1c0b1af58a5466da88f09ba9b30e6c255b46b1bc2e7d1bf09,analysis-table,ok
+2024-05-PredyFinance_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xbe163f651d23f0c9e4d4a443c0cc163134a31a1c2761b60188adcfd33178f50f,analysis-table,ok
+2024-05-RedKeysCoin_exp,BSC,bnb-mainnet,1,Attack tx,0x8d5fb97b35b830f8addcf31c8e0c6135f15bbc2163d891a3701ada0ad654d427,analysis-table,ok
+2024-05-SATURN_exp,BSC,bnb-mainnet,1,Attack tx,0x948132f219c0a1adbffbee5d9dc63bec676dd69341a6eca23790632cb9475312,analysis-table,ok
+2024-05-SCROLL_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x661505c39efe1174da44e0548158db95e8e71ce867d5b7190b9eabc9f314fe91,analysis-table,ok
+2024-05-Sonne_exp,Optimism,opt-mainnet,1,registry,0x9312ae377d7ebdf3c7c3a86f80514878deb5df51aad38b6191d55db53e42b7f0,registry-src,ok
+2024-05-Sonne_exp,Optimism,opt-mainnet,2,registry,0x45c0ccfd3ca1b4a937feebcb0f5a166c409c9e403070808835d41da40732db96,registry-src,ok
+2024-05-TCH_exp,BSC,bnb-mainnet,1,Attack tx,0xa94338d8aa312ed4b97b2a4dcb27f632b1ade6f3abec667e3bf9f002a75dabe0,analysis-table,ok
+2024-05-TGC_exp,BSC,bnb-mainnet,1,Attack tx,0x12e8c24dec36a29fdd9b9d7a8b587b3abd2519089b6438c194e6e5eb357b68d8,analysis-table,ok
+2024-05-TSURU_exp,Base,base-mainnet,1,Attack tx,0xe63a8df8759f41937432cd34c590d85af61b3343cf438796c6ed2c8f5b906f62,analysis-table,ok
+2024-05-Tradeonorion_exp,BSC,bnb-mainnet,1,Attack tx,0x660837a1640dd9cc0561ab7ff6c85325edebfa17d8b11a3bb94457ba6dcae18c,analysis-table,ok
+2024-06-APEMAGA_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6beb21b53f5b205c088570333ec875b720e333b49657f7026b01ed72b026851e,analysis-table,ok
+2024-06-Bazaar_exp,Blast,blast-mainnet,1,Attack tx,0x7fdd140f7631f62d62f7256ee4a38af51a4723ad5d66adc9b9685bf78f750f2d,analysis-table,ok
+2024-06-Crb2_exp,BSC,bnb-mainnet,1,registry,0xde59f5bd65e8f48e5b6137a3b4251afbb9b6240d1036fa6f030e21ab6d950aac,registry-src,ok
+2024-06-Dyson_money_exp,BSC,bnb-mainnet,1,Attack tx,0xbac614f4d103939a9611ca35f4ec9451e1e98512d573c822fbff70fafdbbb5a0,analysis-table,ok
+2024-06-INcufi_exp,BSC,bnb-mainnet,1,Attack tx,0x556419e0a6ee8e6de6b3679605f9f62ad013007419a1b55c9f56590a824bfb52,analysis-table,ok
+2024-06-JokInTheBox_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe8277ef6ba8611bd12dc5a6e7ca4b984423bc0b3828159f83b466fdcf4fe054f,analysis-table,ok
+2024-06-MineSTM_exp,BSC,bnb-mainnet,1,Attack tx,0x849ed7f687cc2ebd1f7c4bed0849893e829a74f512b7f4a18aea39a3ef4d83b1,analysis-table,ok
+2024-06-NCD_exp,BSC,bnb-mainnet,1,Attack tx,0xbfb9b3b8a0d3c589a02f06c516b5c7b7569739edd00f9836645080f2148aefc7,analysis-table,ok
+2024-06-SteamSwap_exp,BSC,bnb-mainnet,1,Attack tx,0x40f3bdd0a3a8d0476ae6aa2875dc2ec60b80812e2a394b67a88260df57c65522,analysis-table,ok
+2024-06-UwuLend_First_exp,Ethereum mainnet,eth-mainnet,1,registry,0x242a0fb4fde9de0dc2fd42e8db743cbc197ffa2bf6a036ba0bba303df296408b,registry-src,ok
+2024-06-UwuLend_Second_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9235e0662e230bdfa94f56f4932fd09a95fea17e4b9b44a4f40a59449e216110,analysis-table,ok
+2024-06-Velocore_exp,Linea,linea-mainnet,1,Attack tx,0xed11d5b013bf3296b1507da38b7bcb97845dd037d33d3d1b0c5e763889cdbed1,analysis-table,ok
+2024-06-WIFCOIN_ETH_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xda8f6a4bed7e5689a343d111632d37480c0316f1d20b732803c4bd482823e284,analysis-table,ok
+2024-06-Will_exp,BSC,bnb-mainnet,1,cited in summary,0xc12ccc3bdaf3f0ec1efa09d089a0c1dbad05519e1eb0fa6475ffcc6317cbde4d,analysis-head,ok
+2024-06-YYS_exp,BSC,bnb-mainnet,1,Attack tx,0x397a09af6494c0bfcd89e010f5dd65d90f3ee1cf1ff813ce5b0c1d42a1c8dec9,analysis-table,ok
+2024-07-DeFiPlaza_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa245deda8553c6e4c575baff9b50ef35abf4c8f990f8f36897696f896f240e3a,analysis-table,ok
+2024-07-DoughFina_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x92cdcc732eebf47200ea56123716e337f6ef7d5ad714a2295794fdc6031ebb2e,analysis-table,ok
+2024-07-GAX_exp,BSC,bnb-mainnet,1,Attack tx,0x368f842e79a10bb163d98353711be58431a7cd06098d6f4b6cbbcd4c77b53108,analysis-table,ok
+2024-07-LW_exp,BSC,bnb-mainnet,1,Attack tx,0x96a955304fed48a8fbfb1396ec7658e7dc42b7c140298b80ce4206df34f40e8d,analysis-table,ok
+2024-07-Lifiprotocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd82fe84e63b1aa52e1ce540582ee0895ba4a71ec5e7a632a3faa1aff3e763873,analysis-table,ok
+2024-07-MEVbot_0xdd7c_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x53334c36502bd022bd332f2aa493862fd8f722138d1989132a46efddcc6b04d4,analysis-table,ok
+2024-07-MRP_exp,BSC,bnb-mainnet,1,Attack tx,0x4353a6d37e95a0844f511f0ea9300ef3081130b24f0cf7a4bd1cae26ec393101,analysis-table,ok
+2024-07-Minterest_exp,Mantle,mantle-mainnet,1,Attack tx,0xb3c4c313a8d3e2843c9e6e313b199d7339211cdc70c2eca9f4d88b1e155fd6bd,analysis-table,ok
+2024-07-SBT_exp,BSC,bnb-mainnet,1,Attack tx,0x9a8c4c4edb7a76ecfa935780124c409f83a08d15c560bb67302182f8969be20d,analysis-table,ok
+2024-07-Spectra_finance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x491cf8b2a5753fdbf3096b42e0a16bc109b957dc112d6537b1ed306e483d0744,analysis-table,ok
+2024-07-UnverifiedContr_0x452E25_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1194e1d6085885ce054a7ff8cd3cd0c3fa308ec87e4ccde8dd0549842fef4f1b,analysis-table,ok
+2024-08-AAVE_Repay_Adapter,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc27c3ec61c61309c9af35af062a834e0d6914f9352113617400577c0f2b0e9de,analysis-table,ok
+2024-08-COCO_exp,BSC,bnb-mainnet,1,Attack tx,0x7b743f0fa0ffc6542bc4132405f6c986a00187b6a8b23613ab98c8bcfe9fd875,analysis-table,ok
+2024-08-Convergence_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x636be30e58acce0629b2bf975b5c3133840cd7d41ffc3b903720c528f01c65d9,analysis-table,ok
+2024-08-IvestDao_exp,BSC,bnb-mainnet,1,Attack tx,0x12f27e81e54684146ec50973ea94881c535887c2e2f30911b3402a55d67d121d,analysis-table,ok
+2024-08-NovaXM2E_exp,BSC,bnb-mainnet,1,Attack tx,0xb1ad1188d620746e2e64785307a7aacf2e8dbda4a33061a4f2fbc9721048e012,analysis-table,ok
+2024-08-OMPxContract_exp,Ethereum mainnet,eth-mainnet,1,registry,0xd927843e30c6b2bf43103d83bca6abead648eac3cad0d05b1b0eb84cd87de9b6,registry-src,ok
+2024-08-VOW_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x758efef41e60c0f218682e2fa027c54d8b67029d193dd7277d6a881a24b9a561,analysis-table,ok
+2024-08-YodlRouter_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x54f659773dae6e01f83184d4b6d717c7f1bb71c0aa59e8c8f4a57c25271424b3,analysis-table,ok
+2024-08-Zenterest_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xfe8bc757d87e97a5471378c90d390df47e1b29bb9fca918b94acd8ecfaadc598,analysis-table,ok
+2024-08-unverified_667d_exp,BSC,bnb-mainnet,1,Attack tx,0x56d3ed5f635b009e19d693e432479323b23b3eb368cf04e161adbc672a15898e,analysis-table,ok
+2024-09-AIRBTC_exp,BSC,bnb-mainnet,1,Attack tx,0x00e4bbc86369d67e21b1910c4f9178c8257ce96192039a7839bd4d3593e1cd27,analysis-table,ok
+2024-09-Bankroll_exp,BSC,bnb-mainnet,1,Attack tx,0xd4c7c11c46f81b6bf98284e4921a5b9f0ff97b4c71ebade206cb10507e4503b0,analysis-table,ok
+2024-09-Bedrock_DeFi_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x725f0d65340c859e0f64e72ca8260220c526c3e0ccde530004160809f6177940,analysis-table,ok
+2024-09-Caterpillar_Coin_CUT_exp,BSC,bnb-mainnet,1,Attack tx,0x2c123d08ca3d50c4b875c0b5de1b5c85d0bf9979dffbf87c48526e3a67396827,analysis-table,ok
+2024-09-DOGGO_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9e074d70e4f9022cba33c1417a6f6338d8248b67d6141c9a32913ca567d0efca,analysis-table,ok
+2024-09-HANAToken_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe8cee3450545a865b4a8fffd93938ae93429574dc8e01b02bc6a02f2f4490e4e,analysis-table,ok
+2024-09-INUMI_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbeef352f716973043236f73dd5104b9d905fd04b7fc58d9958ac5462e7e3dbc1,analysis-table,ok
+2024-09-MARA_exp,BSC,bnb-mainnet,1,Attack tx,0x0fe3716431f8c2e43217c3ca6d25eed87e14d0fbfa9c9ee8ce4cef2e5ec4583c,analysis-table,ok
+2024-09-OTSeaStaking_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x90b4fcf583444d44efb8625e6f253cfcb786d2f4eda7198bdab67a54108cd5f4,analysis-table,ok
+2024-09-OnyxDAO_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x46567c731c4f4f7e27c4ce591f0aebdeb2d9ae1038237a0134de7b13e63d8729,analysis-table,ok
+2024-09-PLN_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcc36283cee837a8a0d4af0357d1957dc561913e44ad293ea9da8acf15d874ed5,analysis-table,ok
+2024-09-Penpiexyzio_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x7e7f9548f301d3dd863eac94e6190cb742ab6aa9d7730549ff743bf84cbd21d1,analysis-head,ok
+2024-09-Penpiexyzio_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0x42b2ec27c732100dd9037c76da415e10329ea41598de453bb0c0c9ea7ce0d8e5,analysis-head,ok
+2024-09-PestoToken_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x3d5b4a0d560e8dd750239b578e2b85921b523835b644714dc239a2db70cf067c,analysis-table,ok
+2024-09-Pythia_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x7e19f8edb1f1666322113f15d7674593950ac94bbc25d2aff96adabdcae0a6c3,analysis-table,ok
+2024-09-Shezmu_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x39328ea4377a8887d3f6ce91b2f4c6b19a851e2fc5163e2f83bbc2fc136d0c71,analysis-table,ok
+2024-09-WXETA_exp,BSC,bnb-mainnet,1,Attack tx,0x614da880bd46e98131accd9a83917abf3d56dac94caf13ae98eeff504eea3704,analysis-table,ok
+2024-09-unverified_03f9_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1a3e9eb5e00f39e84f90ca23bd851aa194b1e7a90003e3f6b9b17bbb66dabbb9,analysis-table,ok
+2024-09-unverified_16d0,Ethereum mainnet,eth-mainnet,1,Attack tx,0xf5f251fd4ed77e24d803d8241e2e852f0781a145891411dd4eb45306eacf12a8,analysis-table,ok
+2024-09-unverified_5697_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x3f0dc68dc89fce3250b9d2de2611384b8af258e83f7a711f666917c5590d13d2,analysis-table,ok
+2024-09-unverified_766a_exp,BSC,bnb-mainnet,1,Attack tx,0x73d459ad3c926f5247a2018197d13b2a0acbc1fc46e1e54525c210a46130a56b,analysis-table,ok
+2024-09-unverified_a89f_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x83c71a83656b0fecfa860e76a9becf738930b3f1b2510c7d0339ab585090a82d,analysis-table,ok
+2024-10-AIZPTToken_exp,BSC,bnb-mainnet,1,Attack tx,0x5e694707337cca979d18f9e45f40e81d6ca341ed342f1377f563e779a746460d,analysis-table,ok
+2024-10-BUBAI_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1b4730e715286862042def956d5aaa6a53203ee02b97ea913de73fa462e48f90,analysis-table,ok
+2024-10-CompoundFork_exploit,Base,base-mainnet,1,Attack tx,0x6ab5b7b51f780e8c6c5ddaf65e9badb868811a95c1fd64e86435283074d3149e,analysis-table,ok
+2024-10-Erc20transfer_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x7f2540af4a1f7b0172a46f5539ebf943dd5418422e4faa8150d3ae5337e92172,analysis-table,ok
+2024-10-FireToken_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd20b3b31a682322eb0698ecd67a6d8a040ccea653ba429ec73e3584fa176ff2b,analysis-table,ok
+2024-10-HYDT_exp,BSC,bnb-mainnet,1,Attack tx,0xa9df1bd97cf6d4d1d58d3adfbdde719e46a1548db724c2e76b4cd4c3222f22b3,analysis-table,ok
+2024-10-LavaLending_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xb5cfa4ae4d6e459ba285fec7f31caf8885e2285a0b4ff62f66b43e280c947216,analysis-table,ok
+2024-10-MorphoBlue_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x256979ae169abb7fbbbbc14188742f4b9debf48b48ad5b5207cadcc99ccb493b,analysis-table,ok
+2024-10-P719Token_exp,BSC,bnb-mainnet,1,Attack tx,0x9afcac8e82180fa5b2f346ca66cf6eb343cd1da5a2cd1b5117eb7eaaebe953b3,analysis-table,ok
+2024-10-SASHAToken_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd9fdc7d03eec28fc2453c5fa68eff82d4c297f436a6a5470c54ca3aecd2db17e,analysis-table,ok
+2024-10-VISTA_exp,BSC,bnb-mainnet,1,Attack tx,0x84c385aab658d86b64e132e8db0c092756d5a9331a1131bf05f8214d08efba56,analysis-table,ok
+2024-11-Ak1111_exp,BSC,bnb-mainnet,1,Attack tx,0xc29c98da0c14f4ca436d38f8238f8da1c84c4b1ee6480c4b4facc4b81a013438,analysis-table,ok
+2024-11-ChiSale_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x586a2a4368a1a45489a8a9b4273509b524b672c33e6c544d2682771b44f05e87,analysis-table,ok
+2024-11-CoW_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2fc9f2fd393db2273abb9b0451f9a4830aa2ebd5490d453f1a06a8e9e5edc4f9,analysis-table,ok
+2024-11-DeltaPrime_exp,Arbitrum,arb-mainnet,1,Attack tx,0x6a2f989b5493b52ffc078d0a59a3bf9727d134b403aa6e0bf309fd513a728f7f,analysis-table,ok
+2024-11-MFT_exp,BSC,bnb-mainnet,1,Attack tx,0xe24ee2af7ceee6d6fad1cacda26004adfe0f44d397a17d2aca56c9a01d759142,analysis-table,ok
+2024-11-MainnetSettler_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xfab5912f858b3768b7b7d312abcc02b64af7b1e1b62c4f29a2c1a2d1568e9fa2,analysis-table,ok
+2024-11-Matez_exp,BSC,bnb-mainnet,1,Attack tx,0x840b0dc64dbb91e8aba524f67189f639a0bc94ee9256c57d79083bb3fd46ec91,analysis-table,ok
+2024-11-NFTG_exp,BSC,bnb-mainnet,1,Attack tx,0xbd330fd17d0f825042474843a223547132a49abb0746a7e762a0b15cf4bd28f6,analysis-table,ok
+2024-11-PolterFinance_exploit,Fantom Opera,fantom-mainnet,1,Attack tx,0x5118df23e81603a64c7676dd6b6e4f76a57e4267e67507d34b0b26dd9ee10eac,analysis-table,ok
+2024-11-RPP_exp,BSC,bnb-mainnet,1,Attack tx,0x76c39537374e7fa7f206ed3c99aa6b14ccf1d2dadaabe6139164cc37966e40bd,analysis-table,ok
+2024-11-VRug_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x5e151627dc06ec4f2db5be2f48248f320ad3450aba42b1bbd00131bcbaa4f0ae,analysis-table,ok
+2024-11-X319_exp,BSC,bnb-mainnet,1,Attack tx,0x679028cb0a5af35f57cbea120ec668a5caf72d74fcc6972adc7c75ef6c9a9092,analysis-table,ok
+2024-11-proxy_b7e1_exp,BSC,bnb-mainnet,1,Attack tx,0x864d33d006e5c39c9ee8b35be5ae05a2013e556be3e078e2881b0cc6281bb265,analysis-table,ok
+2024-11-vETH_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x900891b4540cac8443d6802a08a7a0562b5320444aa6d8eed19705ea6fb9710b,analysis-table,ok
+2024-12-BTC24H_exp,Polygon,polygon-mainnet,1,Attack tx,0x554c9e4067e3bc0201ba06fc2cfeeacd178d7dd9c69f9b211bc661bb11296fde,analysis-table,ok
+2024-12-Bizness_exp,Base,base-mainnet,1,Attack tx,0x984cb29cdb4e92e5899e9c94768f8a34047d0e1074f9c4109364e3682e488873,analysis-table,ok
+2024-12-CloberDEX_exp,Base,base-mainnet,1,Attack tx,0x8fcdfcded45100437ff94801090355f2f689941dca75de9a702e01670f361c04,analysis-table,ok
+2024-12-FEGSmartBridge_exp,Ethereum (PoC); BSC; Base,eth-mainnet,1,registry,0x6c3cf48e9c8b22f60fc2b702b03f93926ee8624639b100fe851b757947e61759,registry-src,ok
+2024-12-GemPadLock_exp,Ethereum; BSC; Base,bnb-mainnet,1,registry,0x5c21611ae260cf795c304cf9fcf777450acf29916d162964b7ec61c37632a07e,registry-src,ok
+2024-12-GemPadLock_exp,Ethereum; BSC; Base,eth-mainnet,2,registry,0x7b67e39cd253724372d67da78221a38eca98d2a6b69027a89010bca2101dd02a,registry-src,ok
+2024-12-JHY_exp,BSC,bnb-mainnet,1,Attack tx,0xb6a9055e3ce7f006391760fbbcc4e4bc8df8228dc47a8bb4ff657370ccc49256,analysis-table,ok
+2024-12-LABUBU_exp,BSC,bnb-mainnet,1,Attack tx,0xb06df371029456f2bf2d2edb732d1f3c8292d4271d362390961fdcc63a2382de,analysis-table,ok
+2024-12-Moonhacker_exp,Optimism,opt-mainnet,1,Attack tx,0xd12016b25d7aef681ade3dc3c9d1a1cc12f35b2c99953ff0e0ee23a59454c4fe,analysis-table,ok
+2024-12-Pledge_exp,BSC,bnb-mainnet,1,Attack tx,0x63ac9bc4e53dbcfaac3a65cb90917531cfdb1c79c0a334dda3f06e42373ff3a0,analysis-table,ok
+2024-12-SlurpyCoin_exp,BSC,bnb-mainnet,1,Attack tx,0x6c729ee778332244de099ba0cb68808fcd7be4a667303fcdf2f54dd4b3d29051,analysis-table,ok
+2025-01-98Token_exp,BSC,bnb-mainnet,1,Attack tx,0x61da5b502a62d7e9038d73e31ceb3935050430a7f9b7e29b9b3200db3095f91d,analysis-table,ok
+2025-01-AIXBTForcedSwap_exp,Base,base-mainnet,1,Attack tx,0x5a7462b79d6df0048299c229bdca232ea6dcb97d80cd3b512c28e67db2370d47,analysis-table,ok
+2025-01-Ast_exp,BSC,bnb-mainnet,1,Attack tx,0x80dd9362d211722b578af72d551f0a68e0dc1b1e077805353970b2f65e793927,analysis-table,ok
+2025-01-HORS_exp,BSC,bnb-mainnet,1,Attack tx,0xc8572846ed313b12bf835e2748ff37dacf6b8ee1bab36972dc4ace5e9f25fed7,analysis-table,ok
+2025-01-IPC_exp,BSC,bnb-mainnet,1,Attack tx,0x5ef1edb9749af6cec511741225e6d47103e0b647d1e41e08649caaff66942a91,analysis-table,ok
+2025-01-IdolsNFT_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x5e989304b1fb61ea0652db4d0f9476b8882f27191c1f1d2841f8977cb8c5284c,analysis-table,ok
+2025-01-JPulsepot_exp,BSC,bnb-mainnet,1,Attack tx,0xd6ba15ecf3df9aaae37450df8f79233267af41535793ee1f69c565b50e28f7da,analysis-table,ok
+2025-01-LAURAToken_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xef34f4fdf03e403e3c94e96539354fb4fe0b79a5ec927eacc63bc04108dbf420,analysis-table,ok
+2025-01-LPMine_exp,BSC,bnb-mainnet,1,cited in summary,0x11c1ef2c61f5a2e41d570a1547d2d891bf916853ddd94e32097e86bcdd21cb4c,analysis-head,ok
+2025-01-LPMine_exp,BSC,bnb-mainnet,2,cited in summary,0x00c5a772a58b117f142b2cbc8721b80d145ef7a910043ad08439863d0e78e300,analysis-head,ok
+2025-01-MCAI_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xfbe3bc868d555ef617bb1c32d1d8d5ec8b825bf2b4795dd99b47b321f36f3c21,analysis-table,ok
+2025-01-Mosca2_exp,BSC,bnb-mainnet,1,Attack tx,0xf13d281d4aa95f1aca457bd17f2531581b0ce918c90905d65934c9e67f6ae0ec,analysis-table,ok
+2025-01-Mosca_exp,BSC,bnb-mainnet,1,Attack tx,0x4e5bb7e3f552f5ee6ee97db9a9fcf07287aae9a1974e24999690855741121aff,analysis-table,ok
+2025-01-ODOS_exp,Base,base-mainnet,1,Attack tx,0xd10faa5b33ddb501b1dc6430896c966048271f2510ff9ed681dd6d510c5df9f6,analysis-table,ok
+2025-01-Paribus_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xf5e753d3da60db214f2261343c1e1bc46e674d2fa4b7a953eaf3c52123aeebd2,analysis-table,ok
+2025-01-RoulettePotV2_exp,BSC,bnb-mainnet,1,Attack tx,0xd9e0014a32d96cfc8b72864988a6e1664a9b6a2e90aeaa895fcd42da11cc3490,analysis-table,ok
+2025-01-Unilend_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x44037ffc0993327176975e08789b71c1058318f48ddeff25890a577d6555b6ba,analysis-table,ok
+2025-01-sorraStaking,Ethereum mainnet,eth-mainnet,1,Deposit tx,0x72a252277e30ea6a37d2dc9905c280f3bc389b87f72b81a59aa8f50baebd8eaa,analysis-table,ok
+2025-01-sorraStaking,Ethereum mainnet,eth-mainnet,2,Attack tx,0x6439d63cc57fb68a32ea8ffd8f02496e8abad67292be94904c0b47a4d14ce90d,analysis-table,ok
+2025-02-BankX_exp,BSC (also ETH; Optimism),opt-mainnet,1,Attack tx,0xe808330b8ddc2f7c6164743c210c9e1975de87c1949c6353d98f2d39e4dde182,analysis-table,ok
+2025-02-Bybit_exp,Ethereum mainnet,eth-mainnet,1,Attack tx (masterCopy),0x46deef0f52e3a983b67abf4714448a41dd7ffd6d32d32da69d62081c68ad7882,analysis-table,ok
+2025-02-FourMeme_exp,BSC,bnb-mainnet,1,Attack tx,0x2902f93a0e0e32893b6d5c907ee7bb5dabc459093efa6dbc6e6ba49f85c27f61,analysis-table,ok
+2025-02-GMT7_exp,BSC,bnb-mainnet,1,Attack tx,0x5eb225ce9fb2c7a169e1736eb3b2bf2b6a5843839dd84cdcf6fe2ab0577ae21f,analysis-table,ok
+2025-02-GoldReserve_exp,BSC,bnb-mainnet,1,Attack tx,0x79c2e41b10462d374f21ecd4da048029cc71692e0c9ef275d4aad228e6f8afe0,analysis-table,ok
+2025-02-HegicOptions_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x260d5eb9151c565efda80466de2e7eee9c6bd4973d54ff68c8e045a26f62ea73,analysis-head,ok
+2025-02-HegicOptions_exp,Ethereum mainnet,eth-mainnet,2,cited in summary,0x444854ee7e7570f146b64aa8a557ede82f326232e793873f0bbd04275fa7e54c,analysis-head,ok
+2025-02-HenloKart_exp,Base,base-mainnet,1,Attack tx,0xf9ccb244be71ce3ff8c61021dc43a51c21bd1e11d73e61e64d05a9218f832c7e,analysis-table,ok
+2025-02-INVISTECH_exp,BSC,bnb-mainnet,1,Attack tx,0x92126f0bde98d360b37b7074fea6f41fd47fd19d1cced134681ff64b1aef56b8,analysis-table,ok
+2025-02-LimitOrderProtocol_exp,Base,base-mainnet,1,Attack tx,0xf16c30f57d6f47d68fe8ee6ed1986ed9c0d837b00750daef9c742c395b55d564,analysis-table,ok
+2025-02-PeapodsFinance_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2c1a19982aa88bee8a5d9a5dfeb406f2bfe1cfc1213f20e91d91ce3b55c86cc5,analysis-table,ok
+2025-02-Scorch_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x02dc4409af99de400b2427dad525c31467a8fd2ac6cb251f885d33c073510ba2,analysis-table,ok
+2025-02-StepHeroNFTs_exp,BSC,bnb-mainnet,1,Attack tx,0xef386a69ca6a147c374258a1bf40221b0b6bd9bc449a7016dbe5240644581877,analysis-table,ok
+2025-02-Venus_ZKSync_exp,zkSync Era,zksync-mainnet,1,Attack tx,0x35a0172fb6bd450ceb29aa67dc85221826dfd0b7528375400b4ccf15c1eed0d8,analysis-table,ok
+2025-02-unverified_35bc_exp,BSC,bnb-mainnet,1,Attack tx,0xd7a61b07ca4dc5966d00b3cc99b03c6ab2cee688fa13b30bea08f5142023777d,analysis-table,ok
+2025-02-unverified_d4f1_exp,BSC,bnb-mainnet,1,Attack tx,0xc7fc7e066ec2d4ea659061b75308c9016c0efab329d1055c2a8d91cc11dc3868,analysis-table,ok
+2025-03-Alkimiya_io_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9b9a6dd05526a8a4b40e5e1a74a25df6ecccae6ee7bf045911ad89a1dd3f0814,analysis-table,ok
+2025-03-BBXToken_exp,BSC,bnb-mainnet,1,Attack tx,0x0dd486368444598610239b934dd9e8c6474a06d11380d1cfec4d91568b5ac581,analysis-table,ok
+2025-03-DCFToken_exp,BSC,bnb-mainnet,1,Attack tx,0xb375932951c271606360b6bf4287d080c5601f4f59452b0484ea6c856defd6fd,analysis-table,ok
+2025-03-DUCKVADER_exp,Base,base-mainnet,1,Attack tx,0x9bb1401233bb9172ede2c3bfb924d5d406961e6c63dee1b11d5f3f79f558cae4,analysis-table,ok
+2025-03-H2O_exp,BSC,bnb-mainnet,1,Attack tx,0x994abe7906a4a955c103071221e5eaa734a30dccdcdaac63496ece2b698a0fc3,analysis-table,ok
+2025-03-LeverageSIR_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa05f047ddfdad9126624c4496b5d4a59f961ee7c091e7b4e38cee86f1335736f,analysis-table,ok
+2025-03-OneInchFusionV1SettlementHack.sol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x62734ce80311e64630a009dd101a967ea0a9c012fabbfce8eac90f0f4ca090d6,analysis-table,ok
+2025-03-PTM_exp,BSC,bnb-mainnet,1,Attack tx,0x1bb9c2a30564ed685580f17890d5fa153edb3e86cc39fe6804cfb6dbfa0cae92,analysis-table,ok
+2025-03-Pump_exp,BSC,bnb-mainnet,1,registry,0xdebaa13fb06134e63879ca6bcb08c5e0290bdbac3acf67914c0b1dcaf0bdc3dd,registry-src,ok
+2025-03-RnsPay_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x69a825ffedeb4461afc95e21475c011b1675a95d318bb1dd63b13307dfe3b9ed,analysis-table,ok
+2025-03-SBRToken_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe4c1aeacf8c93f8e39fe78420ce7a114ecf59dea90047cd2af390b30af54e7b9,analysis-table,ok
+2025-03-StackMarket_exp,Base,base-mainnet,1,Attack tx,0x859a266d371188807e317fc214cd0d649575019808eeaee02ae1824a4d2694e2,analysis-table,ok
+2025-03-UNI_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6c8aed8d0eab29416cd335038cd5ee68c5e27bfb001c9eac7fc14c7075ed4420,analysis-table,ok
+2025-03-YziAIToken_exp,BSC,bnb-mainnet,1,Attack tx,0x4821392c0b27a4acc952ff51f07ed5dc74d4b67025c57232dae44e4fef1f30e8,analysis-table,ok
+2025-03-ZeroExSettler_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x4e2f5bccc5d428c39cd93c64dcd2502d5cf05fb30892c753475155d498ef5887,analysis-table,ok
+2025-03-unverified_3f27_exp,Avalanche C-Chain,avalanche-mainnet,1,Attack tx,0xd9e0d9b45f6a77415d9ec9458ad5f5616ded362da0e0f19b8f41f2bc0afae4b5,analysis-table,ok
+2025-03-unverified_de7c_exp,Base,base-mainnet,1,Attack tx,0x6f027b83222ea0eea50fe673d7e14836357e55c50a551ab3e2f9623b5854b613,analysis-table,ok
+2025-03-wKeyDAO_exp,BSC,bnb-mainnet,1,Attack tx,0xc9bccafdb0cd977556d1f88ac39bf8b455c0275ac1dd4b51d75950fb58bad4c8,analysis-table,ok
+2025-04-AIRWA_exp,BSC,bnb-mainnet,1,Attack tx,0x5cf050cba486ec48100d5e5ad716380660e8c984d80f73ba888415bb540851a4,analysis-table,ok
+2025-04-AmpKashi_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x21c91633ca99b991b3ba20e02b12bbeef187fd3fea756cece4748c2ee0173db3,analysis-table,ok
+2025-04-AventaRewardClaim_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x59446b1f58457c83d18864bbfaa8930c9438da33017ad41f08397cf79a8c63e5,analysis-table,ok
+2025-04-BTNFT_exp,BSC,bnb-mainnet,1,cited in summary,0x1e90cbff665c43f91d66a56b4aa9ba647486a5311bb0b4381de4d653a9d8237d,analysis-head,ok
+2025-04-BTNFT_exp,BSC,bnb-mainnet,2,cited in summary,0x7978c002d12be9b748770cc31cbaa1b9f3748e4083c9f419d7a99e2e07f4d75f,analysis-head,ok
+2025-04-ImpermaxV3_exp,Base,base-mainnet,1,Attack tx,0xde903046b5cdf27a5391b771f41e645e9cc670b649f7b87b1524fc4076f45983,analysis-table,ok
+2025-04-Laundromat_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x08ffb5f7ab6421720ab609b6ab0ff5622fba225ba351119c21ef92c78cb8302c,analysis-table,ok
+2025-04-Lifeprotocol_exp,BSC,bnb-mainnet,1,Attack tx,0x487fb71e3d2574e747c67a45971ec3966d275d0069d4f9da6d43901401f8f3c0,analysis-table,ok
+2025-04-Roar_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xab2097bb3ce666493d0f76179f7206926adc8cec4ba16e88aed30c202d70c661,analysis-table,ok
+2025-04-Unverified_6077_exp,Base,base-mainnet,1,Attack tx,0x1a6002d8aee205dff67cb2cdaf60569721655857d49ffe2ce81e10fde8c45946,analysis-table,ok
+2025-04-YBToken_exp,BSC,bnb-mainnet,1,Attack tx,0xe1e7fa81c3761e2698aa83e084f7dd4a1ff907bcfc4a612d54d92175d4e8a28b,analysis-table,ok
+2025-04-bitdog_exp,BSC,bnb-mainnet,1,Attack tx,0xc0dcad5927446b9fa560be74a76efa0805e67d4c4cd486a48e9e4248287d777e,analysis-table,ok
+2025-04-flylong_exp,BSC,bnb-mainnet,1,Attack tx,0x45f6a7df540933b3d2b1a275fcbfc146bbd48934ffb6635c4839d8590a9efc88,analysis-table,ok
+2025-04-multitransferswap_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbb82787a24d9b8d1047bbc12fe5d4b8d4ad3fc3e32e997985043ec3ef6d7dffe,analysis-table,ok
+2025-04-tcdp_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9879031462b16dbf063377c4a8e5b043662576a9a3fb282c5a656953ad00684e,analysis-table,ok
+2025-05-BetaPresale_exp,BSC,bnb-mainnet,1,Attack tx,0x47670c20325924e89aa87fcdd41df88c21246bd972056736e7964799831abf12,analysis-table,ok
+2025-05-Corkprotocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xfd89cdd0be468a564dd525b222b728386d7c6780cf7b2f90d2b54493be09f64d,analysis-table,ok
+2025-05-DogeAlliance_exp,BSC,bnb-mainnet,1,Attack tx,0xcf2b8c46e5f6f761a716619800de6754058921cbde0cd5ff12cd2ce4ea6a818d,analysis-table,ok
+2025-05-Dumbo_exp,BSC,bnb-mainnet,1,Attack tx,0xbfd59a18d4500649c6a15e578fdd0a05fdef5b932f3e3d51b8e2a5640cd4fb6c,analysis-table,ok
+2025-05-IRYSAI_exp,BSC,bnb-mainnet,1,cited in summary,0x8c637fc98ad84b922e6301c0b697167963eee53bbdc19665f5d122ae55234ca6,analysis-head,ok
+2025-05-IRYSAI_exp,BSC,bnb-mainnet,2,cited in summary,0xe9a66bad8975f2a7b68c74992054c84d6d80ac4c543352e23bf23740b8858645,analysis-head,ok
+2025-05-KRCToken_pair_exp,BSC,bnb-mainnet,1,Attack tx,0x78f242dee5b8e15a43d23d76bce827f39eb3ac54b44edcd327c5d63de3848daf,analysis-table,ok
+2025-05-MBUToken_exp,BSC,bnb-mainnet,1,Attack tx,0x2a65254b41b42f39331a0bcc9f893518d6b106e80d9a476b8ca3816325f4a150,analysis-table,ok
+2025-05-Nalakuvara_LotteryTicket50_exp,Base,base-mainnet,1,Attack tx,0x16a99aef4fab36c84ba4616668a03a5b37caa12e2fc48923dba4e711d2094699,analysis-table,ok
+2025-05-RICE_exp,Base,base-mainnet,1,Attack tx,0x8421c96c1cafa451e025c00706599ef82780bdc0db7d17b6263511a420e0cf20,analysis-table,ok
+2025-05-Unwarp_exp,Base,base-mainnet,1,Attack tx,0xac6f716c57bbb1a4c1e92f0a9531019ea2ecfcaea67794bbd27115d400ae9b41,analysis-table,ok
+2025-05-UsualMoney_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x585d8be6a0b07ca2f94cfa1d7542f1a62b0d3af5fab7823cbcf69fb243f271f8,analysis-table,ok
+2025-05-YDTtoken_exp,BSC,bnb-mainnet,0,-,,none,no-txhash
+2025-05-bitallx_exp,BSC,bnb-mainnet,1,Attack tx,0x1fe893e4d8370a8d6da590b32f66bd032217bac2e56bd2bf0de2a9df9c7117dd,analysis-table,ok
+2025-05-crosswise_exp,BSC,bnb-mainnet,1,Attack tx,0xfe88443d73e8ae6d4799c4d3cc42488730c084624fd2daa5f035c1ad2927ea0f,analysis-table,ok
+2025-05-unverified_0000_exp,BSC,bnb-mainnet,1,Attack tx,0x7ca804d016be67c570a10a620b9ae3027fd6b03d0965da3ec78912be067af024,analysis-table,ok
+2025-05-unverified_91a1_exp,Base,base-mainnet,1,Attack tx,0x2d57862be191d62342b320bd3595b9a747fad10c7c3920ed86a2f7ac8a4c2cc7,analysis-table,ok
+2025-06-AAVEBoost_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc4ef3b5e39d862ffcb8ff591fbb587f89d9d4ab56aec70cfb15831782239c0ce,analysis-table,ok
+2025-06-BSCArbitraryCall0xb5cb_exp,BSC,bnb-mainnet,1,Attack tx,0x7708aaedf3d408c47b04d62dac6edd2496637be9cb48852000662d22d2131f44,analysis-table,ok
+2025-06-BankrollNetwork_exp,BSC,bnb-mainnet,1,Attack tx,0x7226b3947c7e8651982e5bd777bca52d03ea31d19b515dec123595a4435ae22c,analysis-table,ok
+2025-06-BankrollStackPlus_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x8905a0aca5849626c0de026c2d2894ddfa8060a27725221f01aac9fb0b3d6629,analysis-table,ok
+2025-06-BankrollStack_exp,BSC,bnb-mainnet,1,Attack tx,0x0706425beba4b3f28d5a8af8be26287aa412d076828ec73d8003445c087af5fd,analysis-table,ok
+2025-06-BasePricePool_exp,BSC,bnb-mainnet,1,Attack tx,0x21cbcc96cd7e31bcb5a724c7ae2ad886c0782d73f83dcbf49cf64f2c2eee4a51,analysis-table,ok
+2025-06-BitCrown_exp,BSC,bnb-mainnet,1,Attack tx,0x442ce0af4d10b23968a66b0b53d7b95f5bb611d55f19dc5a1963c763f65128f0,analysis-table,ok
+2025-06-FixedTokenBSwap_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x5db22f0edc1a9eda5343573da27dd2168c8a36a7f948401db76e22ba1fab71ea,analysis-table,ok
+2025-06-Gangsterfinance_exp,BSC,bnb-mainnet,1,Attack tx,0xf34e59e4fe2c9b454d2b73a1a3f3aaf07d484a0c71ff8278b1c068cdedc4b64d,analysis-table,ok
+2025-06-GradientMakerPool_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb5cfa3f86ce9506e2364475dc43c44de444b079d4752edbffcdad7d1654b1f67,analysis-table,ok
+2025-06-HoldSafe_exp,BSC,bnb-mainnet,1,Attack tx,0xa9b4cead820eaa750d72cd4ba4ba4d926c2db867746c637a1642ea4ab9721399,analysis-table,ok
+2025-06-InitcodeFactoryFees_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x837752ca27743c9b37d901ff6cf9cdbe98b6097c660394a390de075455d8ccea,analysis-table,ok
+2025-06-MetaPool_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x57ee419a001d85085478d04dd2a73daa91175b1d7c11d8a8fb5622c56fd1fa69,analysis-table,ok
+2025-06-ParaSwapDAIApproval_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xed5f932a136ef95b943951ce103b3edbe600bf2c2607edff7b6ea9ada35ca300,analysis-table,ok
+2025-06-PegaBall_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x3cecc3f347edff1d27a0c929f2e7a4c04522afb3a74e24db94684cb6b51b1d65,analysis-table,ok
+2025-06-ResupplyFi_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xffbbd492e0605a8bb6d490c3cd879e87ff60862b0684160d08fd5711e7a872d3,analysis-table,ok
+2025-06-SiloFinance_exp,Ethereum mainnet,eth-mainnet,1,registry,0x1f15a193db3f44713d56c4be6679b194f78c2bcdd2ced5b0c7495b7406f5e87a,registry-src,ok
+2025-06-SinstakeZombie_exp,BSC,bnb-mainnet,1,Attack tx,0x8b8e655c0ab0cd400e23e6d6a935aa23226a8a060bb37f40663f2d81ee63b94f,analysis-table,ok
+2025-06-Stead_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x32dbfce2253002498cd41a2d79e249250f92673bc3de652f3919591ee26e8001,analysis-table,ok
+2025-06-TSAggregatorGeneric_exp,BSC,bnb-mainnet,1,Attack tx,0x077ea419bd5f0a20dc8f3da1281fbc96d6893201ebfd237742d01ae00a78e610,analysis-table,ok
+2025-06-TokenFactory_exp,BSC,bnb-mainnet,1,Attack tx,0xf74bf7f41c8ca380d439dd94eab95d1bbb1f6fc934e69f2e42eb3325def8514a,analysis-table,ok
+2025-06-TokenVault_exp,BSC,bnb-mainnet,1,Attack tx,0x3de562f2fdaeb379ccbe8d244a56189db2a0f91410cd0f464274e51e4518e555,analysis-table,ok
+2025-06-WaleCoin_exp,BSC,bnb-mainnet,1,Attack tx,0xa3607a9db9ef422f19d341f728f5eaff3514358b7fe7d46aaf5de059ca67cd64,analysis-table,ok
+2025-06-unverified_8490_exp,BSC,bnb-mainnet,1,Attack tx,0x9191153c8523d97f3441a08fef1da5e4169d9c2983db9398364071daa33f59d1,analysis-table,ok
+2025-06-unverified_b5cb_exp,BSC,bnb-mainnet,1,Attack tx,0x8c026c3939f7e2d0376d13e30859fa918a5a567348ca1329836df88bef30c73e,analysis-table,ok
+2025-07-ActivePoolScrvUsdUrgentRedemption_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x0cf19b3f83f574c1911eb42457f22578359483dfef197f8906678bc0a76a740b,analysis-table,ok
+2025-07-ActivePoolUrgentRedemption_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc8ac54bdab9a2ce670a6ac2540e07dc88b5eeb7e0306e86d1d66f584428b3e0d,analysis-table,ok
+2025-07-AnyswapWETHPermit_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xae79fdcfd7c36ed654d11b352b495340bd3cc47d0849c35ac6ffa1e4859098ec,analysis-table,ok
+2025-07-ArcadiaRebalancer_exp,Base,base-mainnet,1,Attack tx,0x06ce76eae6c12073df4aaf0b4231f951e4153a67f3abc1c1a547eb57d1218150,analysis-table,ok
+2025-07-AvaxBIFKNPair_exp,Avalanche,avalanche-mainnet,1,Attack tx,0xab813aeecd174d51a9f6d7d0eb9b323bccedba6c5cce0e965781a08f3473dbd5,analysis-table,ok
+2025-07-BoJLeverageMarket_exp,Base,base-mainnet,1,Attack tx,0x591567aed3ef606b3ad41f1ee6dfb1e9589aeff52d17c6c2c6f8dbdb8d238afd,analysis-table,ok
+2025-07-EmptySetReserve_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x240e9573e6c59cfe025c311c176c351bb07a86ae994aaaff58ec3f7f84dab372,analysis-table,ok
+2025-07-FPC_exp,BSC,bnb-mainnet,1,Attack tx,0x3a9dd216fb6314c013fa8c4f85bfbbe0ed0a73209f54c57c1aab02ba989f5937,analysis-table,ok
+2025-07-MulticallWithETH_exp,BSC,bnb-mainnet,1,Attack tx,0x6da7be6edf3176c7c4b15064937ee7148031f92a4b72043ae80a2b3403ab6302,analysis-table,ok
+2025-07-RANTToken_exp,BSC,bnb-mainnet,1,Attack tx,0x2d9c1a00cf3d2fda268d0d11794ad2956774b156355e16441d6edb9a448e5a99,analysis-table,ok
+2025-07-SWAPPStaking_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa02b159fb438c8f0fb2a8d90bc70d8b2273d06b55920b26f637cab072b7a0e3e,analysis-table,ok
+2025-07-Stepp2p_exp,BSC,bnb-mainnet,1,Attack tx,0xe94752783519da14315d47cde34da55496c39546813ef4624c94825e2d69c6a8,analysis-table,ok
+2025-07-StrategyLlamaLendConvex_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2ff7c23dca7e9a86c70004696802cbd37d6a77fc4f3e02522b16617045b764f6,analysis-table,ok
+2025-07-SuperRare_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xd813751bfb98a51912b8394b5856ae4515be6a9c6e5583e06b41d9255ba6e3c1,analysis-table,ok
+2025-07-UPENGBurnSync_exp,BSC,bnb-mainnet,1,Attack tx,0x33de1ed2d33f79e9b6dfccff8d4536ecda126f4eff18c295f16e9169b4ea5df1,analysis-table,ok
+2025-07-Unverified670471_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6a2a9f48ff78966cb44772c3551a56d7c5b788168f81cae8d06006c79a86fc16,analysis-table,ok
+2025-07-Unverified6883_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6fb78c7737463ea39a23159dd8496c178106b4ee657f2fb6fcb628240c39cd2e,analysis-table,ok
+2025-07-VDS_exp,BSC,bnb-mainnet,1,Attack tx,0x0e01fd8798f970fd689014cb215e622aca8b7c8c243176c5b504e0043402e31f,analysis-table,ok
+2025-07-WETC_Token_exp,BSC,bnb-mainnet,1,Attack tx,0x2b6b411adf6c452825e48b97857375ff82b9487064b2f3d5bc2ca7a5ed08d615,analysis-table,ok
+2025-07-WhereIsMyDragonTreasure_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2154dd30d2bdd53b233d862ecd665c3a69c7a849cb498b724f622d9cb42771fc,analysis-table,ok
+2025-07-gmx_exp,Arbitrum One,arb-mainnet,1,Attack tx (first leg),0x0b8cd648fb585bc3d421fc02150013eab79e211ef8d1c68100f2820ce90a4712,analysis-table,ok
+2025-07-unverified_54cd_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa57ec56af91ec70517ca71ca50101958d9c2ec9fdb61edcf35a9081c375725c2,analysis-table,ok
+2025-07-unverified_8fd3_exp,BSC,bnb-mainnet,1,Attack tx,0xf2eeaa87a049fb914dfe8c9f1a878fa9a3aab78688107844794dacd5ada99563,analysis-table,ok
+2025-08-0x8d2e_exp,Base,base-mainnet,1,Attack tx,0x6be0c4b5414883a933639c136971026977df4737b061f864a4a04e4bd7f07106,analysis-table,ok
+2025-08-0xf340_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x103b4550a1a2bdb73e3cb5ea484880cd8bed7e4842ecdd18ed81bf67ed19e03c,analysis-table,ok
+2025-08-ABCCApp_exp,BSC,bnb-mainnet,1,Attack tx,0xee4eae6f70a6894c09fda645fb24ab841e9847a788b1b2e8cb9cc50c1866fb12,analysis-table,ok
+2025-08-ArbitrumBaseSwapper_exp,Arbitrum,arb-mainnet,1,Attack tx,0xd4fad993e3dfd37e406be0d5225986a2605ba509d893dafc0c77e0be29ab535d,analysis-table,ok
+2025-08-AutoPooledTradingBot_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9ec3fb4ac39e179c6a4f5323f2f757faca7b71718fc9f752153387c9204cee3d,analysis-table,ok
+2025-08-BaseBebopSettlement_exp,Base,base-mainnet,1,Attack tx,0x9099383a0731fcd40550f6443c935f579085251d34b7c7285603f68b7c12f678,analysis-table,ok
+2025-08-BaseCallback0x8d2e_exp,Base,base-mainnet,1,Attack tx,0x6be0c4b5414883a933639c136971026977df4737b061f864a4a04e4bd7f07106,analysis-table,ok
+2025-08-Bebop_dex_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xe5f8fe69b38613a855dbcb499a2c4ecffe318c620a4c4117bd0e298213b7619d,analysis-table,ok
+2025-08-BeefyZapRouter_exp,Arbitrum,arb-mainnet,1,Attack tx,0x536463212dfcdf99616b8fda50795bc8374b07b0cddc505da431f37786d1f857,analysis-table,ok
+2025-08-BscInitcodeToken_exp,BSC,bnb-mainnet,1,Attack tx,0x33fa83ae1029a82ae4b46eb37432847f270a8e3690f2e9ba71a1e5172ff62a59,analysis-table,ok
+2025-08-EquilibriaEPendle_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x185a16017fb4d9b2fefdf5935435253d53d4758238275426b507fe54eb4fe97a,analysis-table,ok
+2025-08-EverValueCoin_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xb13b2ab202cb902b8986cbd430d7227bf3ddca831b79786af145ccb5f00fcf3f,analysis-table,ok
+2025-08-Grizzifi_exp,BSC,bnb-mainnet,1,Attack tx,0x36438165d701c883fd9a03631ee0cdeec35a138153720006ab59264db7e075c1,analysis-table,ok
+2025-08-Hexotic_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x23b69bef57656f493548a5373300f7557777f352ade8131353ff87a1b27e2bb3,analysis-table,ok
+2025-08-MulticallWithXera_exp,BSC,bnb-mainnet,1,Attack tx,0xed6fd61c1eb2858a1594616ddebaa414ad3b732dcdb26ac7833b46803c5c18db,analysis-table,ok
+2025-08-MyCoinMaster_exp,BSC,bnb-mainnet,1,Attack tx,0x57865009e1cfb7516240eb901342f3b434c2a2754e14604c838024ffe2e191a7,analysis-table,ok
+2025-08-PDZ_exp,BSC,bnb-mainnet,1,Attack tx,0x81fd00eab3434eac93bfdf919400ae5ca280acd891f95f47691bbe3cbf6f05a5,analysis-table,ok
+2025-08-PendleReflector_exp,Arbitrum,arb-mainnet,1,Attack tx,0xf6c6a639d644122803ecc655f6debdc5f2333516eedb9d5991088d170e2e36fb,analysis-table,ok
+2025-08-PresaleV5_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x0ef0cde3d8348fdced3adf7d0475ec1364236dd6ab1d8580addad96b004b604a,analysis-table,ok
+2025-08-SizeCredit_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc7477d6a5c63b04d37a39038a28b4cbaa06beb167e390d55ad4a421dbe4067f8,analysis-table,ok
+2025-08-SizeFlashLoanLooping_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x63aaa5a9fc87ce419c8b1711effee34e2c726b3ee2c2d28f64b963408d6ea8d3,analysis-table,ok
+2025-08-WXC_Token_exp,BSC,bnb-mainnet,1,Attack tx,0x1397bc7f0d284f8e2e30d0a9edd0db1f3eb0dd284c75e30d226b02bf09ad068f,analysis-table,ok
+2025-08-YuliAI_exp,BSC,bnb-mainnet,1,Attack tx,0xeab946cfea49b240284d3baef24a4071313d76c39de2ee9ab00d957896a6c1c4,analysis-table,ok
+2025-08-coinbase_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x33b2cb5bc3c0ccb97f0cc21e231ecb6457df242710dfce8d1b68935f0e05773b,analysis-table,ok
+2025-08-d3xai_exp,BSC,bnb-mainnet,1,Attack tx,0x26bcefc152d8cd49f4bb13a9f8a6846be887d7075bc81fa07aa8c0019bd6591f,analysis-table,ok
+2025-08-unverified_6f7a_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x653b185a57fb5909180fe4eede67e51c5e9b70af16937382f86d5aefe635e5a7,analysis-table,ok
+2025-08-unverified_d132_exp,Polygon,polygon-mainnet,1,Attack tx,0xf90407e2be3834d8534869af41849f72e9fea666cd7e23bf5c52a2fc0a497a75,analysis-table,ok
+2025-09-Kame_exp,Sei (pacific-1; chainid 1329),sei-mainnet,1,Attack tx,0x6150ec6b2b1b46d1bcba0cab9c3a77b5bca218fd1cdaad1ddc7a916e4ce792ec,analysis-table,ok
+2025-09-NGP_exp,BSC,bnb-mainnet,1,Attack tx,0xc2066e0dff1a8a042057387d7356ad7ced76ab90904baa1e0b5ecbc2434df8e1,analysis-table,ok
+2025-10-BaseSwapCallback_exp,Base,base-mainnet,1,Attack tx,0x4449114ceaedd11e8f1363c5e53507198323a63cb6958dc26078fc016d0d4b27,analysis-table,ok
+2025-10-MIMSpell3_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x842aae91c89a9e5043e64af34f53dc66daf0f033ad8afbf35ef0c93f99a9e5e6,analysis-table,ok
+2025-10-SharwaFinance_exp,Arbitrum One,arb-mainnet,1,registry,0xd64729c528e6689cb18b0c90345ab0c9ed18fea44247c89af2f1374643fc89c2,registry-src,ok
+2025-10-SharwaFinance_exp,Arbitrum One,arb-mainnet,2,registry,0x9f8b4841f805ec50cc6632068f759216d85633fbbe34afde86b97bbc41c23ead,registry-src,ok
+2025-10-TokenHolder_exp,BSC,bnb-mainnet,1,Attack tx,0xc291d70f281dbb6976820fbc4dbb3cfcf56be7bf360f2e823f339af4161f64c6,analysis-table,ok
+2025-11-BalancerV2_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6ed07db1a9fe5c0794d44cd36081d6a6df103fab868cdd75d581e3bd23bc9742,analysis-table,ok
+2025-11-DRLVaultV3_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xe3eab35b288c086afa9b86a97ab93c7bb61d21b1951a156d2a8f6f5d5715c475,analysis-table,ok
+2025-11-Moonwell_exp,Base,base-mainnet,1,Attack tx,0x190a491c0ef095d5447d6d813dc8e2ec11a5710e189771c24527393a2beb05ac,analysis-table,ok
+2025-12-RibbonMarginPool_exp,Ethereum mainnet,eth-mainnet,1,registry,0xb73e45948f4aabd77ca888710d3685dd01f1c81d24361d4ea0e4b4899d490e1e,registry-src,ok
+2025-12-RibbonMarginPool_exp,Ethereum mainnet,eth-mainnet,2,registry,0x16eded2553e0793472a6283093738152de1dd0e2504836856fbcaf88cc4a2687,registry-src,ok
+2025-12-yETH_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x53fe7ef190c34d810c50fb66f0fc65a1ceedc10309cf4b4013d64042a0331156,analysis-table,ok
+2026-01-MTToken_exp,BSC,bnb-mainnet,1,Attack tx,0xe1e6aa5332deaf0fa0a3584113c17bedc906148730cbbc73efae16306121687b,analysis-table,ok
+2026-01-PRXVT_exp,Base,base-mainnet,1,Attack tx,0xf42a8fe556d5e4ab59b0b7675ccbcd1425e7e2a6a8e0c9775fc6cd7c48ff55a1,analysis-table,ok
+2026-01-SPRK_exp,Ethereum,eth-mainnet,1,Attack tx,0xa3d09b92d29c60dcd2056077d5e8995334ec278fec93fc30bc60eddd5e002f53,analysis-table,ok
+2026-01-SynapLogic_exp,Base,base-mainnet,1,Attack tx,0xc54c00046364b6e889db18c73beee9b81df6b5ca822b6d262b3d30cdf376c4b1,analysis-table,ok
+2026-01-Truebit_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcd4755645595094a8ab984d0db7e3b4aabde72a5c87c4f176a030629c47fb014,analysis-table,ok
+2026-01-futureswap_exp,Arbitrum One,arb-mainnet,1,Attack tx,0xe1e6aa5332deaf0fa0a3584113c17bedc906148730cbbc73efae16306121687b,analysis-table,ok
+2026-01-makina_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x569733b8016ef9418f0b6bde8c14224d9e759e79301499908ecbcd956a0651f5,analysis-table,ok
+2026-02-FoomCash_Groth16_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xce20448233f5ea6b6d7209cc40b4dc27b65e07728f2cbbfeb29fc0814e275e48,analysis-table,ok
+2026-02-LAXO_Token_exp,BSC,bnb-mainnet,1,Attack tx,0xd58f3ef6414b59f95f55dae1acb3d5d6e626acf5333917c6d43fe422d98ac7d3,analysis-table,ok
+2026-02-Moonwell_exp,Base,base-mainnet,1,Attack tx,0x2f4ff77c77ce2a52c80fcd59a4cac4b05f4285afe1f3b92118b0a004a325953c,analysis-table,ok
+2026-02-XDKRecycle_exp,BSC,bnb-mainnet,1,Attack tx,0x4848bae0fe22f781a94b4613596e7640f70d443db03b6a18fdaffcd30de718d0,analysis-table,ok
+2026-03-ATMBlindBox_exp,BNB Smart Chain,bnb-mainnet,1,Attack tx,0xb74a572967ce997afa5920811e6a9dc8b82a6e41ee31fa4d1a24a85aec89e342,analysis-table,ok
+2026-03-AlkemiEarn_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xa17001eb39f867b8bed850de9107018a2d2503f95f15e4dceb7d68fff5ef6d9d,analysis-table,ok
+2026-03-Curve_LlamaLend_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb93506af8f1a39f6a31e2d34f5f6a262c2799fef6e338640f42ab8737ed3d8a4,analysis-table,ok
+2026-03-DayContract_exp,BSC,bnb-mainnet,1,registry,0xf3b8ceae88818d7121c84b7f00f7c99d1c6c45409ceb9de2eae10a92391755e7,registry-src,ok
+2026-03-EST_exp,BSC,bnb-mainnet,1,Attack tx,0x2f1c33eaaaace728f6101ff527793387341021ef465a4a33f53a0037f5bd1626,analysis-table,ok
+2026-03-InfinitySix_exp,BSC,bnb-mainnet,1,registry,0xc1b9a237a00b53a595e1e2d0d93841154ddcdf9aa217be8f395449b8e4ab2f16,registry-src,ok
+2026-03-MovieToken_exp,BSC,bnb-mainnet,1,Attack tx,0xfb57c980286ea8755a7b69de5a74483c44b1f74af4ab34b7c52e733fc62dfca6,analysis-table,ok
+2026-03-Revamp_exp,BNB Smart Chain,bnb-mainnet,1,Attack tx,0xa0ff1de61793b0915038e644a2b45372be8d49e1060b6b2cd5e3482d7d4325ba,analysis-table,ok
+2026-03-Univ3CollateralToken_exp,Optimism,opt-mainnet,1,Attack tx,0x18e34ce214211afedb6008c0cd00d476ce71222643521dbff5e2b65cdb2ccb80,analysis-table,ok
+2026-03-VTSwapHook_exp,Arbitrum,arb-mainnet,1,Attack tx,0x61a37afac7991e25391d72846819644a0938ce20ebab25ccf3a1123e1bb9459d,analysis-table,ok
+2026-03-Venus_THE_exp,BSC,bnb-mainnet,1,Attack tx,0x4f477e941c12bbf32a58dc12db7bb0cb4d31d41ff25b2457e6af3c15d7f5663f,analysis-table,ok
+2026-03-WUKONGStaking_exp,BSC · 86047027 · 2026-03-12 02:47 UTC,bnb-mainnet,1,Attack tx,0x79467533d4d1f332df846dc78c16fe319cd1d3a1a0f01545b4cdd7a2d3a71d22,analysis-table,ok
+2026-03-WhalebitOracleManipulation_exp,Polygon (chainId 137),polygon-mainnet,1,Attack tx,0x5d54fa839821e370b020d13a9b11b6f4f8cadc4eaed0a404ea17ad1bd725dbde,analysis-table,ok
+2026-03-XocolatlLiquidator_exp,Base,base-mainnet,1,Attack tx,0x950f32324039be29007b158c321edf58c0b6742b01ba8d31a8b9a198a1dbbb4c,analysis-table,ok
+2026-03-bce_exp,BSC,bnb-mainnet,1,Attack tx,0x85ac5d15f16d49ae08f90ab0e554ebfcb145712342c5b7704e305d602146d452,analysis-table,ok
+2026-03-dTRINITYdLEND_exp,Ethereum,eth-mainnet,1,Attack tx,0x8d33d688def03551cb77b0463f55ae5a670f5ebf3bbb5b8aa0e284c040ae7139,analysis-table,ok
+2026-03-dTRINITYdLEND_exp,Ethereum,eth-mainnet,2,Attack tx,0xbec4c8ae19c44990984fd41dc7dd1c9a22894adccf31ca6b61b5aa084fc33260,analysis-table,ok
+2026-03-unverified_1304_exp,Polygon (chainId 137),polygon-mainnet,1,Attack tx,0x957bcfa47657a198b683feb455f7957e8e6d912b5584a5af510f4ff8a41f4f5a,analysis-table,ok
+2026-03-unverified_237d_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xed71e72ba1be2cff06438fab558a79936414d24dd1f6d3e58ecadc2a8f673fe5,analysis-table,ok
+2026-04-AaveRebalancerCreditDelegation_exp,Avalanche,avalanche-mainnet,1,Attack tx,0xaaa1b2e561738399af890dde2b18252b698e9b0ae7c8430fdd855f426835001b,analysis-table,ok
+2026-04-BlockchainBets_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x879b365b169dbf79c7f6fc7c2f7fd57eb1e53f0be8cf97ed817a7ff3d2e0ba69,analysis-table,ok
+2026-04-JUDAO_exp,BNB Smart Chain,bnb-mainnet,1,Attack tx,0x956e38b8ddb40ba080c8042c685ae52ee5c1b096f1d7f0c4a6c59be3eb4265bd,analysis-table,ok
+2026-04-JuiceboxREVLoans_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9adbd62355eb72b4ff6c58716a503133672ed9317ab930a4c6aa31c7a1a8f938,analysis-table,ok
+2026-04-KipseliPropAMM_exp,Base (chainId 8453),base-mainnet,1,Attack tx,0x96edeeb3d49d7a54c60d227bedce5bf64df5d52effd9fd80334175a9553db3bb,analysis-table,ok
+2026-04-MONA_LisaVault_exp,BSC,bnb-mainnet,1,Attack tx,0x3a60e1b3a4b0736be4f31839bfd7abc8bfc53b93ddbd3702e77fbc64561a7ea4,analysis-table,ok
+2026-04-PerpPair_exp,Linea,linea-mainnet,1,Attack tx,0xcb0744a0d453e5556f162608fae8275dabd14292bffbfcd8394af4610c606447,analysis-table,ok
+2026-04-QNT_EIP7702_BatchCall_exp,Ethereum mainnet,eth-mainnet,1,registry,0x4f31f68df9f240492f13df9ab23207ea231ec1b5a89af9c31cde58e7d98cb18c,registry-src,ok
+2026-04-RWAVault_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6b04344d5627df59d3bc645e7454f4605a90272852a91e435e370376643353b3,analysis-table,ok
+2026-04-SaturnProtocol_exp,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2026-04-SingularityDynaVault_exp,Base,base-mainnet,1,Attack tx,0x00b949bc3ed3edb58b04faedfbd8eb1db2edceae761382e80fe012919f8d3732,analysis-table,ok
+2026-04-SquidMulticallAllowanceDrain_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x81d0c429ee7eae19d8c4d9d797dbd3828279060096e703b11cca739c9b1301e9,analysis-table,ok
+2026-04-SubQuerySettings_exp,Base (chainId 8453),base-mainnet,1,Attack tx,0xd063b3848a6b8c67f46990ab166665d454147855819acb60c083c0aea0180b2d,analysis-table,ok
+2026-04-TTSwapMarket_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x43a0161de17f23e8767e736cce39c87bcc4de5e6504a23c98899427f760ee343,analysis-table,ok
+2026-04-ThetanutsVaultShareRounding_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x1bc83899060c27106b6fb4257b208925085794e83b21c444854442fd3554862c,analysis-table,ok
+2026-04-XLootStaking_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xab19752a450a205ccaca9afb8505e2d8b79593ee2edab1f67bdec27a4f14871f,analysis-table,ok
+2026-04-YearnStETHAccumulator_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xebaaab69baa3cd2543eb80ecfb8e3ed226b9e5a6f5694891a8adf4edbcbd8107,analysis-table,ok
+2026-04-giddyvaultv3_compound_auth_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x5edb66a4c2ea55bba95d36d27713e3bb1c67c3c4199a8a1759e754c6f25482e5,analysis-table,ok
+2026-04-unverified_a152_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x57709a498f27c7219b634ae20e7d2cbf9ab8dd6aca7b3845fabf93b57760b576,analysis-table,ok
+2026-05-AROS_exp,BSC,bnb-mainnet,1,Attack tx,0xe89fe640ec5241edfca7d8dcae77a0a4270dee15e4bbd043fc60e393aabf41e1,analysis-table,ok
+2026-05-AdsharesBridge_exp,Ethereum mainnet,eth-mainnet,1,registry,0x8844b4ec371c4b13d7fac701b5d546a7c2fba12621a9596dd14b662b14408789,registry-src,ok
+2026-05-AdsharesBridge_exp,Ethereum mainnet,eth-mainnet,2,registry,0xfba82bb34515d7aefbf0c89582b71d915ec8861c96babaafdc882743dbc23509,registry-src,ok
+2026-05-AdsharesBridge_exp,Ethereum mainnet,eth-mainnet,3,registry,0xa3476575183204b4a662dd6ee56f6499d806e4f41ce83d98366752d31e9e9ca3,registry-src,ok
+2026-05-AurellionLabs_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x19cbafae517791e7e73403313d70440abf60558350e419df05c04f816998fe0a,analysis-table,ok
+2026-05-BlastFOMOVault_exp,BSC,bnb-mainnet,1,Attack tx,0x0e37a1ba8ae064a10286abbe6bc9c7f89078c252f5db9d3e78115be8d4f189f3,analysis-table,ok
+2026-05-BoostHook_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb45cc4d9c13c2c24b4bbf71db9e6f52ed24d174ad23ed2622a290289cebd3811,analysis-table,ok
+2026-05-DxSale_exp,BSC,bnb-mainnet,1,Attack tx,0xe211904a8a40f653acd64ffc33a42429ef571c1e2da16976d07ac0f9a0bcc9c1,analysis-table,ok
+2026-05-Ekubo_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x770bc9a1f7c32cb63a5002b9ceb5c7994cd3af0fc6b2309cb32d3c46f629daa0,analysis-table,ok
+2026-05-ElevateFi_exp,Polygon,polygon-mainnet,1,Attack tx,0x2bd7213a764dd93d18dedeca7f4e0cf5c3cdce1739d79b53e41b72ec9efed87e,analysis-table,ok
+2026-05-FractalProtocol_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x20db78913a51c3b3aece860ea142c240f3f8fa3b5bbf533a3d1d48eed857e10f,analysis-table,ok
+2026-05-HeisenbergHook_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x938216ea42de19146d7bb073df71085b0b59ee200ba892f731a517af14d74789,analysis-table,ok
+2026-05-HumaCreditApprovalBypass_exp,Polygon (chainId 137),polygon-mainnet,1,Attack tx,0x7b8d641d76affcc029fd0e0f06ab81ad675b1da21ef79b82e1343016040ba359,analysis-table,ok
+2026-05-INKFinance_exp,Polygon,polygon-mainnet,1,Attack tx,0xb469a24ec737be16fe41367a7b5b315c7f03b4e0ff3af50b3a2db03b3066b982,analysis-table,ok
+2026-05-JoeAgent_exp,BSC,bnb-mainnet,1,Attack tx,0xd16a1c3dcd84427b2c7dcccbe1854c1c5bf65900460e1a44a95c1aaaf140c3a5,analysis-table,ok
+2026-05-LegendaryMoneyMonNft_exp,BSC,bnb-mainnet,1,Attack tx,0x15c835c070672948b3487d35254bce96831bec9f5212f78b04e683fed74bf4a2,analysis-table,ok
+2026-05-MAPProtocol_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x31e56b4737649e0acdb0ebb4eca44d16aeca25f60c022cbde85f092bde27664a,analysis-table,ok
+2026-05-MureDistribution_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb83040361a0ec72fa2d06ad69493226518a5f8b5d96c19b400626248f9c5b798,analysis-table,ok
+2026-05-NewMarketTrading_exp,Ethereum,eth-mainnet,1,Attack tx,0x59d17fd31e31959b2d562508bf91c4fc1271682ba7d61a6209865e1151b69aea,analysis-table,ok
+2026-05-ONTR_exp,Ethereum mainnet,eth-mainnet,1,registry,0x98f80eff0ce609606bb73cef3edfbb4c1d415ffc7676fec16f4d980c54903621,registry-src,ok
+2026-05-Renegade_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x0e494685ace16d372066c5b4db959b58ebac6d88166c2d9d618e0e421dc0c77e,analysis-table,ok
+2026-05-SEAToken_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x001cb16e17c4c5a5c4d02423c9e9b2f2b11ab6b2a1baf2ba53b8fcaf06167716,analysis-table,ok
+2026-05-SKP_exp,BSC,bnb-mainnet,1,Attack tx,0xbc01ea37bd2ff8f6aa6afcfbe0406114ff27a01e9aa56102bfa4ad8a0c2f25ee,analysis-table,ok
+2026-05-SKP_exp2,BSC,bnb-mainnet,1,Attack tx,0xbc01ea37bd2ff8f6aa6afcfbe0406114ff27a01e9aa56102bfa4ad8a0c2f25ee,analysis-table,ok
+2026-05-SQTokenStaking_exp,BSC,bnb-mainnet,1,Attack tx,0x1bae633eda9b3d98999ea116bc403712eaa07093ec32bd6d559085cc4607f5b8,analysis-table,ok
+2026-05-Sat1Hook_exp,Ethereum · 25050731 · 2026-05-08 13:46:11 UTC,eth-mainnet,1,registry,0xd7808d5755010cb12150ad0917b5e39d90bc9a35400ec79816fd3952812ca2b3,registry-src,ok
+2026-05-Sat1Hook_exp,Ethereum · 25050731 · 2026-05-08 13:46:11 UTC,eth-mainnet,2,registry,0xc3ec96153353c32e4ab203d086a0618a2c7e666223c008c6ebc0a6f6c39c5420,registry-src,ok
+2026-05-SharwaMarginTrading_exp,Arbitrum One,arb-mainnet,1,Attack tx,0x05cfcfe9bdf8d19aaea3ba417e6559aee37c82120974e75335d06e56030f4dad,analysis-table,ok
+2026-05-SquidRouterModule_exp,Ethereum mainnet (chainId 1),eth-mainnet,1,registry,0x2d52984706d5ac567d554d40a62beeeda9e3901dd3847e93dd2a3117902abfeb,registry-src,ok
+2026-05-TesseraSwap_exp,Base (chainId 8453),base-mainnet,1,Attack tx,0xc2df72ff612c90e07c9e051e7772a39f31fb4ca9e61f5b705f921bffa26b36de,analysis-table,ok
+2026-05-TrustedVolumes_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc5c61b3ac39d854773b9dc34bd0cdbc8b5bbf75f18551802a0b5881fcb990513,analysis-table,ok
+2026-05-VerusBridge_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x6990f01720f57fc515d0e976a0c4f8157e0a9529194c4c15d190e98d087eb321,analysis-table,ok
+2026-05-WUSD_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x2051c1f8d43730c41cc353b5dffd8cc59f96cb1ca56fdce4b28fb127bdb37712,analysis-table,ok
+2026-05-YSDAO_exp,BSC,bnb-mainnet,1,Attack tx,0x91f26d96373bbec6a6a8517c7be995a739d65f20fed589d53bc47d8140f91907,analysis-table,ok
+2026-06-AIDC_exp,BSC,bnb-mainnet,1,Attack tx,0x66960f7febf399fa8bd94904398f535c500f4f575dbf025de7b9ab450342645e,analysis-table,ok
+2026-06-AISOTHPresale_exp,BSC,bnb-mainnet,1,Attack tx,0x11462984d7f5663db9cf95c07c6cd9ff91f5b2d6616268e8dd6a3013e190248c,analysis-table,ok
+2026-06-ATM_LP_Burn_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x4e9f3dc3ce3c0a6aa19dae0f1384ff46e801b433b7e3bc4c780de486db6c950a,analysis-table,ok
+2026-06-ATM_exp,BSC,bnb-mainnet,1,Attack tx,0x37b90a337075cd2feea93b12780abe9f953dad476e1c1418a02447aaa6dcfd86,analysis-table,ok
+2026-06-ATOHook_exp,Ethereum mainnet,eth-mainnet,1,cited in summary,0x02215292eb9609279094554c6e223f800950648ddfa3da30329838d6c170928d,analysis-head,ok
+2026-06-AmbientCrocSwapDex_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xb2fc668c42623261074de6fc30d583efede2b0e20d7aded42b7b634f9322ff52,analysis-table,ok
+2026-06-AztecConnect_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x074ec9317d8336db37e8c348fbdd7515573ff4088239c77ab429f522509aeeb1,analysis-table,ok
+2026-06-AztecEscapeHatch_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x9e1d6ab7c20ae235409d7dd3a9cd47c04f07293585b3498b8beed82d6f6b03ca,analysis-table,ok
+2026-06-AztecEscapeHatch_exp2,Ethereum mainnet,eth-mainnet,0,-,,none,no-txhash
+2026-06-BOSS_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x96d1a0175eb4a82585db62a374518391f6b575a07c25c0e2874ca82400b830c7,analysis-table,ok
+2026-06-BYToken_exp,BSC,bnb-mainnet,1,Attack tx,0xe31c681eee764fb94b1b6bda3bbb0e4f25acb129c19040b9f58ad30541980979,analysis-table,ok
+2026-06-CookFinanceIssuance_exp,BSC,bnb-mainnet,1,Attack tx,0x51e46828b7aabfa810910b3f8ca535053716e6bcb8b7f94a4ff59757d71a1bca,analysis-table,ok
+2026-06-DIP_exp,BSC,bnb-mainnet,1,Attack tx,0x1c09395848a87069c9d6ddbe5adc6249510aba7a2a83479a74b4280cafb5fb29,analysis-table,ok
+2026-06-DLMC_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x151025d3f0a782340a74d30ef33a5fad044b838e74437a803f0652e70c231306,analysis-table,ok
+2026-06-DTXT_exp,BSC,bnb-mainnet,1,Attack tx,0x07ba2ccf2b5c1aaca4c017af4fe87762a73ef7177f6ea8bb569367e908a0671d,analysis-table,ok
+2026-06-GnosisPay_exp,Gnosis Chain (chainId 100),gnosis-mainnet,1,registry,0x61af4383f94423f4acad8d4a04d3d473f258be3806f3e55d2f18b7fcc475e580,registry-src,ok
+2026-06-GnosisPay_exp,Gnosis Chain (chainId 100),gnosis-mainnet,2,registry,0x06b0fee08be38ff1eaf4739e9c3b186a86d88e8615f93d2f2864938fd8751eed,registry-src,ok
+2026-06-JB_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x54e120b8d62a9d7cef94bf51f1f5b8aa13565d76d8797a79afeeb25ed0e1dc25,analysis-table,ok
+2026-06-JaredFromSubway_exp,1474.582523004994977792 WETH + 2870573.127680 USDC + 2035760.155871 USDT,eth-mainnet,1,registry,0x2be8704f5a59b69e0b71f64aefdb99eb0e8ae9fb3926147c581910d71bcf3e65,registry-src,ok
+2026-06-JaredFromSubway_exp,1474.582523004994977792 WETH + 2870573.127680 USDC + 2035760.155871 USDT,eth-mainnet,2,registry,0x4d37e5a7715ea5e6967e27648538ce4b2232099e788256812ce56106a16e58f9,registry-src,ok
+2026-06-JaredFromSubway_exp,1474.582523004994977792 WETH + 2870573.127680 USDC + 2035760.155871 USDT,eth-mainnet,3,registry,0x0121e07a916c06eea3e7daf11893f3f0b95b9e1684124545ae14c32aee6029bb,registry-src,ok
+2026-06-LBP_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x55856d9fda4c5be5193561c7d775e823c3d6e499da44aab9da963daf61c50b0c,analysis-table,ok
+2026-06-LixirPermitDrain_exp,Ethereum mainnet,eth-mainnet,1,registry,0x17026faca0b8e4cb7531e4fb277c390eb165e81229628e0192923ad1d90a41da,registry-src,ok
+2026-06-NovaBox_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x0cfa357e9e4db1540246f17cb6bfa0634ff8727d7cf241b63fb22605021c8844,analysis-table,ok
+2026-06-OLPC_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x8dabb60a94e5124462e5f494a25c14bcd52f6f4d1f7c665a249496f4c6c24764,analysis-table,ok
+2026-06-OceanBPoolSideStaking_exp,Polygon,polygon-mainnet,1,Attack tx,0x6dc8a7fba1303faef3ec7afa770b90b17ec5ecd73b51229277a9b0492e285796,analysis-table,ok
+2026-06-RoyalRoyalties_exp,Polygon (chainId 137),polygon-mainnet,1,Attack tx,0x7a92106f145045b7a2bdce60a22109739f9b0cd0185bf16ff83fd1fac98cb42e,analysis-table,ok
+2026-06-TOPBPool_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x967aa34c69b7775c718545c7f94d92e965eb5fc553c0f27f6f1a9c65c93ac156,analysis-table,ok
+2026-06-ThetanutsFi_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbba9f138fe39503bfd1aa62932dbd6ab35d37d23d48e4b7bf2988a9d5dc39fec,analysis-table,ok
+2026-06-Thetanuts_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xbba9f138fe39503bfd1aa62932dbd6ab35d37d23d48e4b7bf2988a9d5dc39fec,analysis-table,ok
+2026-06-Vault4626_exp,Base,base-mainnet,1,Attack tx,0x2f2e12fbdf541c28f3667153e5338f73a313096338dc5ca592453566debcd790,analysis-table,ok
+2026-06-WHALE_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0xf8f431b392a50eb997ecae2e35668d6dd4dc8568d002057600d2532e18f36d86,analysis-table,ok
+2026-07-BonzoLend_exp,Hedera mainnet (EVM chainId 295),hedera-mainnet,1,Attack tx,0xd50c55e24eb8483ec55bf74e84fc9853d0f0fe36f64abdb812a2d9afa2a10a60,analysis-table,ok
+2026-07-CompoundProvider_exp,Ethereum mainnet,eth-mainnet,1,registry,0x07ff84e9372b9166f54f3de69b92371c113a370f08b1bef1e116c10ee48b7009,registry-src,ok
+2026-07-CompoundProvider_exp,Ethereum mainnet,eth-mainnet,2,registry,0xd191fead1b9a2244f2837560f35d4fc865404914d229bfcb0172d1a7a9895afb,registry-src,ok
+2026-07-CompoundProvider_exp,Ethereum mainnet,eth-mainnet,3,registry,0x7d722637a58a7117dbca0182ec26d74e2be0c1052ac319f0150bc056e528d238,registry-src,ok
+2026-07-CrowdRingCircle_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0xeaef22325e02ac65a8e1f2e1a3a43f7b7ac8d2323ce6f698a90813e77017c834,analysis-table,ok
+2026-07-DripsDaiHub_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xc38a6e2259a85ced94238a0b0a49697992f2a6b8140c28f3fd2343d3d8434130,analysis-table,ok
+2026-07-Hinkal_exp,Ethereum mainnet,eth-mainnet,1,registry,0xbf7252af56be8867a12e27cc332f85e8f39e906756e559d6a076dc8bd9d50008,registry-src,ok
+2026-07-Hinkal_exp,Ethereum mainnet,eth-mainnet,2,registry,0x93aeb876ebb375fe04d5d1fde3bb1a0fcb9335c232e819deb021ad302aa1edc9,registry-src,ok
+2026-07-Hinkal_exp,Ethereum mainnet,eth-mainnet,3,registry,0x009e268bea351ff8a35b4051c104ac025d8ea2fda6eb00d2448ba17de52f2046,registry-src,ok
+2026-07-IndexCoopExchangeIssuanceTOCTOU_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x7f45428df558fba1d19ab115effef8ecd1e6e05b491f02202b0815e47b8d658b,analysis-table,ok
+2026-07-LULA_exp,BNB Chain,bnb-mainnet,0,-,,none,no-txhash
+2026-07-LienFinance_exp,Ethereum,eth-mainnet,0,-,,none,no-txhash
+2026-07-LumiFinance_exp,Arbitrum One (chainId 42161),arb-mainnet,1,registry,0x630654fb1c8914405cf81bb02f091b049f19403a152f624f7b8a00c7724c6604,registry-src,ok
+2026-07-LumiFinance_exp,Arbitrum One (chainId 42161),arb-mainnet,2,registry,0x1cdba4c3f9c925e6d03ce8d07965a7521ee4e7258f6c5eeae8a7998886c2b9f0,registry-src,ok
+2026-07-NFTAuctionMarketplace_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x79dbf5d676c1f1d89cabc046743746b828fc0fa4ed70854c8b77335cd1c194df,analysis-table,ok
+2026-07-PerpetualProtocol_exp,Optimism (chainId 10),opt-mainnet,1,Attack tx,0xb0a8a3cc76fb17bf965ab1dee3b76b62f79ca72def31e12f8ad8b1711625df08,analysis-table,ok
+2026-07-ProToken_exp,BNB Chain,bnb-mainnet,0,-,,none,no-txhash
+2026-07-ProjektRewardVault_exp,Ethereum,eth-mainnet,0,-,,none,no-txhash
+2026-07-RWT_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x22300140e7c44899c2602382a6e7a4a34a70f47f9736721744bc6434c07171dc,analysis-table,ok
+2026-07-Sodium_exp,Arbitrum One (chainId 42161),arb-mainnet,1,Attack tx,0x738995176c3bbd22f8deabd7a1e6b89a044231781b39aa2f350897535e6d7bc1,analysis-table,ok
+2026-07-SummerFi_exp,Ethereum,eth-mainnet,1,Attack tx,0x0db528c44f23fc7fa4544684a2fab81096450a14aae8bc89f42cd0592d43da12,analysis-table,ok
+2026-07-UnprotectedArbBot_exp,Base,base-mainnet,0,-,,none,no-txhash
+2026-07-edel-xstock_exp,Ethereum,eth-mainnet,1,Attack tx,0xe2320086b2815d21b0927839bd0e306466c29a68d38d5361e99dd21ec5472612,analysis-table,ok
+2026-08-AjnaFinance_exp,Ethereum,eth-mainnet,1,Attack tx,0x12dfde527ef62882bfabb64362c9ae0e6bfb628363bd298d0d0956c9a114e4f5,analysis-table,ok
+2026-08-AllbridgeCctpPhantomDeposit_exp,Base (chainId 8453),base-mainnet,1,registry,0x9f906fcd8fceaa6745e8d1c004861dcfa9b5e6a893fe1e8c5d0013a4e982e6a8,registry-src,ok
+2026-08-AllbridgeCctpPhantomDeposit_exp,Base (chainId 8453),polygon-mainnet,2,registry,0x2a88d79756b4547b33fea7b3c1420793680e2b8952bef4c65e99879e16b22140,registry-src,ok
+2026-08-ArrakisFinance_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0x6ae3af4b2f25a56594de99cfb31369150dd9ac059c49efe04b9e3e0163dbc672,analysis-table,ok
+2026-08-ArrakisGUNI_exp,Ethereum,eth-mainnet,1,Attack tx,0x6ae3af4b2f25a56594de99cfb31369150dd9ac059c49efe04b9e3e0163dbc672,analysis-table,ok
+2026-08-AtomicAtomicLendingOracleManipulation_exp,Arbitrum One (chainId 42161),arb-mainnet,1,registry,0xbd4a009cd609a05f1a64458969a1e2c2065472f0ee06a322246f155be12e3a9a,registry-src,ok
+2026-08-BalancerV1BPool_exp,Ethereum,eth-mainnet,1,Attack tx,0x72510b257cc09bde8435b83ac1636f9498ffc353583330600b5b8da43d0d1aff,analysis-table,ok
+2026-08-BalancerV1JoinswapRounding_exp,Ethereum,eth-mainnet,1,Attack tx,0x72510b257cc09bde8435b83ac1636f9498ffc353583330600b5b8da43d0d1aff,analysis-table,ok
+2026-08-BaseUnverifiedArbitraryCall_a317_exp,Base (8453),base-mainnet,1,registry,0xe831f3991132cbaffbb4a3738da7d1e254a6c02f0adce605a333229a61e27ad7,registry-src,ok
+2026-08-CashCowCoin_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x89d8050641019a5a75fa3dafb4f64fb153e4dd30c0f1f51d06a6cc206d3ead43,analysis-table,ok
+2026-08-EnjinCryptoItems_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0xd4a382da03c99ce3084661b913b50b525a4b283f66f510bcf1040152830b2a7e,analysis-table,ok
+2026-08-FalconHeavy_exp,BSC,bnb-mainnet,1,Attack tx,0x7a3cadc2f33e000b0091307df62db2f5cc79ab8e0b022fd84de9e1c2c0745bd2,analysis-table,ok
+2026-08-FlashstakeV2_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0xe3a7bd727174526096ebb51672cd3f801fc03ff984d351673373df6b0c166393,analysis-table,ok
+2026-08-FloatProtocol_exp,Ethereum,eth-mainnet,1,Attack tx,0x3d7549db65344da2a41067e17791b17fac16ec6b8e5132e82e243f6541de5cff,analysis-table,ok
+2026-08-FoxMarket_exp,BSC,bnb-mainnet,1,Attack tx,0x8e1775cbfd44db29744cc6687ff1822d2c47321de6e94062f789ad6181ad5514,analysis-table,ok
+2026-08-LpdFi_exp,BNB Chain (chainId 56),bnb-mainnet,1,Attack tx,0x70bbe0aa3c7ef149ecb6128a06025885deaa8fef3f393a505d447d28ab3315d6,analysis-table,ok
+2026-08-MOKE_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x0776048b1b58064fb31b6513721811e7b44d6bdbe7bf5833158b241ca6756a8f,analysis-table,ok
+2026-08-MoonwellMamoOracleManipulation_exp,Base,base-mainnet,1,registry,0xafb6f0fa257b115a5c813bf787b4c1535e63888b1d0dbeb1f3788f557f51798f,registry-src,ok
+2026-08-MoreMarkets_exp,Flow EVM (chainId 747),flow-mainnet,1,Attack tx,0x2b2e6ea6cc7dabeec83941abfdc22dd7fa53a58f327af0fccb73a0ed8a3f66c9,analysis-table,ok
+2026-08-NexAicFotSkim_exp,BSC,bnb-mainnet,1,Attack tx,0x905cc861bcc525d3a8e699583943831b97500bbac11c92dc20ed6edbddd69f87,analysis-table,ok
+2026-08-PantherBase_exp,Base,base-mainnet,0,-,,none,no-txhash
+2026-08-ReflexerGEB_exp,Ethereum,eth-mainnet,1,Attack tx,0xfbce28e35c26358110dd9ed91f9ceef588acb264c3cf6c573df65ca21335058f,analysis-table,ok
+2026-08-SandboxOFT_exp,Base,base-mainnet,1,Attack tx,0x76ed03844ff61520a0fb99278f92f2f1453b24ccbacd20b91131703e4a56a446,analysis-table,ok
+2026-08-StrongBlockGovernanceTakeover_exp,Ethereum mainnet,eth-mainnet,1,registry,0x3ffa7f6da3f0747660917dd331e060e45ffca8a195578ec8db4c9fbc623b0401,registry-src,ok
+2026-08-StrongBlockGovernanceTakeover_exp,Ethereum mainnet,eth-mainnet,2,registry,0x92be5e374e260192f8fdb5ffdc33504c768ecad091cc7dbc37282e5ca8ea94c6,registry-src,ok
+2026-08-TectonicTonicOracleManipulation_exp,Cronos (chainId 25),cronos-mainnet,1,registry,0x0fce5ae8d2eeb82c838e750d0e25af1564a2c7d05bf843dd1cfea102ce587d06,registry-src,ok
+2026-08-TectonicTonicOracleManipulation_exp,Cronos (chainId 25),cronos-mainnet,2,registry,0xddc9dc47d330116332ae687ba939f6d6196c4cc5950b2cdb04ae826520eeca20,registry-src,ok
+2026-08-TermFinanceGovernanceTakeover_exp,Ethereum mainnet (chainId 1),eth-mainnet,1,registry,0x284fc544f39c21388e17ca9669970dda9fe0f31921c38676f56073573f73a8b8,registry-src,ok
+2026-08-TermFinanceGovernanceTakeover_exp,Ethereum mainnet (chainId 1),eth-mainnet,2,registry,0x6e73533304c28686928bf274ec89e8baedbccaed6e8b9211ef54ca90a54e2a8d,registry-src,ok
+2026-08-TermFinanceGovernanceTakeover_exp,Ethereum mainnet (chainId 1),eth-mainnet,3,registry,0xd354a15b15cb73d30908f411aee3f795ec86737a4d080e9a818ac4d6d3014129,registry-src,ok
+2026-08-TermFinanceGovernanceTakeover_exp,Ethereum mainnet (chainId 1),eth-mainnet,4,registry,0x9f273f9a5a20c2fc957b06bbfa45db486390eede4a7f44fbe1a2eb6744c2e8a0,registry-src,ok
+2026-08-USM_FUM_exp,Ethereum,eth-mainnet,1,Attack tx,0xfae5e751b8ce01457cbb6b529839f24a0cff50faaabcbd0fd02ca0cf559b050e,analysis-table,ok
+2026-08-UnistreetsLaunchpadFactory_exp,Ethereum mainnet,eth-mainnet,1,registry,0x9583e95d5c88c7966e269197f4b09022f26b7a27ad2c13660dda6774e3136d14,registry-src,ok
+2026-08-UnistreetsLaunchpadFactory_exp,Ethereum mainnet,eth-mainnet,2,registry,0x962eb313a1290f9e1de336782d2e3fd0c6dc7b7816834bbef50278d28dbefb0b,registry-src,ok
+2026-08-UnknownHack_exp,Base (chainId 8453),base-mainnet,1,Attack tx,0x76ed03844ff61520a0fb99278f92f2f1453b24ccbacd20b91131703e4a56a446,analysis-table,ok
+2026-08-ZKPantherGovernanceUpgrade_exp,Base (chainId 8453); fork block 49625945 (post CREATE upgrade/drain),base-mainnet,1,registry,0xe6a25b20767e91ebaed6883b3f58b9513f425245186ac1ddb6889665f45c1d5a,registry-src,ok
+2026-08-ZKPantherGovernanceUpgrade_exp,Base (chainId 8453); fork block 49625945 (post CREATE upgrade/drain),base-mainnet,2,registry,0x88fb53981c6d7839982d3a4bd981b62cb2e0591a1f4e1a5d5f7723d8ac197a01,registry-src,ok
+2026-08-ZKPantherGovernanceUpgrade_exp,Base (chainId 8453); fork block 49625945 (post CREATE upgrade/drain),base-mainnet,3,registry,0xead22569665b4749709c069271e21f437bc99869fd94f23a6479c0d110fe332d,registry-src,ok
+2026-09-BeatXswapVestingOracle_exp,BNB Smart Chain (chainId 56),bnb-mainnet,1,Attack tx,0xcc71a3bb131c73462b0f25533070113a63c85e942a22e18bc945eec184eb5799,analysis-table,ok
+2026-09-BonfireSwap_exp,BNB Smart Chain,bnb-mainnet,1,Attack tx,0xb4c00e8f3ba815b6c70f45026f8794d2c1f079646a89919077688ce60692193f,analysis-table,ok
+2026-09-CozyFinance_exp,Optimism,opt-mainnet,1,registry,0x53b454a3f552c5498994f74ae8737faa60123cac274bdd3b0383ccb226b3f2cb,registry-src,ok
+2026-09-CozyFinance_exp,Optimism,opt-mainnet,2,registry,0x8761164b8947a0690b57896a8e7370dd69fe8e9137ce61e0b21ff08581a2ce60,registry-src,ok
+2026-09-DAOstack_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0xcfff7b060a7fb881f4bd8d2498dbe4e09454f7afaf5328fc12b59812f6737cc1,analysis-table,ok
+2026-09-DHC_exp,BNB Chain,bnb-mainnet,0,-,,none,no-txhash
+2026-09-DoinGud_exp,Polygon,polygon-mainnet,1,Attack tx,0x56818a63077f5ba8bfc0bc0877ac33502a5d65cc79dbf5dfaac2a0b8545216a8,analysis-table,ok
+2026-09-EnsoFinance_exp,Ethereum,eth-mainnet,1,Attack tx,0x63fbfc4b47e810d604dbdab0db35b17366f421337d8c60955eb81cd5d6071ad3,analysis-table,ok
+2026-09-EtherFiVedaAtomicQueue_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0x7cbe0b4349513fed6d03ba8bf9ed708e10e07a501d10b5f344a25ae10595599b,analysis-table,ok
+2026-09-Flamincome_exp,Ethereum mainnet (chainId 1),eth-mainnet,1,registry,0x5ff8150482f5473bff16b4a142a98a7f72b159df5e9dd38afd90470551640d37,registry-src,ok
+2026-09-GDCToken_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0xf12ccb683c51cc1c5907d362f3219b3a49a597be1fdfe1fb36bb2361bb3db877,analysis-table,ok
+2026-09-GaslessReservoirEnabler_exp,Polygon,polygon-mainnet,1,Attack tx,0x2e476745f0f546dbe4583359ea6258dfb4fababea08734f676df2e6006e1fdee,analysis-table,ok
+2026-09-InternetToken_exp,Base,base-mainnet,1,Attack tx,0xed62bb27bd1058d3d7cc93d55421d6d0001ced8cb4529b02773f5126a4edb08b,analysis-table,ok
+2026-09-LPBonus_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0xecac1563bbb76fb8fefb4a7da4592260a8c1ddde21d7da62b78a9e3769808e6b,analysis-table,ok
+2026-09-Likwid_exp,BSC (chain id 56),bnb-mainnet,1,Attack tx,0x83cbd07d59aedc2f114c351c568d3386ff5bc7caa87d12bc6494e2dc7bf16f4d,analysis-table,ok
+2026-09-MUS_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0xfe28118e48c64b275b587c90da472fc13b8c3dbed9d3cded1e18c1e7a7fc0392,analysis-table,ok
+2026-09-MUS_exp,Ethereum (chainId 1),eth-mainnet,2,Attack tx,0xaa172fcaa4800b14826daed1a78c9d6dcd8f26ae45ce5f31786d55768b709ec6,analysis-table,ok
+2026-09-MUS_exp,Ethereum (chainId 1),eth-mainnet,3,Attack tx,0x905af4e8cdaf32c183605358c97181e9ad57393bd4ed1d945baf6d6eebe983fe,analysis-table,ok
+2026-09-Nimiq_exp,Polygon (chain id 137),polygon-mainnet,1,Attack tx,0xb2ca76dfbfe571742b4b66465b777ab1e06988a8632be1631bef9654cc64d169,analysis-table,ok
+2026-09-NotionalFinance_exp,Ethereum,eth-mainnet,1,registry,0xe1589a19fe742f0d553889214abade69551fe944acffac014c28cc07b325d60a,registry-src,ok
+2026-09-NotionalFinance_exp,Ethereum,eth-mainnet,2,registry,0xc3f3e318f7ab2d0daaba59e6ec901d25d1fe8a89aafe2b2b62e3b9aee1a24efa,registry-src,ok
+2026-09-OMNI404Erc404Rounding_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0x4cbc3d8db832eb5442ce1c11d79fda05cafabfe7906933ed25881d60bf41d6f3,analysis-table,ok
+2026-09-ORB_exp,BSC (chain id 56),bnb-mainnet,1,Attack tx,0x5e6b33b7d69b505d8ae6e50ca6967e13bf513b61593d29011dbcc6d134515b34,analysis-table,ok
+2026-09-OrderFactory_exp,Ethereum,eth-mainnet,1,Attack tx,0x201c7a9b4114c76fcda2b5de5d765505f4c5f7c194dddf505043501de6cbbb1a,analysis-table,ok
+2026-09-PancakeV3SwapHelper_exp,BSC (chainId 56),bnb-mainnet,1,Attack tx,0x70bc4ff8439f74d26d454a53e9a135ac3659a958aa3462218d0db7ed55cf5104,analysis-table,ok
+2026-09-PrimeFinance_exp,HyperEVM (chain id 999),hyperevm-mainnet,1,Attack tx,0xff990876d863a61732779c341991215856c89420b84daaf31eece7ecd5ff4243,analysis-table,ok
+2026-09-Reddio_exp,Ethereum,eth-mainnet,1,Attack tx,0xe3cba90e865c6cba950ebce36a52607f51f1fd33cd9fb920c78803f19b57791a,analysis-table,ok
+2026-09-RouterDrain_exp,BNB Chain,bnb-mainnet,1,Attack tx,0x40eb22369da422a8275d5679054aa3a8c8906d93abc0bac3a3f2cad879389319,analysis-table,ok
+2026-09-RsETHSafeModule_exp,Ethereum (chain id 1),eth-mainnet,1,Attack tx,0x0e7680b06cb8a6f86c149d9ba90d98e3d334e7b072dde03909d43fcfd98a8705,analysis-table,ok
+2026-09-SKYDAO_exp,BNB Chain,bnb-mainnet,1,Attack tx,0x8e3016674ea8e5d2ad3af422ae5328f5a1f448e6b5a93d5d773e358bd2e440eb,analysis-table,ok
+2026-09-SecuredFi_exp,Ethereum,eth-mainnet,1,Attack tx,0xcd6159860783d8d481cc4bf4dceddc88acdca6bb08f6445525b2904cfd75b1da,analysis-table,ok
+2026-09-SpiralHookV2_exp,Ethereum (chainId 1),eth-mainnet,0,-,,none,no-txhash
+2026-09-Startale_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0x1a021a27c8db5ecd6428a567cedf008872f205c55e590d4dcd2ea10e31a036a2,analysis-table,ok
+2026-09-SymbiosisBridgeV2SyBtc_exp,BNB Chain,bnb-mainnet,1,registry,0x9a2bc0ac8112131d664096a66e50e44c3580a2c20b629c963421abf821b9b959,registry-src,ok
+2026-09-TheRedVillage_exp,Polygon (chainId 137),polygon-mainnet,1,Attack tx,0x3730141adea0cd5a64824c0a541c4405256b4054ac54d8c1de65fe6ba210dd35,analysis-table,ok
+2026-09-UnifiFakeLpRewards_exp,BNB Chain,bnb-mainnet,1,registry,0x74634e4ccc7e8922798c7043f839219b1a1a4d6087f57cdbf3bd1544198b02e8,registry-src,ok
+2026-09-YamFinance_exp,Ethereum (chainId 1),eth-mainnet,1,registry,0xf3c9b1d7094bd11e6aa065c5efb009afa682a961c72e3f4c1bc20e6a25d2e25a,registry-src,ok
+2026-09-ZentraFinance_exp,Citrea (chainId 4114; Bitcoin Type-2 zkEVM),citrea-mainnet,1,Attack tx,0x9ac5df7e93988cd977e4b1b0564f559ec3096db2fe1abdd97e45c348e3074aa1,analysis-table,ok
+2026-10-AlpsCon_exp,BNB Chain (chain id 56),bnb-mainnet,1,Attack tx,0x824b83f94bdc2e69b81f1cb2dfdf9d4aeed066114e3de29e3af59bd2d9355fc2,analysis-table,ok
+2026-10-Argent_exp,Ethereum,eth-mainnet,1,Attack tx,0xbfed8d33561ed5f9cbd0f4e62a5bbd20187a64f3e22180148dcb58ed6ebaa795,analysis-table,ok
+2026-10-Argent_exp,Ethereum,eth-mainnet,2,Attack tx,0xa0ee8f914205a948c79eca039b7d8265537eb220472c9be1455d3321f1bd571b,analysis-table,ok
+2026-10-BiFi_exp,Ethereum mainnet (chain id 1),eth-mainnet,1,Attack tx,0x15b47e2c0daf723dec64c75b435079d3a1f8a6058b21b9a64dda4844e877a034,analysis-table,ok
+2026-10-BiFi_exp,Ethereum mainnet (chain id 1),eth-mainnet,2,Attack tx,0x756c68055af7a0630aa0b56891ba4de14c56c39cbebe99e47eeb4728f4d6ad14,analysis-table,ok
+2026-10-BitBayStableVault_exp,Polygon (chainId 137),polygon-mainnet,1,Attack tx,0x5b795dc5c5e1665b712c7ccf478c1d8c59a162d698f4e0bfb40bd303e04a7ff2,analysis-table,ok
+2026-10-EtherVista_exp,Ethereum mainnet (chainId 1),eth-mainnet,1,Attack tx,0xb2c7332d9e1be6a86d9d37083aa4cc0d94b60eb95cc9b29494555a3c09764930,analysis-table,ok
+2026-10-FenceTranchePool_exp,Avalanche,avalanche-mainnet,1,Attack tx,0x19ab145e7f771549ca2f1da4b1768d7f728834015b2480ddb5be19c9769899fd,analysis-table,ok
+2026-10-FenceTranchePool_exp,Avalanche,avalanche-mainnet,2,Attack tx,0x3f6b23292a2e9c2956c7ac56d0b1f79b0271b49edec2156d2675ddf1de058c77,analysis-table,ok
+2026-10-FlashLoopAdapter_exp,Ethereum,eth-mainnet,1,Attack tx,0x75328f916b1a0878724d364da5eb12b255160b894cb36c63ed5d718efc616fc4,analysis-table,ok
+2026-10-GoldPesa_exp,Base,base-mainnet,1,Attack tx,0x5c1febd5047c2a15c37988b6abd5c8b984236dddf6fd24eed96b0f43951ad2c9,analysis-table,ok
+2026-10-KolanHook_exp,Ethereum mainnet (chain id 1),eth-mainnet,1,Attack tx,0x7b131926e6f06491ae1aead3e419b208c8aa70ed7898e8c5a33d9f52e40915a9,analysis-table,ok
+2026-10-MALT_exp,Polygon,polygon-mainnet,1,Attack tx,0x915eccb5791508aa89a0a3f1385b26346b127ebb648b046e4cb558474ce8445b,analysis-table,ok
+2026-10-MakerDAOFlipKeeper_exp,Ethereum mainnet (chain id 1),eth-mainnet,1,Attack tx,0xbb6940f7c2a1e68cafbae7bb9b94d09af9af06ec3a114f6996f2cab993f3a88c,analysis-table,ok
+2026-10-SafeApprovalSquat_exp,Avalanche,avalanche-mainnet,1,registry,0x6952f80bbbcad4368b020bcda600965cf0a520a8694db431b6b1521842d3829e,registry-src,ok
+2026-10-SafeApprovalSquat_exp,Avalanche,avalanche-mainnet,2,registry,0xf1f87d370290afe269ae8eb30fe8e5e4694ad153914a2de6d980641f4a331289,registry-src,ok
+2026-10-SafeApprovalSquat_exp,Avalanche,avalanche-mainnet,3,registry,0xf88a7960a07832e1bf5be64edbd12a9e615b4f63959a4b87a147f0c63c007ed5,registry-src,ok
+2026-10-SetProtocolETHMACOAPY_exp,Ethereum mainnet (chain id 1),eth-mainnet,1,Attack tx,0xb54c77dae4c5ff8664779bacfb56d75242f39005b0b7778109d2f9033b9e8fc2,analysis-table,ok
+2026-10-SetProtocolETHMACOAPY_exp,Ethereum mainnet (chain id 1),eth-mainnet,2,Attack tx,0x1dc6b9f18c362192397e8483088f7957622a9323fd93ed2a22073bf309c8e08a,analysis-table,ok
+2026-10-SetProtocol_exp,Ethereum mainnet (chain id 1),eth-mainnet,1,Attack tx,0xaca5f83ff3a206209f3d213c33d04e6febe345f6ad52ef476bd1c0ee1505ba65,analysis-table,ok
+2026-10-SliceFundsModule_exp,Base (chainId 8453),base-mainnet,1,Attack tx,0x02b039a6345348d984e4a0b70dd233127772206e61ce82c390c4709c0b8d790a,analysis-table,ok
+2026-10-TIPMine_exp,BNB Chain (chain id 56),bnb-mainnet,1,Attack tx,0xa7b879b5d4252fa5b518db1f81be8a5cc670c5b978c7626fa287c0a1f37895a3,analysis-table,ok
+2026-10-UNCXSmartTokenVesting_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0x352065378c4a41b77e5b6a1e5b5616cd2886c3e1a2c87ed3db8e5ddddc23823d,analysis-table,ok
+2026-10-X100Senate_exp,Ethereum,eth-mainnet,1,Attack tx,0x38c60844f1923d53fdce7d99e9bc2a2d8c73a08e793341dfbb479f8cc74d81d0,analysis-table,ok
+2026-10-X7Finance_exp,Ethereum mainnet (chainId 1),eth-mainnet,1,Attack tx,0xc98056d6ab55ef898189da5fa1fb08b968cb84ca99528d171f8240836b21766d,analysis-table,ok
+2026-10-Yapeswap_exp,Ethereum (chainId 1),eth-mainnet,1,registry,0xd545c70c82f16ea98d23a15966a5613eb65ee0f75486f478f00928276e3b4086,registry-src,ok
+2026-10-ZkLinkNovaBridge_exp,Ethereum (chainId 1),eth-mainnet,1,Attack tx,0x4f3c23e75b9134e8cae5a462550daad42fbbc19242567fcc34c0a035e297462c,analysis-table,ok
+2026-11-Aramid_exp,Base,base-mainnet,1,Attack tx,0x08f1a363ad7611801860c8b06638de4322c85970faf0a4b3cbd38fd2328d618b,analysis-table,ok
+2026-11-BiswapPoolV3_exp,BNB Chain; block 135526419 (one block before the transaction); 2026-11-24,bnb-mainnet,1,Attack tx,0x13b8310513cc7ff91ad24a966f6ced99aa535d2aef8a231e38737401c8e7f78c,analysis-table,ok
+2026-11-ChainGames_exp,Polygon,polygon-mainnet,1,Attack tx,0x3705970a2eb947041640522d36d34822fc6a0eed3d0a9f05fff986da273019b4,analysis-table,ok
+2026-11-CoreVault_exp,BNB Chain,bnb-mainnet,1,Attack tx,0x072a10a579e2a8afa26a681205a2aaaa38f74bcb9d1064b12bd9e9ebe2c598b3,analysis-table,ok
+2026-11-EyeOnTheSky_exp,BNB Chain; block 136510890 (one block before the transaction); 2026-11-29,bnb-mainnet,1,Attack tx,0xd5a678978cfece2a1a6d31696d2e92af4be6a0e57e29f12000d138296a8679fd,analysis-table,ok
+2026-11-GDC_exp,BNB Chain,bnb-mainnet,1,Attack tx,0x1427d8e6f543710413886a1624e08f0b1cff8e62e9aa3e00eb04a61b86c30872,analysis-table,ok
+2026-11-MORE_exp,Flow EVM,flow-mainnet,1,Attack tx,0xdf9e3ed4858103569f684166d9833e1980b6ba96334c9a8ec172b4e2aa1d15d8,analysis-table,ok
+2026-11-Pennysia_exp,Ethereum mainnet,eth-mainnet,1,registry,0x2716c50e450272240f68f2827bcb4a336c2ac520951e0e530154566c295b732d,registry-src,ok
+2026-11-Premia_exp,Arbitrum,arb-mainnet,1,Attack tx,0xe3c263fcae544954367998e48e13112875cfd38a3b9a240e7818bb96313831f5,analysis-table,ok
+2026-11-Premia_exp,Arbitrum,arb-mainnet,2,Attack tx,0x64602cbbeba5d3c7a5e2cff4f98cc118886fc6051c56fa50458abec2c90441ac,analysis-table,ok
+2026-11-Premia_exp,Arbitrum,arb-mainnet,3,Attack tx,0xd7e8086df0570c5389ca27eb9bcdff290e810c094155b410a42e5bad2b3244ff,analysis-table,ok
+2026-11-SVT_exp,BNB Chain; block 135822760 (one block before the transaction); 2026-11-27,bnb-mainnet,1,Attack tx,0x5874209ca88a6279a8f6251571f8645405032fc73ad8cb6f532506f0a3234f83,analysis-table,ok
+2026-11-TENDRIL_exp,BNB Chain,bnb-mainnet,1,Attack tx,0xfdff4fba4327821c204af07944076ecaaee163a994398fdf4063d08712e40059,analysis-table,ok
+2026-11-Unifund_exp,Ethereum mainnet,eth-mainnet,1,Attack tx,0x5f1e276e99e63289dd4932ad18a96d7642cbdc92241652ee175271b3e63027a0,analysis-table,ok
+2026-11-sBOLD_exp,Ethereum mainnet,eth-mainnet,1,registry,0xaa3c7f00c5e449abb4d871b3fdad91e44d6a61c7d83c36eff23faf783d4e84cf,registry-src,ok
+2026-12-PeakDeFi_exp,Ethereum mainnet,eth-mainnet,1,registry,0xf73b9bd1eadcbbe58695b1bf2ec84a27c360ef3bb94d58e30e6570e21f07aef7,registry-src,ok

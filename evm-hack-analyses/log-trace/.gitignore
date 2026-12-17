@@ -1,0 +1,5 @@
+# Full cast-run traces: tens of KB each, ~1000 attack txs -> hundreds of MB.
+# Keep them out of this repo and push them to a separate repo if you want them
+# versioned. Only the small _index.csv is tracked here.
+*.log
+*.log.gz
