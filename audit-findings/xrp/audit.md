@@ -3,7 +3,7 @@ How Veria AI found an infinite mint in the XRP Ledger that put $94B at risk
 
 XRP — rippled / xrpld 3.4.0 (vulnerable) -> 3.4.1 (fixed)
 date: 2026-09-21 found by Veria AI · 2026-09-22 reported and confirmed · 2026-09-23 fix merged · 2026-09-25 rippled 3.4.1 released · 2026-10-08 bounty $250,000 · 2026-10-09 disclosed
-src: vulnerable https://github.com/XRPLF/xrpld/tree/3.4.0 | fixed https://github.com/XRPLF/xrpld/tree/3.4.1 | patch https://github.com/XRPLF/xrpld/commit/578224f2e6395d1beb80b945c21b18a0bc824f1b | disclosure https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009 | write-up https://verialabs.com/blog/biggest-hack-in-crypto-history/
+src: vulnerable https://github.com/XRPLF/xrpld/tree/3.4.0 | fixed https://github.com/XRPLF/xrpld/tree/3.4.1 | patch https://github.com/XRPLF/xrpld/commit/578224f2e6395d1beb80b945c21b18a0bc824f1b | disclosure https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009 | write-up https://verialabs.com/blog/biggest-hack-in-crypto-history/ | PoC: src.md (cùng thư mục)
 
 Last month, our AI discovered a vulnerability that let anyone mint infinite XRP and was awarded the maximum bug bounty reward of $250,000.
 

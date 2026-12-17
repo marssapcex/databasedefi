@@ -5,7 +5,7 @@ This repository hosts two security-research corpora. The protocol contracts, tes
 | | Corpus | Contents | Size |
 |---|---|---|---|
 | 1 | [`evm-hack-analyses/`](evm-hack-analyses/README.md) | incident write-ups, one folder per hack — what happened, why the code broke, what it cost | **982** incidents, `2017-07` → `2026-12` |
-| 2 | [`audit-findings/`](audit-findings/xrp/audit.txt) | write-up + PoC, copied verbatim | 2 projects (`xrp`, `zkfreebug`) |
+| 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 3 projects (`xrp`, `zkfreebug`, `jolt`) |
 
 ## 1. Incident analyses — `evm-hack-analyses/`
 
@@ -17,10 +17,11 @@ Coverage by year (2025 and 2026 have their own sections in the index): 2017–20
 
 ## 2. Audit findings — `audit-findings/`
 
-One folder per project, at most two files: `audit.txt` (title, date, src links, the full write-up) and `src.txt` (PoC README, Dockerfile, snapshot and `poc.py`, copied verbatim — nothing rewritten).
+One folder per project, all Markdown: `audit.md` (title, date, src links, the full write-up), `src.md` (the vulnerable source), `poc.md` (every PoC file, verbatim) and, where published, `fix.md` (the real patch). Nothing is rewritten.
 
-- [`audit-findings/xrp`](audit-findings/xrp/audit.txt) — XRP Ledger (`rippled`/`xrpld` 3.4.0, fixed 3.4.1, Sep 2026): unchecked 64-bit overflow in the payment engine, chained with the `XRPNotCreated` invariant → 18,446,744,073,709.551872 XRP mintable in one payment. Code and PoC: [src.txt](audit-findings/xrp/src.txt).
-- [`audit-findings/zkfreebug`](audit-findings/zkfreebug/audit.txt) — zkSync Lite circuit, Sep 2025 ($200,000, Immunefi): `ChangePubKeyOffchain` with a mismatched `pub_nonce` is still `tx_valid`, so the fee accrues and is credited to the operator while the user is never debited — repeatable because the nonce never increments. PoC: [src.txt](audit-findings/zkfreebug/src.txt).
+- [`audit-findings/xrp`](audit-findings/xrp/audit.md) — XRP Ledger (`rippled`/`xrpld` 3.4.0, fixed 3.4.1, Sep 2026): unchecked 64-bit overflow in the payment engine, chained with the `XRPNotCreated` invariant → 18,446,744,073,709.551872 XRP mintable in one payment. Code and PoC: [src.md](audit-findings/xrp/src.md).
+- [`audit-findings/zkfreebug`](audit-findings/zkfreebug/audit.md) — zkSync Lite circuit, Sep 2025 ($200,000, Immunefi): `ChangePubKeyOffchain` with a mismatched `pub_nonce` is still `tx_valid`, so the fee accrues and is credited to the operator while the user is never debited — repeatable because the nonce never increments. PoC: [src.md](audit-findings/zkfreebug/src.md).
+- [`audit-findings/jolt`](audit-findings/jolt/audit.md) — Jolt zkVM (a16z), Jul 2026: the Dory ZK verifier never bound the opening point, and sumcheck's Fiat-Shamir ordering let the prover back-solve the hidden output claims — full soundness break in ZK mode (`is_seven(6) == true`), fixed in dory-pcs 0.4.0. Source: [src.md](audit-findings/jolt/src.md) · PoC: [poc.md](audit-findings/jolt/poc.md) · patch: [fix.md](audit-findings/jolt/fix.md).
 
 ## Conventions
 
