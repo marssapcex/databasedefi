@@ -28,6 +28,37 @@ buying the dip he created, and a 660× short that needed the manipulated price t
 met a liquidation. A protocol whose only real defence is that other traders are faster is not defending itself; it is
 renting defence from the market, at a price the market sets.
 
+## Who the counterparty was
+
+Not a "hacker". HyperTracker's page for `0x2025137a…840e`, read 2026-12-18 (screenshot, two months after the incident):
+
+    days tracked            714
+    all-time PnL            +$12,613,731.30  (+306.21%)
+    all-time volume         $14,297,143,768.49
+    total equity            $3,320,765.82
+    funding (net)           +$1,293.91
+    current exposure        0.01x, "indecisive" — flat
+    tags                    Tidal Whale / Money Printer
+
+Press coverage of the incident at the time put the same account at ~$13.1M net profit on ~$14.2B of volume since
+February 2025 (The Block, CertiK). The small differences are snapshot drift — an equity curve moves with open positions,
+and these dashboards are third-party aggregations, not protocol records.
+
+Three things follow, and none of them is a defence of Papertrade:
+
+  - **$1.28M is about 10% of that wallet's lifetime PnL.** The eight-hour run was one good session for a professional
+    who had done 10,000+ ETH fills on the venue supplying the price. Calling him an attacker while calling the venue a
+    victim inverts the relationship: he was a paying customer of a book that quoted him terms he could act on.
+  - **~0.09% of PnL per unit of volume** ($12.6M / $14.3B) is a high-turnover, short-horizon profile — maker liquidity,
+    arbitrage, fast inventory turns. That is exactly the profile that can absorb a 0.12% push and sell it back, which is
+    why §poc.md §5's "the market faded him" reading is the strongest one available.
+  - **The standing position was $3.3M of equity, now flat.** Whatever the eight hours were, they were not a one-off
+    gambit by someone who needed the money; they were a trade by someone who trades this size continuously.
+
+What this does not establish: that the Papertrade trades were manipulation rather than informed short-horizon trading —
+a profitable record is not proof of intent. It establishes the *category* of the counterparty, which is all the "hack"
+label needs in order to fail.
+
 ## What the venue was
 
 No order book, no matcher, no funding, no slippage. Every trade is a synthetic swap between the user and the Martingaler
