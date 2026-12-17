@@ -16,8 +16,8 @@ Each folder corresponds to one hack. Inside each `analysis.md` you will find:
 - a full English rewrite of the content of each article (facts, numbers and addresses kept, wording
   re-written), so the material can be read without following the links.
 
-Companion corpus: [`../audit-findings`](../audit-findings/README.md) vendors the pre-patch source of
-individual vulnerable implementations next to their fixes.
+Companion corpus: [`../audit-findings`](../audit-findings/xrp/audit.txt) keeps the pre-patch source and PoC of
+individual vulnerabilities verbatim.
 
 Batches: **2017–2018** (5 incidents), **2020** (9 incidents), **2021** (37 incidents — complete), **2022** (129 incidents — complete; 133 registry entries, 4 duplicate-entry merges), **2023** (219 incidents — complete), **2024** (193 incidents — complete), **2025** (166 incidents — complete) and **2026** (224 incidents — complete). Total: **982 incidents**.
 

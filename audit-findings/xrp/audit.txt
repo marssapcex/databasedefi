@@ -1,0 +1,78 @@
+AUDIT — XRP Ledger (rippled / xrpld)
+
+name   : XRP
+date   : 2026-09-21 (AI tìm ra) · 2026-09-22 (báo cáo + xác nhận) · 2026-09-23 (merge fix) · 2026-09-25 (release 3.4.1) · 2026-10-08 (bounty $250.000) · 2026-10-09 (công bố)
+version: lỗi ở rippled/xrpld 3.4.0 và mọi bản trước đó (code viết 11/2015, invariant 02/2017) — vá ở 3.4.1
+class  : integer overflow số nguyên có dấu 64-bit (CWE-190), chained với invariant bị overflow cùng kiểu
+impact : 1 giao dịch tạo ra 18,446,744,073,709.551872 XRP = 184 lần tổng cung 100 tỷ XRP; chưa bị khai thác trên mainnet
+tác giả: Veria Labs (Cayden Liao) — AI agent; disclosure chính thức của XRPL
+
+
+src — nguyên bộ mã lỗi (không sửa gì, chỉ link):
+
+  toàn bộ source cây lỗi, tag 3.4.0
+    https://github.com/XRPLF/xrpld/tree/3.4.0
+    https://codeload.github.com/XRPLF/xrpld/tar.gz/refs/tags/3.4.0
+
+  đúng 2 chỗ sinh lỗi
+    BookStep.cpp  sum()            https://github.com/XRPLF/xrpld/blob/3.4.0/src/libxrpl/tx/paths/BookStep.cpp#L1056-L1066
+    XRPAmount.h   operator+=      https://github.com/XRPLF/xrpld/blob/3.4.0/include/xrpl/protocol/XRPAmount.h#L82-L101
+    StrandFlow.h  sum lambda      https://github.com/XRPLF/xrpld/blob/3.4.0/include/xrpl/tx/paths/detail/StrandFlow.h#L649-L657
+    InvariantCheck.h  drops_      https://github.com/XRPLF/xrpld/blob/3.4.0/include/xrpl/tx/invariants/InvariantCheck.h#L140-L142
+    InvariantCheck.cpp visit/finalize  https://github.com/XRPLF/xrpld/blob/3.4.0/src/libxrpl/tx/invariants/InvariantCheck.cpp#L133-L227
+
+  bản vá
+    commit  https://github.com/XRPLF/xrpld/commit/578224f2e6395d1beb80b945c21b18a0bc824f1b
+    tree    https://github.com/XRPLF/xrpld/tree/3.4.1
+
+  công bố
+    https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009
+    https://verialabs.com/blog/biggest-hack-in-crypto-history/
+
+  code + PoC copy nguyên văn: file src.txt cùng thư mục này
+
+
+phân tích lỗi
+
+  1. BookStep::sum() cộng dồn input của các offer trong 1 strand bằng std::accumulate.
+     Với XRP, accumulate gọi XRPAmount::operator+=, mà giá trị bên dưới là int64_t:
+     cộng không kiểm tràn. Quá 2^63-1 drops là wrap.
+
+  2. Offer vẫn được settle riêng lẻ trong consumeOffer, mỗi maker nhận đúng
+     ofrAmt.in chưa wrap. Nhưng số tiền tính cho người mua là result.in = tổng đã wrap.
+     Chênh lệch = XRP mới sinh ra.
+
+  3. XRPNotCreated lẽ ra phải chặn: nó cộng net thay đổi balance của mọi ledger entry.
+     Nhưng accumulator cũng là int64_t drops_, nên wrap y hệt. Net thật 2^64 - fee
+     wrap thành -fee, đúng như giao dịch đốt phí bình thường, finalize thấy
+     -drops_ == fee nên cho qua.
+
+  4. Vì 2 accumulator cùng kiểu, chọn tổng credit là bội số của 2^64 thì cả hai wrap
+     cùng một lượng. Cap mỗi account là 100 tỷ XRP (2^56,5 drops) nên mỗi offer tối đa
+     ~2^56 drops; 1 traversal tối đa 1.000 offer (kMaxOffersToConsume).
+
+     256 offer × (2^56 + 1) = 2^64 + 256 drops
+     -> người mua bị trừ 256 drops, 256 maker nhận (2^56+1) drops mỗi người
+     -> invariant: +2^64+256 - 256 - fee = 2^64 - fee -> wrap = -fee, pass
+
+
+attacker step
+
+  1. Bỏ vài trăm XRP làm reserve, tạo ~256 account + 1 account buyer (đều của attacker).
+  2. Phát 1 token vô giá trị; mỗi maker đặt 1 offer bán 1 token giá 2^56+1 drops XRP.
+     Các offer này hợp lệ từng cái, giá tệ đến mức nằm dưới toàn bộ thanh khoản thật.
+  3. Buyer gửi 1 Payment mua 256 token với SendMax = 256 drops, ép đi qua đúng 256 offer đó
+     (256 < 1.000 nên 1 traversal là đủ).
+  4. BookStep cộng dồn: sum(savedIns) = 2^64+256 -> wrap còn 256 drops; buyer chỉ bị trừ 256 drops + fee.
+  5. consumeOffer vẫn trả từng maker đúng 2^56+1 drops -> 256 account nhận tổng cộng 18,45 nghìn tỷ XRP.
+  6. XRPNotCreated wrap theo cùng modulo -> thấy -fee -> pass -> ledger commit.
+  7. XRP tạo ra tiêu được như XRP thật (PoC chuyển 70 tỷ XRP ở ledger sau, tesSUCCESS).
+     Giữ chia đều 256 account để không vượt cap 100 tỷ/account; lặp lại được nhiều lần.
+
+
+fix (3.4.1)
+
+  - checkedAdd() trong MathUtilities.h; BookStep::sum() và sum lambda trong StrandFlow.h
+    dùng checkedStepAdd -> tràn thì throw FlowException(tecPATH_DRY), path coi như khô, không mint.
+  - XRPNotCreated::drops_ đổi từ std::int64_t sang boost::multiprecision::int128_t -> không wrap nữa.
+  - Vá không qua amendment (lần đầu sau hơn 10 năm) vì công bố patch = công bố exploit.
