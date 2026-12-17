@@ -6,7 +6,7 @@ This repository hosts three security-research corpora. The protocol contracts, t
 |---|---|---|---|
 | 1 | [`evm-hack-analyses/`](evm-hack-analyses/README.md) | incident write-ups, one folder per hack — what happened, why the code broke, what it cost | **982** incidents, `2017-07` → `2026-12` |
 | 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 50 projects (`xrp`, `zkfreebug`, `jolt`, `aleo`, `injective`, `liquid`, `nomic`, `chainflip`, `hyperbridge`, `syscoin`, `omnipair`, `hylo`, `goonfi`, `lavarage`, `thorchain`, `thorchain-parser`, `mango`, `peraire`, `bonzo`, `wormhole`, `retoswap`, `tokenhub`, `foomcash`, `orchard`, `balancer`, `qubic`, `coldcard`, `profanity`, `cryptojs`, `initia`, `apechain`, `formal-verification`, `thorchain-ebifrost`, `miso`, `solana-direct-mapping`, `solana-zk-transcript`, `solana-zk-cap-proof`, `cetus`, `cashio`, `spl-token-2022-token-ception`, `polkadot-xcm-dotusd`, `frontier-truncation`, `papertrade-bbo-oracle`, `neutron-governance-takeover`, `barnbridge-dormant-dao-approvals`, `top-aragon-dao-mint`, `rujira-ccl-skew`, `avici-rain-ed25519-reuse`, `across-svm-cpi-event-forgery`, `rhea-burrowland-route-double-count`) |
-| 3 | [`corner-cases.md`](corner-cases.md) | teaching note — *the edge of the edge*: where a boundary becomes a point, with KyberSwap (one wei short of a tick), Balancer (an output that rounds to zero), Indexed (a flag that switches the price formula) and Rhea (a corner with no numbers) | **4 cases**, verbatim source for 3 of them |
+| 3 | [`corner-cases.md`](corner-cases.md) | teaching note — *the edge of the edge*: where a boundary becomes a point, with **KyberSwap Elastic** (one wei short of a tick) and **Balancer V2 Composable Stable Pools** (2025-11-03, ~$128M — a floored output inside the invariant) | **2 cases**, verbatim source for both |
 
 ## 1. Incident analyses — `evm-hack-analyses/`
 
@@ -68,22 +68,30 @@ One folder per project, all Markdown: `audit.md` (title, date, src links, the fu
 ## 3. Corner cases — `corner-cases.md`
 
 [`corner-cases.md`](corner-cases.md) is a teaching note on the class of bug that costs the most and is
-found the least: not the edge case (a bound you can enumerate) but the *corner* — a product of conditions
-that collapses to a single point, priced one wei away from the safe number. Four incidents, in increasing
-distance from "numeric": **KyberSwap Elastic** (2023-11, ~$48.8M — `estimateIncrementalLiquidity` floors
-`deltaL` under a comment that says round up, so `nextSqrtP` overshoots the tick, the loop's `!=` treats it
-as "swap finished", `_updateLiquidityAndCrossTick` never runs, and the reverse swap counts the liquidity
-twice; the trigger is `reach − 1` wei, and our own arithmetic shows one unit of `deltaL` moves the price
-**74×** further than the remaining distance to the boundary), **Balancer** (2023-08, ~$2.12M — `_downscaleDown(amountOut, 1e12)`
-returns `0` for every output below the scaling factor, so a swap that takes nothing out is accounted as a
-donation and the cached BPT rate rises), **Indexed Finance** (2021-10, ~$16.5M — `_getInputToken` prices an
-un-`ready` token from `_minimumBalances` instead of its real balance, `gulp` flips `ready` on
-`balance >= minimumBalance` and exact equality assigns `MIN_WEIGHT`, the cheapest valuation the pool can
-produce, while a plain `transfer` moves the real balance outside every check), and **Rhea/Burrowland**
-(2026-04, ~$18.4M — no magic number at all: the corner is a predicate over the shape of the caller's route).
-It closes with the search problem stated formally (`A*` is a function of the state you manufacture, so
-compute the state first and bisect on the amount), twelve concrete audit checks, and the fix patterns.
-Purely technical: no identities, no legal history, no attribution — the case is the code.
+found the least: not the edge case (a bound you can enumerate) but the *corner* — several boundaries
+meeting at one point of state space, where the trigger is a function of the state the attacker
+manufactures and the answer has to be *solved*, not fuzzed. Two incidents:
+
+- **KyberSwap Elastic** (2023-11-22, ~$48.8M). `estimateIncrementalLiquidity` floors `deltaL` under a
+  comment that says *"so we round up deltaL, to round down nextSqrtP"*, so `nextSqrtP` overshoots the
+  tick; `Pool.sol`'s `if (sqrtP != nextSqrtP) { … break; }` reads "overshot" as "finished",
+  `_updateLiquidityAndCrossTick` never runs, `baseL` is never decremented, and the reverse swap prices
+  against doubled liquidity. The trigger is `reach − 1` wei in every published transaction; our own
+  arithmetic shows one unit of `deltaL` moves the price **74× further** than the remaining distance to
+  the boundary, which is why a band of amounts works and not just one.
+- **Balancer V2, Composable Stable Pools** (2025-11-03, ~$128M — $128M–$128.6M per PeckShield / Check
+  Point / DefiLlama, ">$125M including forks" per BlockSec). `BaseGeneralPool._swapGivenOut` upscales
+  the caller's **requested output** with `_upscale`, which floors — before the invariant is solved — while
+  `StableMath._calcInGivenOut` adds a deliberate `+1` safety unit on the input. Both are one unit of
+  1e18 fixed point, so at the corner they cancel, and a fee-paying swap that should be `D`-increasing
+  undercharges instead. The damage is a function of the balance: one unit costs ~1e-17 % of `D` against a
+  nine-token balance and **3.85%** against a nine-wei one, which is why the attack begins by draining the
+  pool (a `batchSwap` flash-swap of BPT plus an `exitSwap`) and why the affected set was
+  *exact-out ∧ rate-provider ∧ low-liquidity*.
+
+It closes with the search problem in its three regimes (a pinned band, a ratio, a structural predicate),
+twelve concrete audit checks, the fix patterns, and two runnable scripts that reproduce the arithmetic.
+Purely technical: no identities, no biography, no legal history.
 
 ## Conventions
 - [`audit-findings/orchard`](audit-findings/orchard/audit.md) — Zcash Orchard pool (`halo2_gadgets`, found 2026-05-29, fixed at NU6.2 block 3,364,600; GHSA-ww9q-8r59-xv46 / CVE-2026-54496, CVSS 9.3): the variable-base scalar-mul gadget wrote the incomplete-addition base with `assign_advice` instead of `copy_advice`, so `q_mul_2` enforced only that `(x_p, y_p)` was *constant* across the loop and never that it was `g_d` — a prover could pick a wrong `nk`, derive the wrong `ivk` honestly, then solve a base `B' = [ivk⁻¹] pk_d` that satisfies the diversified-address check anyway, giving a fresh nullifier per wrong `nk` and unbounded, undetectable counterfeit inside the pool (bounded only by the turnstiles on exit). Fix: [fix.md](audit-findings/orchard/fix.md) (commit `d8e48ef`, two `copy_advice` calls + `CircuitVersion` to keep the old verifying key for sync). Source: [src.md](audit-findings/orchard/src.md) · [poc.md](audit-findings/orchard/poc.md) (no public counterfeiting PoC; the fix's regression test proves the gap is exactly two copy constraints).

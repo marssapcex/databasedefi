@@ -1,75 +1,81 @@
 # Corner cases — the edge of the edge
 
-Notes for machines and humans who audit arithmetic-heavy contracts. Everything here is one idea:
-**an edge case is a boundary you can enumerate; a corner case is a product of conditions where the
-boundary stops being a line and becomes a single point — and where the profitable number is usually
-one wei away from the safe one.**
+Notes for machines and humans who audit arithmetic-heavy contracts. One idea runs through all of it:
 
-Four incidents are used as the spine, in increasing order of distance from "numeric":
+> **An edge case is a boundary you can enumerate. A corner case is an intersection of boundaries that
+> collapses to a single point in state space — and the profitable number is usually one unit away from
+> the safe one.**
 
-| incident | date | loss | what the attacker had to solve |
+Two incidents, both from the same corner, eleven years of protocol engineering apart in everything but
+the arithmetic:
+
+| incident | date | loss | the corner |
 |---|---|---|---|
-| Indexed Finance | 2021-10-14 | ~$16.5M | a **regime flag** (`ready`) that prices a token from a fabricated denominator, and a donation that moves real balances outside the accounting |
-| Balancer (Linear/Boosted) | 2023-08-27 | ~$2.12M ($242M at risk) | an output that **rounds to zero** because it is smaller than the token's scaling factor |
-| KyberSwap Elastic | 2023-11-22 | ~$48.8M | an input **one wei short** of the reach amount, where a rounding error larger than the remaining distance to the tick flips the branch |
-| Rhea / Burrowland | 2026-04-16 | ~$18.4M | no number at all — a **predicate over the shape of the route** |
+| **KyberSwap Elastic** | 2023-11-22 | ~$48.8M | an input **one wei short** of the amount that reaches the tick, where the rounding error is **74× larger** than the remaining distance to the boundary |
+| **Balancer V2 — Composable Stable Pools** | 2025-11-03 | ~$128M (range $120M–$128.6M) | an exact-out swap whose **requested output is floored before it enters the invariant**, on a balance set the attacker first drove to single digits |
 
-The Rhea entry is in this list on purpose. It is the counter-example that keeps the taxonomy honest: not
-every sophisticated exploit is a magic number, and a checklist that only hunts for magic numbers misses it.
+Both are "just rounding". Neither can be found by sampling amounts. Both are solved, not searched.
 
 ---
 
 ## 0. Definitions, sharpened
 
 **Edge case.** One predicate, evaluated at its boundary. `x == 0`, `x == type(uint256).max`,
-`array.length == 0`, `x == x` after a subtraction that saturates. You find these by listing the
-extremes of every variable, and you can usually test them with a table.
+`length == 0`, an empty array, a single-element array. Enumerable by listing the extremes of each
+variable; testable with a table.
 
-**Corner case.** Two or more boundaries crossing at once, where the *order* or *coincidence* of the
-checks decides the outcome:
+**Corner case.** Several boundaries meeting at once, where the *coincidence* decides the outcome:
 
 ```
-corner = (a is at its boundary) ∧ (b is at its boundary) ∧ (the branch taken depends on the tie)
+corner = (a on its boundary) ∧ (b on its boundary) ∧ (the branch taken depends on the tie/order)
 ```
 
-Three consequences that matter for auditing:
+Three consequences that change how you audit:
 
-1. **The set of triggering inputs can be a single point**, and that point is a function of state
-   (`A*(S)`), not a constant. You cannot fuzz for it; you have to solve for it.
+1. **The triggering set can be a single point, and that point is a function of state** — call it `A*(S)`.
+   It is not a constant in the code and it is not a range you can bracket blindly. You cannot fuzz for
+   it; you solve for it.
 2. **The state is part of the input.** The attacker's first job is not finding the number, it is
-   manufacturing the state `S` in which a reachable number is profitable. That is what flash loans,
-   `exitSwap`, dust swaps and donations are for.
-3. **Correct behaviour at the boundary is often not what the comment says.** In two of the four cases
-   below the defect is exactly *"the code does not do what the comment on the line above says it does"*.
+   manufacturing the state `S` in which a *reachable* number is profitable. That is what flash loans,
+   `exitSwap`, `batchSwap` deficits and dust swaps are for: paying to move the system onto the point.
+3. **The comment is often the specification the code violates.** In both cases below the defect is
+   literally *"the line does not do what the comment above it says it does"*, and in both the
+   one-unit correction the authors did add is annihilated by a one-unit error they did not.
 
-The old phrasing — *"test the edges"* — produces `x=0` and `x=MAX`. The useful phrasing is:
-**for each comparison, what does the code do at equality; for each division, which integer does it
-collapse to; for each flag, who can flip it and what did it price before the flip.**
+The old phrasing — *"test the edges"* — produces `x = 0` and `x = MAX`. The useful phrasing is:
+**at equality, which branch runs; at division, which integer does it collapse to; at each flag, who
+can flip it and what did it price before the flip; at each scaled amount, how many units are lost and
+how large is the balance it is lost from.**
 
 ---
 
 ## 1. Why the money is at the corner
 
-Five structural reasons, each with a real instance in this document.
+**(a) Equality is a branch.** `>=` and `>` differ at exactly one point, and that point is where
+"reached the target" and "did not reach the target" are decided. KyberSwap had already paid for this
+lesson once, in May 2023, and patched a sibling of the same comparison (§2.1).
 
-**(a) Equality is a branch.** `>=` and `>` differ only at one point, and that point is exactly where
-"reached the target" and "did not reach the target" are decided. [KyberSwap, §2.1]
+**(b) Two computations of the same quantity disagree by one unit.** `calcReachAmount` says "the target
+is not reachable"; `calcFinalPrice` puts the price past it. Nothing reconciles them, and the code that
+acts on the disagreement treats `!=` as "done" rather than "overshot" (§2.2).
 
-**(b) Quantisation.** Integer division maps an interval of reals onto a single integer, and one of
-those integers is `0`. A non-zero quantity becoming zero is not an edge case of the *value*; it is a
-corner case of the *representation*. [Balancer, §3]
+**(c) Rounding direction is decided per call, and the calls compose.** A floor on an *output* before it
+enters an invariant; a deliberate `+1` on the derived *input*; an invariant that "always rounds down".
+Each is defensible alone; the composition is a systematic subsidy (§3.2).
 
-**(c) Regime switches.** A boolean that means "this token is initialised" silently selects a
-different pricing formula. Whoever can flip the flag controls which formula is used.
-[Indexed, §4]
+**(d) The magnitude of a one-unit error is a function of the balance it is applied to.** The same
+1-wei loss is `0.0000000000000004%` of a healthy balance and **3.85%** of a balance driven to nine
+units (§3.4). So the state is not decoration — it is the multiplier.
 
-**(d) One-way bias plus repetition.** Rounding that always favours one side is dust per call and
-unbounded per batch, because Vault-style batches settle at the end and nothing re-arbitrages between
-hops. [Balancer, §3.4]
+**(e) Repetition and deferred settlement.** A per-hop bias can be compounded inside one `batchSwap`
+(Vault settles at the end, internal balances in the meantime) or across a two-swap ratchet (§2.4). Dust
+per call, unbounded per transaction.
 
-**(e) Local guarantees composed into a global claim.** Each leg's minimum is true; their sum is a
-fiction. There is no numeric boundary at all, so a fuzzer aimed at amounts finds nothing.
-[Rhea, §5]
+The same failure exists in a form with no numbers in it at all — a caller-declared value summed across
+a route and never reconciled with the settlement — which is a *structural* corner: the search space is
+a grammar over the caller's data, not an integer range. It is out of scope here, and the checklist in
+§5 covers it (items 8 and 10) so that a document about arithmetic does not pretend the class is
+arithmetic.
 
 ---
 
@@ -77,8 +83,8 @@ fiction. There is no numeric boundary at all, so a fuzzer aimed at amounts finds
 
 ### 2.1 The line, and its twin from seven months earlier
 
-`contracts/libraries/SwapMath.sol`, `computeSwapStep` (as of the July-2023 snapshot of
-`KyberNetwork/ks-elastic-sc`, which is the tree the November exploit ran against):
+`contracts/libraries/SwapMath.sol`, `computeSwapStep` (July-2023 snapshot of
+`KyberNetwork/ks-elastic-sc` — the tree the November exploit ran against):
 
 ```solidity
     if (
@@ -91,7 +97,7 @@ fiction. There is no numeric boundary at all, so a fuzzer aimed at amounts finds
     }
 ```
 
-The sibling tree (`ks-elastic-sc-legacy`, January 2023) has `>=` where this has `>`:
+The January-2023 tree (`ks-elastic-sc-legacy`) has `>=` where this has `>`:
 
 ```diff
      if (
@@ -101,10 +107,10 @@ The sibling tree (`ks-elastic-sc-legacy`, January 2023) has `>=` where this has 
      ) {
 ```
 
-That single-character change is commit `53bdaeb`, *"Adjust condition for calculating amount and price
-in computeSwapStep"*, May 2023, and it landed because of a May 2023 disclosure of a **different**
-double-count in the same function — the one where the swap lands exactly on the boundary and the
-liquidity gets added twice. Its companion fix is in `Pool.sol`:
+One character, commit `53bdaeb`, *"Adjust condition for calculating amount and price in computeSwapStep"*,
+May 2023 — landed because of an earlier disclosure of a **different** double-count in the same function,
+the one where a swap landing exactly on the boundary adds the liquidity twice. Its companion fix is in
+`Pool.sol`:
 
 ```diff
        // if price has not reached the next sqrt price
@@ -118,16 +124,15 @@ liquidity gets added twice. Its companion fix is in `Pool.sol`:
        }
 ```
 
-Read that as a sentence: *"if the price did not reach the target, the swap is finished; recompute the tick
-from wherever the price ended up."* Both branches of that sentence are wrong at exactly one value —
+Read as a sentence: *"if the price did not reach the target, the swap is finished; recompute the tick
+from wherever the price ended up."* Both clauses are wrong at exactly one value —
 `swapData.sqrtP == swapData.nextSqrtP` — and the May patch guards a second equality inside it
-(`sqrtP == startSqrtP`, i.e. a swap so small the price did not move). The November exploit lives one
-step further in: a state where `nextSqrtP < sqrtP`, which the loop's `!=` interprets as *"the swap is
-finished"* rather than *"the price overshot"*.
+(`sqrtP == startSqrtP`: a swap so small the price did not move). The November exploit lives one step
+further in: a state where `nextSqrtP < sqrtP`, which `!=` reads as *"finished"* instead of *"overshot"*.
 
 ### 2.2 Where the overshoot comes from
 
-`estimateIncrementalLiquidity`, the price-increasing exact-input branch (verbatim):
+`estimateIncrementalLiquidity`, price-increasing exact-input branch (verbatim):
 
 ```solidity
       } else {
@@ -142,7 +147,7 @@ finished"* rather than *"the price overshot"*.
       }
 ```
 
-The comment says *round up deltaL, to round down nextSqrtP*. The call is `mulDivFloor`. `deltaL` sits in
+The comment says *round up deltaL, to round down nextSqrtP*; the call is `mulDivFloor`. `deltaL` is in
 the **denominator** of `calcFinalPrice`:
 
 ```solidity
@@ -152,31 +157,30 @@ the **denominator** of `calcFinalPrice`:
       } else {
 ```
 
-so flooring it makes the denominator smaller and `nextSqrtP` **larger** — the price rounds *up*, in the
-one direction that can carry it past the tick boundary the caller was told it would not reach.
+so flooring it shrinks the denominator and makes `nextSqrtP` **larger** — the price rounds *up*, in the
+one direction that can carry it past a boundary the caller was told it would not reach.
 
-This is the highest-value species of bug in the whole document: **a rounding directive that exists only
-as a comment.** The code is internally consistent, compiles, passes the happy-path tests, and is wrong
-by one unit in the direction that matters. If the sentence had been written as a test
-(`assert(nextSqrtP <= targetSqrtP)`), the bug could not have shipped.
+**A rounding directive that exists only as a comment** is the highest-value species in this document:
+the code compiles, is internally consistent, passes the happy path, and is wrong by one unit in the
+direction that pays. Written as a test (`assert(nextSqrtP <= targetSqrtP)`) it could not have shipped.
 
 ### 2.3 How wide is the window? Not one wei — seventy-four times the gap
 
-The published trigger values are the ones to keep in mind, because they look like typos and are not:
+The published trigger values look like typos and are not:
 
 | quantity | value |
 |---|---|
 | reach amount computed by `calcReachAmount` | `244080034447360000000` |
 | input the attacker actually sent | `244080034447359999999` |
-| second swap: reach vs input | `387170294533120000000` vs `387170294533119999999` |
-| third (wstETH) sample: reach vs input | `1056.056735638220800000` vs `1056.056735638220799999` |
+| second swap, reach vs input | `387170294533120000000` vs `387170294533119999999` |
+| third (wstETH) sample, reach vs input | `1056.056735638220800000` vs `1056.056735638220799999` |
 
-One wei. Always one wei, because the attacker picked the largest amount that still takes the
+Always one wei short, because the attacker took the largest amount that still takes the
 "insufficient to reach the target" branch.
 
-Now the part that makes it *engineering* rather than luck. With the state of the exploited pool
-(`baseL = 74,692,747,583,654,757,908`, `sqrtP = 20,693,058,119,558,072,255,665,971,001,964`, tick
-boundary at `…255,662,180,724,088`):
+Why that is engineering rather than luck. With the state of the exploited pool (`baseL =
+74,692,747,583,654,757,908`, `sqrtP = 20,693,058,119,558,072,255,665,971,001,964`, tick boundary at
+`…255,662,180,724,088`):
 
 ```
 gap from current price to the tick boundary : 3,790,277,876
@@ -184,68 +188,76 @@ change in nextSqrtP from one unit of deltaL : 280,494,573,887
 ratio                                       : 74.0x
 ```
 
-The rounding error is **74 times larger than the entire remaining distance to the tick**. So the
-attacker does not need to find a one-wei needle; they need to arrange for the remaining distance to be
-*smaller than the error*, which they do by trading right up to the boundary first (§2.4 step 2). Once
-that is true, a whole band of amounts is exploitable, and the band is easy to find by bisection.
+The rounding error is **74 times larger than the entire remaining distance to the tick**. So no needle
+is needed: the attacker arranges for the remaining distance to be *smaller than the error* (by trading
+right up to the boundary first), and then a whole band of amounts is exploitable and findable by
+bisection. `reach − 1` is just the far end of the band.
 
-(Arithmetic: this repository's own transcription of the three formulas, run locally; the numbers are
-ours, the trigger values in the table are from the cited analyses.)
+(Numbers above: our own integer-exact transcription of the three formulas, script in §7; the trigger
+values in the table are from the cited analyses.)
 
 ### 2.4 The sequence, and why each step is forced
 
-1. **Empty the range you are about to poison.** Push the price with a large swap until the current
-   tick sits in a region where the liquidity is essentially the attacker's own. (The attacker first
-   flash-swapped ~500 ETHx worth into a pool holding 2.8 ETHx, spending 246.754 ETHx for 32,389.63
-   USDC.)
-2. **Park the price just above a tick boundary.** The distance `cur − sqrtP(tick)` is now ~10^9 in
-   sqrt units, which is smaller than the rounding error. This is the state-construction step, and it is
-   the one that costs money: every wei of price movement here is paid in swap fees and slippage.
+1. **Empty the range you are about to poison.** Push the price with a large swap until the current tick
+   sits where the liquidity is essentially the attacker's own. (Published: a first flash swap of ~500
+   ETHx worth into a pool holding 2.8 ETHx — 246.754 ETHx in for 32,389.63 USDC.)
+2. **Park the price just above a tick boundary.** `cur − sqrtP(tick)` is now ~10^9 in sqrt units, i.e.
+   smaller than the rounding error. This is the state-construction step, and it is *paid for*: every wei
+   of price movement costs swap fees and slippage. This is the "use real money / flash loan to push the
+   state" part of the folklore, and it is a line item, not a free action.
 3. **Send `reach − 1`.** The pool concludes the tick was not reached, sets `nextSqrtP` from
-   `calcFinalPrice`, and that value is past the boundary. `sqrtP != nextSqrtP` → `break`: **no
-   `_updateLiquidityAndCrossTick`**, no `baseL` update — but `swapData.currentTick` is recomputed from
-   the overshot price, so the bookkeeping now says "we are on the other side of the tick" while the
-   liquidity still says "we are on this side".
-4. **Swap back.** The price now genuinely descends across that boundary, `_updateLiquidityAndCrossTick`
-   runs, and the liquidity that was never removed is added back. `baseL` becomes `≈ 2L` for a range
-   that holds `L`. Flywheel: the second swap's price is computed against doubled liquidity, so
-   `swapDwonside` returns more WETH than the attacker put in.
-5. **Repay the flash loan.** Published result: 6.364 WETH and 1.117 frxETH profit from one pool;
-   ~$48.8M across chains.
+   `calcFinalPrice`, and that value is past the boundary. `sqrtP != nextSqrtP` → `break`:
+   **`_updateLiquidityAndCrossTick` never runs**, `baseL` is not updated — but `swapData.currentTick` is
+   recomputed from the overshot price, so the books now say "on the other side of the tick" while the
+   liquidity still says "on this side".
+4. **Swap back.** The price genuinely descends through that boundary, `_updateLiquidityAndCrossTick`
+   runs, and the liquidity that was never removed is added back. `baseL ≈ 2L` for a range that holds
+   `L`, so the reverse swap prices against doubled liquidity and returns more than it took in.
+5. **Repay.** Published: 6.364 WETH and 1.117 frxETH from one pool; ~$48.8M across chains.
 
-The lesson is in step 3's asymmetry: **one code path updates the price, the other updates the
-liquidity, and they are allowed to disagree.** In a correct AMM they cannot — `nextSqrtP` is the
-arithmetic consequence of the liquidity that will be used for the next step. The fix is not a better
-`!=`; it is the invariant `nextSqrtP <= sqrtP(tick)` on the "did not reach" branch, enforced, and the
-same invariant in the other direction on the way back.
+The asymmetry to remember: **one path updated the price, the other updates the liquidity, and they were
+allowed to disagree.** The fix is not a better `!=`; it is the invariant `nextSqrtP <= sqrtP(tick)` on
+the "did not reach" branch, enforced, plus its mirror on the way back.
 
 ---
 
-## 3. Case 2 — Balancer: an output that is not small, it is zero
+## 3. Case 2 — Balancer V2, Composable Stable Pools: the invariant loses a unit it was told to keep
 
-### 3.1 The scaling layer
+### 3.1 The path
 
-`pkg/pool-linear/contracts/LinearPool.sol`, `_onSwapGeneral` (tag of May 2023, pre-exploit):
+`pkg/pool-utils/contracts/BaseGeneralPool.sol`, `_swapGivenOut` (last touched 2022-10-27 — the version
+that ran in November 2025):
 
 ```solidity
-        if (request.kind == IVault.SwapKind.GIVEN_IN) {
-            // The amount given is for token in, the amount calculated is for token out
-            request.amount = _upscale(request.amount, scalingFactors[indexIn]);
-            uint256 amountOut = _onSwapGivenIn(request, balances, params);
+    function _swapGivenOut(
+        SwapRequest memory swapRequest,
+        uint256[] memory balances,
+        uint256 indexIn,
+        uint256 indexOut,
+        uint256[] memory scalingFactors
+    ) internal virtual returns (uint256) {
+        _upscaleArray(balances, scalingFactors);
+        swapRequest.amount = _upscale(swapRequest.amount, scalingFactors[indexOut]);
 
-            // amountOut tokens are exiting the Pool, so we round down.
-            return _downscaleDown(amountOut, scalingFactors[indexOut]);
-        } else {
-            // The amount given is for token out, the amount calculated is for token in
-            request.amount = _upscale(request.amount, scalingFactors[indexOut]);
-            uint256 amountIn = _onSwapGivenOut(request, balances, params);
+        uint256 amountIn = _onSwapGivenOut(swapRequest, balances, indexIn, indexOut);
 
-            // amountIn tokens are entering the Pool, so we round up.
-            return _downscaleUp(amountIn, scalingFactors[indexIn]);
-        }
+        // amountIn tokens are entering the Pool, so we round up.
+        amountIn = _downscaleUp(amountIn, scalingFactors[indexIn]);
+
+        // Fees are added after scaling happens, to reduce the complexity of the rounding direction analysis.
+        return _addSwapFeeAmount(amountIn);
+    }
 ```
 
-and the two helpers (`pkg/solidity-utils/contracts/helpers/ScalingHelpers.sol`):
+Every line here except one is defensible. `_upscaleArray` moves balances to 18-decimal accounting;
+`_downscaleUp` rounds the **input** up, in the protocol's favour, as the comment says; fees are added
+after scaling so the direction analysis stays clean. The odd line is the second: the caller's
+**requested output** is upscaled with a function that floors — and it is floored *before* the invariant
+math, so the pool computes how much it must be paid for a payout slightly smaller than the one it will
+make.
+
+The helper, comment included (`pkg/solidity-utils/contracts/helpers/ScalingHelpers.sol`, last touched
+2022-10-28):
 
 ```solidity
 function _upscale(uint256 amount, uint256 scalingFactor) pure returns (uint256) {
@@ -256,333 +268,295 @@ function _upscale(uint256 amount, uint256 scalingFactor) pure returns (uint256) 
 }
 ```
 
+Read that comment as the assumption under test: *"the impact of this rounding is expected to be
+minimal."* It is minimal **relative to the amount**, and the amount is the attacker's to choose. The
+floor loses at most one unit of 1e18 fixed point. Choose an amount whose 18-decimal representation is
+`9`, and you have just lost up to 11% of it.
+
+### 3.2 Two one-unit corrections in opposite directions, in the same units
+
+Downstream, `StableMath._calcInGivenOut` (L164-L199) computes the required input and closes with a
+deliberate safety nudge:
+
 ```solidity
-function _downscaleDown(uint256 amount, uint256 scalingFactor) pure returns (uint256) {
-    return FixedPoint.divDown(amount, scalingFactor);
-}
+        // Amount in, so we round up overall.
+        balances[tokenIndexOut] = balances[tokenIndexOut].sub(tokenAmountOut);
+        …
+        return finalBalanceIn.sub(balances[tokenIndexIn]).add(1);
 ```
 
-`_downscaleDown(x, 1e12)` — the divisor for a 6-decimal token inside an 18-decimal accounting system —
-returns `0` for every `x ∈ [0, 10^12)`. Not "a little too small". **Zero.** The swap succeeds, returns
-nothing, and the input is credited to the pool's balance.
+and the invariant it is solved against is floor-only by design:
 
-### 3.2 Why zero output is a profit
+```solidity
+        // Always round down, to match Vyper's arithmetic (which always truncates).
+```
 
-For a Linear Pool the yield-bearing token's rate is `balance / supply` (nominalised). A swap that puts
-value *in* and takes nothing *out* is, from the pool's point of view, a **donation**: balance up,
-supply unchanged, rate up. Then:
+Both the `+1` and the `_upscale` loss are **one unit of 1e18 fixed point**. The `+1` exists to absorb
+exactly the kind of truncation that the invariant's Newton iterations produce — and a few lines earlier,
+up in `_swapGivenOut`, a floor has already injected a `−(0 … 1)` into the amount the input is computed
+*for*. At the corner these annihilate: the protocol's one-unit safety margin is spent cancelling an
+accidental one-unit discount, and what remains is a systematic undercharge.
 
-* `_updateTokenRateCache` writes that inflated rate into the cache;
-* the **boosted** pool above it reads the cached rate as its scaling factor;
-* the boosted pool now believes its own BPT is worth ~40× more than it was (`1,012,181,365,780,643,700`
-  → `40,240,000,000,000,000,000` in the published trace), and repays the flash-borrowed BPT at par.
+That is the cleanest way to say what "composing rounding directions" means: **two careful decisions,
+each locally correct, cancel each other out, and the composite is the bug.** No single line is wrong
+enough to be caught in review.
 
-Two corners, not one: `amountOut < scalingFactor ⇒ 0`, **and** the second mode where `totalSupply`
-reaches 0 and the code falls back to `rate = 1` (`_INITIAL_BPT_SUPPLY`-style reset). Either alone is
-survivable; the pair in one transaction is not.
+### 3.3 Why the invariant is the thing that breaks
 
-### 3.3 The three preconditions, and why "the function is buggy" is not enough
+For a Stable Pool the swap math is solved against `D`, and `D` is what a BPT is worth:
 
-Balancer's own framing, and the useful part for an auditor: the rounding is only *exploitable* when
+```
+D  = invariant(balances, A)      (Newton iterations, every division floors)
+BPT price ≈ D / totalSupply
+```
 
-1. the exact-out / rounding-down path is reachable (Linear Pools: yes; even when balanced, they charge
-   no fee, so micro-swaps are free),
-2. a **rate provider** sits in the middle, converting a rounding error into a *price* error,
-3. liquidity is **low enough** that the absolute error is a non-trivial fraction of it.
+A fee-charging swap is *supposed* to be strictly `D`-increasing: `D_after >= D_before` is the
+postcondition that pays the LPs. An exact-out swap that undercharges the input breaks it in the other
+direction: value leaves, `D_after < D_before`, and the shortfall is socialised across every BPT holder.
+An ex-post check of one line —
 
-Stable Pools have (1); MetaStable Pools have (1)+(2) but not (3) in practice; Composable/Boosted pools
-had all three. This is why the alert said "some pools" and not "Balancer is broken". **When you write
-the finding, the affected set is `(path reachable) ∧ (magnifier present) ∧ (magnitude large)`, and
-that intersection is the finding — the three-line code quote is not.**
+```solidity
+assert(D_after >= D_before);   // for a fee-paying swap, with the fee as the margin
+```
 
-### 3.4 The same archetype, sixty times bigger
+— converts this into a revert. It is not in the code.
 
-Reported, not re-derived here: the November 2025 Balancer incident (~$120M across chains) is the same
-species in `_swapGivenOut`: the requested *output* is upscaled with the floor-rounding `_upscale`, so
-the invariant computation believes the trader takes slightly less than they do, the required input is
-understated, and `D` — hence the BPT price — is dragged down; a batch of hops compounds it, and low
-liquidity magnifies it. Same three preconditions, different line, 60× the loss two years later. If a
-class is found once and the fix is local, expect the class again in the sibling function; that is a
-checklist item, not a coincidence (§7, item 6).
+### 3.4 How large can a one-unit error be? It is a function of the balance
+
+The stray unit lands in the invariant's input, and `∂D/∂b_i ≈ D/(n·b_i)`, so the *relative* damage is
+`≈ 1/(n·b_i)`: it is not a property of the error, it is a property of the balance it is applied to.
+Solving the n = 2 invariant exactly (script in §7) and perturbing **one** balance by one unit:
+
+| balance of token out (1e18 units) | D | `D(b−1)/D` | loss of D |
+|---|---|---|---|
+| `9e18` (= 9 tokens) | 9.78e20 | 1.000000000 | ~1e-17 % |
+| `9e15` | 2.75e20 | 1.000000000 | ~1e-14 % |
+| `9e3` | 3.07e16 | 0.999962962 | **3.70e-3 %** |
+| `90` | 6.60e15 | 0.996282502 | **0.372 %** |
+| `9` (9 wei of nominal value) | 3.07e15 | 0.961499751 | **3.85 %** |
+
+So the exploit is not "find a rounding error" — it is **drive a balance to single digits, then apply the
+error to it**. That is the state construction, and it is why the affected set was
+`exact-out reachable ∧ rate provider present ∧ liquidity low enough`: the first gives the error, the
+second gives the scaling factor that makes the floor non-trivial, the third gives the denominator that
+makes it large.
+
+### 3.5 The operation
+
+Reported shape of the 2025-11-03 event:
+
+1. **Shrink the pool.** Composable Stable Pools hold their own BPT as a token, and the V2 Vault lets a
+   `batchSwap` *flash-swap* it — take BPT out on credit, settle at the end of the batch. An `exitSwap`
+   first drains the pool to near-nothing; this is the state-construction step of §3.4, and it is what
+   turns a 1-unit error into a percentage.
+2. **Run the biased hops.** Many small exact-out swaps, amounts chosen (not sampled) so each one
+   undercharges by the stray unit; the Vault settles once, so nothing arbitrages the pool between hops.
+3. **Harvest the deflated BPT.** `D` is now below its true value, so the BPT the attacker still owes is
+   cheap; repaying it in the token that was drained returns the value difference. The published traces
+   describe the attacker measuring parameters against the scaling factor, amplification, BPT rate and fee
+   before each hop.
+
+Scope, as reported: Composable Stable pools (`v5`, with expired pause windows) on Ethereum, Base,
+Avalanche, Gnosis, BNB Chain, Polygon, Sonic, Arbitrum and Optimism; ~$128M–$128.6M per
+PeckShield/Check Point/DefiLlama, ">$125M including forks" per BlockSec; Balancer V3 and the other V2
+pool types unaffected; Certora's review attributed the failure to rounding in the root-invariant
+computation and confirmed V3 rounds correctly.
 
 ---
 
-## 4. Case 3 — Indexed Finance: a flag that changes the price formula
+## 4. The search problem
 
-`contracts/balancer/IndexPool.sol` (`indexed-finance/indexed-core`), input-token resolution:
-
-```solidity
-  function _getInputToken(address token)
-    internal
-    view
-    returns (Record memory record, uint256 realBalance)
-  {
-    record = _records[token];
-    require(record.bound, "ERR_NOT_BOUND");
-
-    realBalance = record.balance;
-    // If the input token is not initialized, we use the minimum
-    // initial weight and minimum initial balance instead of the
-    // real values for price and output calculations.
-    if (!record.ready) {
-      record.balance = _minimumBalances[token];
-      uint256 realToMinRatio = bdiv(
-        bsub(record.balance, realBalance),
-        record.balance
-      );
-      uint256 weightPremium = bmul(MIN_WEIGHT / 10, realToMinRatio);
-      record.denorm = uint96(badd(MIN_WEIGHT, weightPremium));
-    }
-  }
-```
-
-and the flag's only writer:
-
-```solidity
-  function gulp(address token) external override _lock_ {
-    Record storage record = _records[token];
-    uint256 balance = IERC20(token).balanceOf(address(this));
-    if (record.bound) {
-      if (!record.ready) {
-        uint256 minimumBalance = _minimumBalances[token];
-        if (balance >= minimumBalance) {
-          _minimumBalances[token] = 0;
-          record.ready = true;
-          emit LOG_TOKEN_READY(token);
-          uint256 additionalBalance = bsub(balance, minimumBalance);
-          uint256 balRatio = bdiv(additionalBalance, minimumBalance);
-          uint96 newDenorm = uint96(badd(MIN_WEIGHT, bmul(MIN_WEIGHT, balRatio)));
-          if (newDenorm > 2 * MIN_WEIGHT) newDenorm = uint96(2 * MIN_WEIGHT);
-          record.denorm = newDenorm;
-          record.lastDenormUpdate = uint40(now);
-          _totalWeight = badd(_totalWeight, newDenorm);
-          emit LOG_DENORM_UPDATED(token, record.denorm);
-        }
-      }
-      _records[token].balance = balance;
-    } else {
-```
-
-Three corner-shaped facts in twenty lines:
-
-1. **A second pricing mode exists.** While `!ready`, the pool prices the token using
-   `_minimumBalances[token]` — a number the *controller* set — not the token's real balance. The comment
-   admits it ("we use the minimum initial weight and minimum initial balance instead of the real
-   values"). Any attacker who can trade against a token that is bound but not ready is trading against a
-   fabricated denominator.
-2. **The flag flips on `>=`, and equality is the cheapest possible outcome.** `balance == minimumBalance`
-   ⇒ `additionalBalance = 0` ⇒ `balRatio = 0` ⇒ `newDenorm = MIN_WEIGHT`. So the *exact* boundary case
-   assigns the **lowest permissible weight** to a token that is, at that instant, worth precisely its
-   documented minimum. If a token is about to be swapped in, `MIN_WEIGHT` is the most favourable
-   valuation the pool can produce. (Derived here from the source; whether the October 2021 attacker used
-   the equality case specifically is not something we claim.)
-3. **`record.balance` is a book, not a measurement.** It is synced only by `gulp()` and by the pool's own
-   pull/push helpers. A plain `transfer` to the pool changes the real balance and leaves the book alone,
-   which means the pool can be moved between regimes by an action that goes through none of its checks.
-   `joinPool`'s only size limit is the caller's own `maxAmountsIn` per token per call:
-
-```solidity
-      uint256 tokenAmountIn = bmul(ratio, record.balance);
-      require(tokenAmountIn != 0, "ERR_MATH_APPROX");
-      require(tokenAmountIn <= maxAmountsIn[i], "ERR_LIMIT_IN");
-```
-
-Reported from the incident: `$157M` of flash loans, `$109M` spent buying nearly all
-of one pool's UNI (which the pool used as its benchmark for total value), UNI's internal price reaching
-**860×** its market price while the pool's own valuation estimate fell by **~380×**, and then a
-`$2.4M` Sushi **donation** — not a swap — that pushed a newly introduced token past whatever limit was
-supposed to constrain it, allowing the attacker to mint index tokens at the collapsed valuation and
-redeem them for the real assets. ~$16.5M out of two pools for roughly 3 ETH in fees.
-
-Why this belongs in a document about corners: the *exploit* is not an overflow, an underflow, or a
-boundary in a loop. It is a **regime switch whose trigger is an accounting variable that the attacker
-can move with an action the accounting does not see** — and the switch changes the *formula*, not a
-parameter. An auditor enumerating extreme values of amounts never finds this; an auditor asking
-"which state variables select a code path, and who can change them without going through the code that
-maintains them" finds it immediately.
-
----
-
-## 5. Case 4 — Rhea/Burrowland: a corner with no numbers in it
-
-The full analysis is in [`audit-findings/rhea-burrowland-route-double-count/`](audit-findings/rhea-burrowland-route-double-count/audit.md).
-Kept to one paragraph here, because it is the counter-example:
-
-```rust
-        let min_amount_out = actions.iter().filter(|a| a.get_token_out() == token_out).map(|a| a.get_min_amount_out()).sum();
-```
-
-The guarantee "this leg delivers `min_amount_out`" is true for every leg. Composing those truths by a
-token-name filter produces a false global claim, because a leg's output can be *spent* by a later leg.
-There is no `A*`, no ±1, no rounding direction. The trigger is a predicate over the **shape** of the
-caller's data:
-
-```
-∃ a, b :  out(a) = T  ∧  T is consumed by b (or by anything after b)  ∧  min_out(a) is summed
-```
-
-And the "safety check" that was supposed to bound it (`min_amount_out >= oracle·(1−slip)`) is one-sided,
-so it *rewards* inflation. Two lessons for this document: (i) some corners are structural, so the
-search space is a grammar, not an integer range; (ii) a validation that recomputes a number from the
-caller's own input has validated nothing — that is the same failure as §2's rounding comment and §4's
-flag, expressed one level of abstraction higher: **the code compared the input to itself.**
-
----
-
-## 6. The search problem
-
-Everything above is one problem in three costumes. Note the threat model first: it is a **solver**, not
-a sampler. Every number in this document was *derived* — read the formula, invert it, compute the exact
+Both cases are one problem in two costumes. Note the threat model first: it is a **solver**, not a
+sampler. Every number in this document was *derived* — read the formula, invert it, compute the exact
 input, pay the fees to put the state where it needs to be. A defence that only survives random amounts
-(obscure parameters, odd decimals, weird tick spacing) is worth nothing against that, and the search
-below is cheap for anyone who can do the algebra.
+(obscure decimals, odd tick spacing, unusual amplification) is worth nothing against that.
 
-Formally, the attacker needs
+Formally:
 
 ```
 find (S, A) such that  Profit(S, A) > 0
-where S = post-state of a sequence of permissionless calls, A = a chosen amount
+  S = post-state of a permissionless call sequence  (manufactured, and paid for)
+  A = an amount the attacker chooses, usually 1 unit below a threshold that depends on S
 ```
 
-| regime | who | what `A*` looks like | how to find it |
-|---|---|---|---|
-| **numeric, smooth** | Balancer 2023/2025, Rhea-style fee bugs | an interval; any `A` in it works | solve `∂Profit/∂A = 0`; pick the boundary |
-| **numeric, pinned** | KyberSwap 2023 | a set whose width is `(rounding error − distance to boundary)`; often a handful of wei | compute the error and the distance analytically; then bisect on `A` |
-| **structural** | Rhea, Indexed's flag | no `A` at all; a predicate on the call graph / state flags | grammar fuzz, differential tests, "who can flip this flag" review |
-
-Practical notes that survive contact with an actual chain:
-
-* **`A*` is a function of `S`, so compute the state first.** In KyberSwap the attacker's real cost was
-  step 2 of §2.4 (parking the price within `error` of the boundary). Every wei of that parking job is
-  paid for; that is the "use real money to push the state to the number you want" part of the folklore,
-  and it is a payable operation, not a free one.
-* **Bisect, don't fuzz.** A one-dimensional search for a threshold is `O(log range)` `eth_call`s
-  against an archive node, or a `console.log` loop in a Foundry test. A blind fuzzer over 256-bit
-  amounts will never sample the right wei; a solver with the formula in hand needs one binary search.
-* **Make the search property, not the amount, the object.** Instead of "does a big swap make money",
-  assert `nextSqrtP <= targetSqrtP` (KyberSwap), `_downscaleDown(out) != 0 || out == 0` (Balancer),
-  `!ready ⇒ value(pool) >= sum(value(real tokens))` (Indexed), `Σ counted minima ≤ Σ terminal minima`
-  (Rhea). A property with a symbolic input (`halmos`, `hevm`, `crytic-compile` + `echidna` with
-  `--test-mode assertion`) finds the corner; a fixed corpus of amounts does not.
-* **Prefer differential oracles.** Two implementations of the same quantity — `calcReachAmount` inside
-  the loop vs `TickMath.getTickAtSqrtRatio` outside it, the pool's `record.balance` vs
-  `token.balanceOf`, a leg's declared minimum vs the settled transfer — disagreeing by one unit *is* the
-  bug. Any pair of code paths that should agree is a free oracle: assert equality with a tolerance of
-  **exactly zero** and let the tool find the input.
-* **Enumerate regimes, not just values.** For every boolean/sentinel, ask: which formula does it select,
-  what is the value of that formula at the flip point, and who writes it. Indexed's `ready` is the model:
-  the flip point (`balance == minimumBalance`) is simultaneously the *worst* value the formula can return.
-
----
-
-## 7. What to do while auditing — twelve checks
-
-1. **List every comparison and mark the equality column.** For each `>`, `>=`, `<`, `<=`, `!=`: what
-   happens *at* equality, and is the direction of the tie aligned with the protocol's interest? Write the
-   answer down; the ones you cannot answer are the findings.
-2. **Every `!=` between two computed quantities is a hidden `>` and `<`.** `if (a != b) { assumed_branch }`
-   is only sound if `a > b` is impossible. Find the assert that proves it, or the branch is a bug
-   (KyberSwap's `sqrtP != nextSqrtP`).
-3. **Every `mulDiv*` call: whose favour?** Then check the comment above it says the same thing. Two of
-   the four cases here are a mismatch between the comment and the rounding mode.
-4. **Every division: what does it collapse to?** `x / k == 0` for `x < k` is a regime, not a rounding.
-   Then: can the *result* of that division enter a state variable (balancer rate, `deltaL`, weight)?
-5. **Every `if (x == 0)` fallback** (`supply == 0`, `liquidity == 0`, `balance == 0`) is a second set of
-   formulas that nobody tests. Ask who can reach `x == 0` and what the fallback prices.
-6. **When you find a bug in one function, audit its sibling.** Exact-in vs exact-out, up vs down,
-   deposit vs withdraw, `LinearPool` vs `ComposableStablePool`. Balancer lost $2.12M in 2023 and ~$120M
-   in 2025 on the same idea in different functions.
-7. **Batch/repetition:** can a dust-level error be applied N times inside one transaction, or with
-   settlement deferred? If yes, the dust is the exploit's unit, not its noise.
-8. **Declared vs measured:** does any check use a number supplied by the caller (min out, slippage,
-   expected amount) as if it were an observation? If yes, the check is a tautology (Rhea).
-9. **Books vs balances:** for every accounting variable, name its writer. Anything that reads a real
-   `balanceOf` and a stored `balance` in different places is a divergence waiting for a donation
-   (Indexed's `gulp`).
-10. **Postconditions, not just preconditions.** Write the invariant that must hold *after* the update
-    (`nextSqrtP <= sqrtP(tick)`, `D_after >= D_before`, `Σ paid ≤ Σ received`). The exploits here are
-    all "the postcondition was never written".
-11. **The ±1 table.** For each bound `A*` you derive, test `A*−2, A*−1, A*, A*+1`. If your harness cannot
-    construct `A*`, you have not understood the code yet — that is the same failure as the attacker's
-    first day.
-12. **Price the state, not just the amount.** For every exploit you sketch, write down the cost of
-    reaching the required state (fees, slippage, capital locked, flash-loan fee). Many "bugs" die here;
-    the ones that survive are the ones that get used.
-
----
-
-## 8. Fix patterns
-
-| pattern | shape | used by |
+| regime | what `A*` looks like | how it is actually found |
 |---|---|---|
-| **Canonical direction** | every rounding in a quantity that the protocol will receive rounds against the caller; the comment says which | Balancer (`_downscaleUp` for inputs), KyberSwap's intended `mulDivCeiling` |
-| **Strict inequality at the boundary** | if "reached" and "almost reached" must be distinguishable, use `>` with an explicit proof that the `==` case is handled | KyberSwap May 2023 (`>=` → `>`) |
-| **Postcondition assert** | `assert(nextSqrtP <= targetSqrtP)` in the "not reached" branch; `assert(D_after + tolerance >= D_before)` | absent in all three numeric cases here |
-| **Eliminate the second mode** | do not price from a placeholder balance; revert while the token is not ready (Indexed) | — |
-| **Make the flag unforgeable** | a flag that selects a formula must be writable only through the code path that maintains the corresponding numbers | Indexed |
-| **One-sided → banded** | a validation on a self-declared number needs both bounds, and the bounds must be *observations* | Rhea (our `fix.md`) |
-| **Re-derive at settle** | the settlement compares the delivered amount to the approved minimum, and re-runs the health check | Rhea |
+| **pinned** (KyberSwap) | a band of width `(rounding error − distance to boundary)`; often a handful of wei | compute the error and the distance analytically, then bisect on `A` |
+| **relative** (Balancer) | not a threshold but a *ratio*: `error/balance`; the attacker picks the balance | solve `∂Profit/∂b` for the balance, then read `A` off the same equations |
+| **structural** | no `A` at all; a predicate over the call graph or a flag | grammar fuzz / differential tests / "who can flip this flag" review (§5, items 8, 10) |
 
-The common denominator: **never let two code paths that should agree be allowed to disagree silently.**
-One assert per pair is cheaper than one incident per pair.
+Practical rules that survive contact with a chain:
+
+* **`A*` is a function of `S`, so construct `S` first.** In KyberSwap the real cost was step 2 of §2.4
+  (parking the price within `error` of the boundary); in Balancer it was step 1 of §3.5 (draining the
+  pool). Both are payable operations, and both are why the attackers used flash liquidity: not to have
+  money, but to have the *balance sheet* to move state inside one transaction.
+* **Bisect, don't fuzz.** A one-dimensional threshold search is `O(log range)` `eth_call`s against an
+  archive node, or a loop in a Foundry test. A blind fuzzer over 256-bit amounts will never sample the
+  right wei; a solver holding the formula needs one binary search.
+* **Make the property the object, not the amount.** `assert(nextSqrtP <= targetSqrtP)`;
+  `assert(D_after >= D_before)`; `assert(_downscaleDown(out) != 0 || out == 0)`. Feed those to a
+  symbolic runner (`halmos`, `hevm`) or an assertion-mode fuzzer (`echidna --test-mode assertion`) and
+  let the tool find the corner you cannot enumerate.
+* **Prefer differential oracles.** Two code paths that should agree *are* the oracle:
+  `calcReachAmount` inside the loop vs `TickMath.getTickAtSqrtRatio` outside it; the pool's scaled
+  balance vs `token.balanceOf`; the declared minimum vs the settled transfer. Assert equality with
+  tolerance **exactly zero** and let the tool find the input that breaks it.
+* **Enumerate regimes, not values.** For every flag or sentinel: which formula does it select, what is
+  that formula's value at the flip point, and who can write it. A flag that selects a formula is a
+  second implementation, usually untested.
 
 ---
 
-## 9. Reproduction
+## 5. What to do while auditing — twelve checks
 
-The two arithmetic claims in §2.3 are one-screen scripts. Sensitivity of the final price to one unit of
-`deltaL` (price-increasing exact-input branch, integer-exact):
+1. **Mark the equality column of every comparison.** For each `>`, `>=`, `<`, `<=`, `!=`: what happens
+   *at* equality, and is the tie aligned with the protocol's interest? The ones you cannot answer are
+   the findings.
+2. **Every `!=` between two computed quantities hides a `>` and a `<`.** `if (a != b) { /* branch */ }` is
+   sound only if `a > b` is impossible on that path. Find the assert that proves it, or the branch is a
+   bug (KyberSwap's `sqrtP != nextSqrtP`).
+3. **For every `mulDiv*`: whose favour, and does the comment agree?** Two of the lines quoted above are a
+   mismatch between comment and code, and one is a correct comment whose *premise* ("the impact is
+   expected to be minimal") is false under attacker-chosen magnitudes.
+4. **For every division: which integer does it collapse to?** `x / k == 0` for `x < k` is a regime, not
+   a rounding. Then check whether the result enters state (a rate, `deltaL`, a weight, an amount in).
+5. **For every `_upscale`/`_downscale*`, name the unit and the direction** and ask whether the same
+   quantity is scaled twice in different directions on one path.
+6. **Write the postcondition of the update, not just its precondition.** `nextSqrtP <= targetSqrtP`;
+   `D_after >= D_before` for a fee-charging swap; `Σ paid ≤ Σ received`. Every incident in this document
+   is "the postcondition was never written".
+7. **Batch and repetition:** can a one-unit error be applied N times inside one transaction, or with
+   settlement deferred? Then the dust is the unit of the exploit, not its noise.
+8. **Declared vs measured:** does a check consume a number the caller supplied as if it were an
+   observation (minimum out, slippage, expected amount, quoted rate)? If yes, the check is a tautology.
+9. **Books vs balances:** for every accounting variable, name its writer. Any function that reads a real
+   `balanceOf` in one place and a stored balance in another is a divergence waiting for a donation.
+10. **Regime switches:** every boolean/sentinel that selects a formula — who can flip it, and what does
+    the formula read at the flip point.
+11. **The ±1 table.** For each threshold `A*` you derive, test `A*−2, A*−1, A*, A*+1`. If your harness
+    cannot even construct `A*`, you have not understood the code yet.
+12. **When you find one, audit its siblings.** Exact-in vs exact-out, up vs down, deposit vs withdraw,
+    the pool type you found it in vs the family of pool types sharing the library. A class found once and
+    fixed locally reappears in the sibling function.
+
+---
+
+## 6. Fix patterns
+
+| pattern | shape | where it applies |
+|---|---|---|
+| **Postcondition assert** | one line after the update, with the fee as the margin: `assert(nextSqrtP <= targetSqrtP)`, `assert(D_after >= D_before)` | both cases below |
+| **Canonical rounding direction** | every quantity the protocol will receive rounds against the caller; every quantity it will pay rounds down; the comment states which | KyberSwap's intended `mulDivCeiling`; Balancer's `_downscaleUp` |
+| **Never floor an amount that enters a pricing function** | if the value is an *input* to the invariant/curve, round it up regardless of who "should" lose the unit, and give it back at the end | Balancer `_swapGivenOut` |
+| **Strict inequality at a boundary** | if "reached" and "almost reached" must differ, use `>` *and* handle the `==` case explicitly | KyberSwap, May 2023 (`>=` → `>`) |
+| **Non-zero floors** | if a downscale to zero is reachable for a non-zero amount, that is a *mode*, not a rounding — decide it explicitly instead of letting integer division decide it | any scaled-token pool |
+| **Right-sized safety nudges** | a `+1` must be larger than the worst accumulated floor on the same path, or it is decoration | Balancer `_calcInGivenOut` |
+| **Band, not one-sided** | validation of a self-declared number needs both bounds, and the bounds must be observations | the structural class |
+
+Common denominator: **never allow two code paths that should agree to disagree silently.** One assert per
+pair is cheaper than one incident per pair.
+
+---
+
+## 7. Reproduction
+
+Both arithmetic claims are one-screen scripts; they run offline and need no chain.
+
+**KyberSwap — is the error bigger than the remaining distance?** (price-increasing exact-input branch,
+integer-exact transcription of `SwapMath`):
 
 ```python
 Q96, FEE_UNITS, FEE = 1 << 96, 100_000, 400
-L   = 74_692_747_583_654_757_908                    # baseL from the published SWAP event
-cur = 20_693_058_119_558_072_255_665_971_001_964    # sqrtP at the moment of the poisoned swap
-tgt = 20_693_058_119_558_072_255_662_180_724_088    # sqrtP of tick 111,310
+L   = 74_692_747_583_654_757_908                     # baseL from the published SWAP event
+cur = 20_693_058_119_558_072_255_665_971_001_964     # sqrtP at the moment of the poisoned swap
+tgt = 20_693_058_119_558_072_255_662_180_724_088     # sqrtP of tick 111,310
 
-def delta_l(a, bump=0):
+def delta_l(a, bump=0):                              # estimateIncrementalLiquidity, mulDivFloor
     return (Q96 * (a * FEE)) // (2 * FEE_UNITS * cur) + bump
 
-def next_sqrt_p(a, bump=0):
+def next_sqrt_p(a, bump=0):                          # calcFinalPrice, isExactInput
     tmp = (a * Q96) // cur
     return ((L + tmp) * cur) // (L + delta_l(a, bump))
 
 a = 244_080_034_447_360_000_000
-print(cur - tgt)                        # 3,790,277,876      distance to the tick
-print(abs(next_sqrt_p(a) - next_sqrt_p(a, 1)))
-# 280,494,573,887  -> one unit of deltaL is 74x the remaining distance
+print(cur - tgt)                                     # 3,790,277,876      distance to the tick
+print(abs(next_sqrt_p(a) - next_sqrt_p(a, 1)))       # 280,494,573,887    one unit of deltaL
+                                                      # ratio: 74.0x
 ```
 
-The ±1 harness, generic enough to paste into a Foundry test:
+**Balancer — how much of `D` is one unit worth?** (n = 2 invariant solved by bisection; a float model of
+`_calculateInvariant`, adequate for relative magnitudes):
+
+```python
+def D(b1, b2, A=200.0):
+    f = lambda d: d**3/(4*b1*b2) + (4*A - 1)*d - 4*A*(b1 + b2)
+    lo, hi = 0.0, 2*(b1 + b2)
+    for _ in range(300):
+        mid = (lo + hi)/2
+        hi, lo = (mid, lo) if f(mid) > 0 else (hi, mid)
+    return (lo + hi)/2
+
+for b2 in (9e18, 9e15, 9e3, 90.0, 9.0):              # balance of token out, 1e18 units
+    print(b2, 1 - D(1e21, b2 - 1)/D(1e21, b2))       # loss of D from ONE unit
+# 9e18  ~1e-17     9e15 ~1e-14     9e3  3.70e-3     90  3.72e-1     9  3.85e-2  (as a fraction)
+```
+
+**The ±1 harness**, the only test you need once you have `A*`:
 
 ```solidity
 function test_boundary_table() public {
-    uint256 aStar = pool.reachAmountForTick(tick);       // your own derivation
+    uint256 aStar = math.reachAmountForTick(tick);        // your own derivation
     for (uint256 d = 0; d < 3; ++d) {
-        uint256 a = aStar - d;
-        (uint160 next, , , ) = math.computeSwapStep(liquidity, sqrtP, target, int256(a), true, false);
+        (uint160 next, , , ) = math.computeSwapStep(liquidity, sqrtP, target, int256(aStar - d), true, false);
         assertLe(next, target, "price overshot the tick on the 'not reached' branch");
     }
 }
 ```
 
-If `aStar − 1` triggers the assertion and `aStar` does not, you have reproduced §2 with two lines of
-defence and no attacker.
+If `aStar − 1` trips the assertion and `aStar` does not, you have reproduced §2 in two lines and defended
+it in one.
 
 ---
 
-## 10. Provenance
+## 8. The adversary, as a capability
+
+No names, no biography — only what it changes about your threat model.
+
+The people who find this class are not running scanners. Reporting on the later of the two incidents
+describes an operator who completed a master's degree in pure mathematics at 18 and was preparing for
+doctoral work, spent roughly a month writing the exploit script, and answered a bounty offer by pointing
+out that the trades were within the protocol's own rules. Whether the attribution is right is not the
+point; the *capability profile* is, and it is the one you should assume:
+
+* they read the maths, invert it, and compute the input — so parameters chosen "to be weird" (odd
+  decimals, unusual tick spacing, bespoke amplification) create no security margin at all;
+* they budget for fees and slippage, because moving state is a cost, not an obstacle — assume the
+  attacker is willing to spend real money to reach the corner, and to use flash liquidity so that the
+  balance sheet to do it exists inside one transaction;
+* they engineer the *magnitudes* as deliberately as the trigger: a one-unit error is worthless against a
+  healthy balance and 3.85% against a nine-wei balance, and choosing the balance is part of the attack.
+
+Auditing assumption that follows: **assume the extremal input is chosen adversarially and exactly**, and
+that any bound in the code will be evaluated at equality by someone who has solved for it.
+
+---
+
+## 9. Provenance
 
 | claim | status |
 |---|---|
 | `computeSwapStep` `>=` → `>` and the `startSqrtP` guard | **source-quoted** — diff of `ks-elastic-sc-legacy` vs `ks-elastic-sc`, commit `53bdaeb` (2023-05-09) |
 | `estimateIncrementalLiquidity` floors `deltaL` under a comment that says round up | **source-quoted** — `SwapMath.sol` L186-L194 of the July-2023 tree |
 | `Pool.sol` `if (swapData.sqrtP != swapData.nextSqrtP) { … break; }` | **source-quoted** — L412-L419 of that tree (pre-fix: L404-L408 of the legacy tree) |
-| reach-vs-input values `…999`/`…000`, `3 wei` sub-swap, 500 ETHx flash loan, 6.364 WETH profit | **reported** — BlockSec, CertiK, 100proof, Elysia analyses |
-| the 74× sensitivity ratio and the `deltaL` derivative | **derived by us** — the script in §9, run locally |
-| `_onSwapGeneral`, `_upscale`, `_downscaleDown` | **source-quoted** — `balancer-v2-monorepo` @ `2a698757fbb6991c80f6bcce366ddc0d54d0afa9` |
-| Aug-2023 loss $2.12M / $242M at risk; rate `1,012,181,365,780,643,700` → `40,240,000,000,000,000,000`; "output < scalingFactor ⇒ 0" | **reported** — BlockSec, Immunefi, Balancer |
-| Nov-2025 Balancer `_swapGivenOut` upscale explanation, ~$120M | **reported** — not re-derived here; no code quoted |
-| `_getInputToken`, `gulp`, `joinPool` | **source-quoted** — `indexed-finance/indexed-core` @ `master` |
-| `ready`-flip at exact equality ⇒ `MIN_WEIGHT` | **derived by us** from those three functions; we do **not** claim the attacker used that exact case |
-| $157M flash loan, 860× UNI, 380× valuation collapse, $2.4M Sushi donation, ~$16.5M, ~3 ETH fees | **reported** — post-incident analyses and contemporaneous reporting; the mechanism above is quoted from the contracts, not from any account of the incident |
-| Rhea numbers and the structural predicate | see `audit-findings/rhea-burrowland-route-double-count/poc.md` §8 |
+| reach-vs-input `…999`/`…000`, `3 wei` sub-swap, 500 ETHx flash loan, 6.364 WETH profit | **reported** — BlockSec, CertiK, 100proof, Elysia analyses |
+| the 74× sensitivity ratio and the `deltaL` derivative | **derived by us** — script in §7 |
+| `_swapGivenOut`, `_upscale`, `_downscaleUp`, `_downscaleDown` | **source-quoted** — `balancer-v2-monorepo` @ `21dc0f223b…` (`BaseGeneralPool.sol`, L68-L85) and `e7918601ba…` (`ScalingHelpers.sol`, L35-L48); both files unchanged since 2022-10, i.e. these are the versions in production in 2025 |
+| `_calcInGivenOut`'s `+1` and `_calculateInvariant`'s "Always round down" | **source-quoted** — `StableMath.sol` @ `b46023f7c5…`, L164-L199 and L57-L71 |
+| the `+1` and the `_upscale` floor being the same unit, and cancelling at the corner | **derived by us** from those three functions |
+| the `D`-vs-one-unit table and the `≈ 1/(n·b)` scaling | **derived by us** — script in §7 |
+| 2025-11-03 event: date, chains, `v5` pools with expired pause windows, V3 unaffected | **reported** — Balancer's statement, Certora, BlockSec |
+| ~$128M–$128.6M (PeckShield, Check Point, DefiLlama) and ">$125M including forks" (BlockSec) | **reported** |
+| the operation sequence in §3.5 (exitSwap, batch flash-swap of BPT, calculated hops) | **reported** — reconstructed from Balancer's and third-party analyses; not re-run by us |
+| KyberSwap loss ~$48.8M, date 2023-11-22, chains | **reported** |
+| the capability profile in §8 (academic background, one month of development) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |
