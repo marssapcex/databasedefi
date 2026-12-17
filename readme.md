@@ -17,7 +17,7 @@ Coverage by year (2025 and 2026 have their own sections in the index): 2017–20
 
 ## 2. Audit findings — `audit-findings/`
 
-One folder per project, at most two files: `audit.txt` (bug, date, src links, attack steps) and `src.txt` (the vulnerable code and the PoC, copied verbatim — not rewritten).
+One folder per project, at most two files: `audit.txt` (title, date, src links, the full write-up) and `src.txt` (PoC README, Dockerfile, snapshot and `poc.py`, copied verbatim — nothing rewritten).
 
 - [`audit-findings/xrp`](audit-findings/xrp/audit.txt) — XRP Ledger (`rippled`/`xrpld` 3.4.0, fixed 3.4.1, Sep 2026): unchecked 64-bit overflow in the payment engine, chained with the `XRPNotCreated` invariant → 18,446,744,073,709.551872 XRP mintable in one payment. Code and PoC: [src.txt](audit-findings/xrp/src.txt).
 
