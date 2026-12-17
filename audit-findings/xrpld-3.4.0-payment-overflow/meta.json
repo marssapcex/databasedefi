@@ -1,0 +1,125 @@
+{
+  "finding_id": "XRPL-2026-09-PAYOVERFLOW",
+  "title": "Payment engine unchecked 64-bit XRP aggregate mints 18.45 trillion XRP in one payment",
+  "project": "XRP Ledger (xrpld, formerly rippled)",
+  "repository": "https://github.com/XRPLF/xrpld",
+  "license": "ISC",
+  "language": "C++",
+  "severity": "critical",
+  "bug_classes": [
+    "CWE-190 integer overflow (signed 64-bit)",
+    "CWE-1173 improper validation of safety mechanism",
+    "CWE-682 incorrect calculation"
+  ],
+  "affected_versions": "xrpld <= 3.4.0 (order-book accounting written 2015; invariant added 2017)",
+  "fixed_version": "3.4.1",
+  "vulnerable_ref": {
+    "type": "tag",
+    "name": "3.4.0",
+    "commit": "4a4fded2eb",
+    "tarball": "https://codeload.github.com/XRPLF/xrpld/tar.gz/refs/tags/3.4.0"
+  },
+  "fixed_ref": {
+    "type": "tag",
+    "name": "3.4.1",
+    "commit": "00e6407514",
+    "tarball": "https://codeload.github.com/XRPLF/xrpld/tar.gz/refs/tags/3.4.1"
+  },
+  "fix_commit": "578224f2e6395d1beb80b945c21b18a0bc824f1b",
+  "fix_commit_url": "https://github.com/XRPLF/xrpld/commit/578224f2e6395d1beb80b945c21b18a0bc824f1b",
+  "reported": "2026-09-22",
+  "disclosed": "2026-10-09",
+  "reporter": "Veria Labs (Cayden Liao); found by an AI agent on 2026-09-21",
+  "bounty_usd": 250000,
+  "exploited_on_mainnet": false,
+  "key_files_vulnerable": {
+    "src/libxrpl/tx/paths/BookStep.cpp": "sum() folds XRP amounts with std::accumulate and no overflow check (lines 1056-1066); aggregate used at 1102, 1131, 1239",
+    "include/xrpl/protocol/XRPAmount.h": "value_type = std::int64_t; operator+= is an unchecked drops_ += other.drops() (lines 82-101)",
+    "include/xrpl/tx/paths/detail/StrandFlow.h": "second identical sum lambda over strands (lines 649-657)",
+    "include/xrpl/tx/invariants/InvariantCheck.h": "XRPNotCreated::drops_ is std::int64_t (line 142)",
+    "src/libxrpl/tx/invariants/InvariantCheck.cpp": "visitEntry() adds/subtracts per ledger entry in int64 (133-203); finalize() only rejects drops_ > 0 (205-227)"
+  },
+  "patch_applies_to": "tag 3.4.0, applied with patch -p1; result verified byte-identical to tag 3.4.1 for all eight files",
+  "vendored": {
+    "vulnerable": {
+      "src/libxrpl/tx/paths/BookStep.cpp": {
+        "lines": 1666,
+        "sha256": "95596f5eb85587e08a15dafbdd9a9518b0058b936668a2c2da9b5a9b410cc890"
+      },
+      "src/libxrpl/tx/invariants/InvariantCheck.cpp": {
+        "lines": 1347,
+        "sha256": "0735fd201ff40d112de2b69339a0a09e14134534f43f3a7a5941ec61eceffa0f"
+      },
+      "src/libxrpl/ledger/helpers/TokenHelpers.cpp": {
+        "lines": 1622,
+        "sha256": "2c2efe4f7a65b292eac43caa3cf94675a23d3034cd34c3d4ca520ce0e25b06e3"
+      },
+      "include/xrpl/tx/paths/detail/Steps.h": {
+        "lines": 662,
+        "sha256": "3f7da1184bfac639dbe53a5138a035e7c577881abafa0a5aaa73c531536662b0"
+      },
+      "include/xrpl/tx/paths/detail/StrandFlow.h": {
+        "lines": 856,
+        "sha256": "8b0ec0e7073b3517baa3578b5fdee492e8b68b24a27fa353b9122297a254f48d"
+      },
+      "include/xrpl/tx/invariants/InvariantCheck.h": {
+        "lines": 482,
+        "sha256": "7277d934e2c55d1bf8bee3e03274bf9c9f607827a6816c8c9e07621103bfb539"
+      },
+      "include/xrpl/protocol/XRPAmount.h": {
+        "lines": 300,
+        "sha256": "94ed0580848b559ea864ee11b0407b5409370055adbdb19f409547ce45be0aee"
+      },
+      "include/xrpl/basics/MathUtilities.h": {
+        "lines": 47,
+        "sha256": "46d2c4785d0572b4264cfd46b8889ab79431027a97e52bf3850080701a043427"
+      }
+    },
+    "fixed": {
+      "src/libxrpl/tx/paths/BookStep.cpp": {
+        "lines": 1669,
+        "sha256": "bcec64277509f3c8809c6ffce56328cd8e172e676568c7561270a6805d09bfff"
+      },
+      "src/libxrpl/tx/invariants/InvariantCheck.cpp": {
+        "lines": 1350,
+        "sha256": "c205e049bc5438e34e9541acad56ac0ce3712f833c55b354ab85501ba7d9fcf9"
+      },
+      "src/libxrpl/ledger/helpers/TokenHelpers.cpp": {
+        "lines": 1633,
+        "sha256": "5dcfc9e93ae74b12717c43c4c7b1d7e54073229893a6d7e5d5e910186e4081b1"
+      },
+      "include/xrpl/tx/paths/detail/Steps.h": {
+        "lines": 705,
+        "sha256": "de93ea8e14220522fc62be38fcb508c9775e869ed7f06197faf4dbfcca6ef83a"
+      },
+      "include/xrpl/tx/paths/detail/StrandFlow.h": {
+        "lines": 877,
+        "sha256": "a588ad8501ee7f5b78cf0e308ec43094798cae842150ded62e18cf72b52d74f6"
+      },
+      "include/xrpl/tx/invariants/InvariantCheck.h": {
+        "lines": 484,
+        "sha256": "575b989a8d038653bd27f02bfbdbe8d749db8d562bcce9203ca3cf459fea9b60"
+      },
+      "include/xrpl/protocol/XRPAmount.h": {
+        "lines": 300,
+        "sha256": "94ed0580848b559ea864ee11b0407b5409370055adbdb19f409547ce45be0aee"
+      },
+      "include/xrpl/basics/MathUtilities.h": {
+        "lines": 122,
+        "sha256": "d608a669e768552e3d5a9bfa2736e565d66e60ad0588ee09e746b4060635c1ce"
+      }
+    },
+    "fix.patch": {
+      "lines": 327,
+      "sha256": "19bc7c61b1e153100c87497308f46d67a7d708476319bbf5c899ecdcbedcf3b6"
+    }
+  },
+  "sources": [
+    "https://xrpl.org/blog/2026/vulnerabilitydisclosurereport-bug-20261009",
+    "https://verialabs.com/blog/biggest-hack-in-crypto-history/",
+    "https://xrpl.org/docs/concepts/consensus-protocol/invariant-checking",
+    "https://cryptoslate.com/ai-discovers-xrp-ledger-flaw-that-could-mint-18-trillion-tokens-and-put-94-billion-market-at-risk/",
+    "https://cointelegraph.com/news/xrp-ledger-defends-emergency-patch-for-unlimited-xrp-bug"
+  ],
+  "retrieved": "2026-12-16"
+}
