@@ -1,15 +1,3 @@
-Jolt PoC — nguyên văn từ https://github.com/verialabs/Jolt-PoC (thư mục poc/)
-
-Kết quả: honest.bin verify OK (is_seven(6) == false), poc.bin verify OK (is_seven(6) == true)
-→ soundness của ZK mode bị phá hoàn toàn, verifier không sửa gì.
-
-File nhị phân không copy vào đây (giữ link):
-  poc/honest.bin                  66.082 bytes
-  poc/poc.bin                     66.082 bytes
-  poc/verifier_preprocessing.bin 117.871 bytes
-  https://github.com/verialabs/Jolt-PoC/blob/main/poc/honest.bin
-  https://github.com/verialabs/Jolt-PoC/blob/main/poc/poc.bin
-  https://github.com/verialabs/Jolt-PoC/blob/main/poc/verifier_preprocessing.bin
 
 ================================================================================
 README.md (root of verialabs/Jolt-PoC)
