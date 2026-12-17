@@ -1,13 +1,14 @@
-Aleo / snarkVM — bản vá (fix, nguyên văn)
+Aleo / snarkVM — the real fix, verbatim
 
 commit : d8cd2684a5ce9bdcdb40be6cc05e004cbf0cbc1a  "Update sponge usage"  (2026-05-01)
 parent : 51dca64857c08d33489b3255e3c908cde82651a6
-file   : algorithms/src/polycommit/sonic_pc/mod.rs   (+22 −12)
+file   : algorithms/src/polycommit/sonic_pc/mod.rs   (+22 -12)
 url    : https://github.com/ProvableHQ/snarkVM/commit/d8cd2684a5ce9bdcdb40be6cc05e004cbf0cbc1a
 
-Ý nghĩa: absorb witness của từng query group vào sponge TRƯỚC khi bóp randomizer, ở cả prover
-(batch_open) và verifier (batch_check). Cách làm: clone sponge -> absorb proof[0..=i] -> bóp
-randomizer từ bản clone; đồng thời vẫn bóp một giá trị từ sponge gốc để giữ nguyên số vòng squeeze.
+What it changes: absorb the witness of each query group into the sponge BEFORE squeezing the randomizer, on
+both sides — prover (batch_open) and verifier (batch_check). The pattern is: clone the sponge -> absorb
+proof[0..=i] -> squeeze the randomizer from the clone, while still squeezing one value from the original
+sponge so the number of squeeze rounds stays the same.
 
 ================================================================================
 diff --git a/algorithms/src/polycommit/sonic_pc/mod.rs b/algorithms/src/polycommit/sonic_pc/mod.rs
@@ -82,16 +83,18 @@ index 251ae6b4f3..3fd0375e1b 100644
          let result = Self::check_elems(vk, combined_comms, combined_witness, combined_adjusted_witness);
 
 ================================================================================
-Vì sao fix này đủ
+Why this fix is sufficient
 ================================================================================
 
-Trước: rho_1..rho_k và xi_i,j được bóp từ sponge chỉ chứa commitment/evaluation công khai, chưa hề
-chứa W_j. Prover biết hết các hệ số này trước khi chọn W_j, nên chỉ cần giải:
+Before: rho_1..rho_k and xi_i,j were squeezed from a sponge holding only public commitments and
+open evaluations, never W_j. The prover knew all those coefficients before choosing W_j, so it only had to
+solve:
 
     target      = vk.g * combined_value - combined_commitment
     witness_0   = target * (r_0 * (z_0 - z_1))^-1
     witness_1   = -witness_0 * (r_0 / r_1)
     witness_2   = 0
 
-Sau: W_j nằm trong sponge trước khi bóp rho_{j+1} và xi_{i,j+1}, nên prover không thể chọn witness
-sau khi biết hệ số; witness sai sẽ làm lệch phương trình pairing tổng với xác suất overwhelming.
+After: W_j is in the sponge before rho_{j+1} and xi_{i,j+1} are squeezed, so the prover cannot choose the
+witness after learning the coefficients; a wrong witness breaks the combined pairing equation with
+overwhelming probability.

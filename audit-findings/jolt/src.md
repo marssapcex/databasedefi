@@ -1,19 +1,20 @@
-Jolt — mã lỗi (vulnerable source, verbatim)
+Jolt — vulnerable source, verbatim
 
 repo   : https://github.com/a16z/jolt
-commit : 78807efcd1f7a5279da4e8ebfa00f7c30d572afa  (commit mà PoC pin, trước khi vá)
-license: xem repo
+commit : 78807efcd1f7a5279da4e8ebfa00f7c30d572afa  (the commit the PoC pins, pre-fix)
+license: see the repo
 
-File 1: crates/jolt-verifier/src/stages/stage8/verify.rs  (413 dòng, nguyên văn)
-  - dòng 137: PCS::verify_zk(&joint_commitment, pcs_opening_point.as_slice(), …)  -> KHÔNG truyền value
-  - dòng 147: PCS::bind_zk_opening_inputs(...)  -> point chỉ append vào transcript SAU khi verify_zk chạy
-  - dòng ~203: PCS::verify(...) (đường transparent) -> truyền joint_claim, đúng
+File 1: crates/jolt-verifier/src/stages/stage8/verify.rs  (413 lines, verbatim)
+  - line 137: PCS::verify_zk(&joint_commitment, pcs_opening_point.as_slice(), ...)  -> does NOT pass a value
+  - line 147: PCS::bind_zk_opening_inputs(...)  -> the point is appended to the transcript only AFTER
+              verify_zk has run
+  - line ~203: PCS::verify(...) (the transparent path) -> passes joint_claim, correct
 
-File 2: crates/jolt-dory/src/scheme.rs  (691 dòng, nguyên văn)
-  - open_zk / verify_zk: wrapper của Jolt gọi xuống dory-pcs
+File 2: crates/jolt-dory/src/scheme.rs  (691 lines, verbatim)
+  - open_zk / verify_zk: Jolt's wrapper, delegating down to dory-pcs
 
-Ngoài ra: đoạn code quyết định nằm trong dependency dory-pcs (verify_evaluation_proof),
-copy nguyên văn từ write-up ở dưới cùng file này.
+Also: the decisive code lives in the dory-pcs dependency (verify_evaluation_proof), copied verbatim from the
+write-up at the end of this file.
 
 ================================================================================
 FILE 1/2 — crates/jolt-verifier/src/stages/stage8/verify.rs
@@ -1130,7 +1131,7 @@ mod tests {
 }
 
 ================================================================================
-dory-pcs (dependency) — verify_evaluation_proof, chỗ đọc e2 từ proof (nguyên văn từ write-up)
+dory-pcs (dependency) — verify_evaluation_proof, where e2 is read out of the proof (verbatim from the write-up)
 ================================================================================
 
 #[cfg(feature = "zk")]

@@ -259,7 +259,7 @@ echo "== cargo run (ZK, unpatched verifier) =="
 cargo +1.95 run --release --manifest-path poc/Cargo.toml --features zk
 
 ================================================================================
-patch.diff (patch đi kèm PoC — vá univariate-skip / expected_output_claim, mảnh ghép còn lại)
+patch.diff (the patch shipped with the PoC — fixes the univariate-skip / expected_output_claim side, the other half of the exploit)
 ================================================================================
 
 diff --git a/jolt-core/src/subprotocols/univariate_skip.rs b/jolt-core/src/subprotocols/univariate_skip.rs

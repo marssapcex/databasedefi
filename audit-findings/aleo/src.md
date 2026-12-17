@@ -1,21 +1,20 @@
-Aleo — mã lỗi (vulnerable source, verbatim)
+Aleo — vulnerable source, verbatim
 
 repo   : https://github.com/ProvableHQ/snarkVM
-commit : 51dca64857c08d33489b3255e3c908cde82651a6  (commit cha, ngay trước bản vá "Update sponge usage")
-file   : algorithms/src/polycommit/sonic_pc/mod.rs   (795 dòng, nguyên văn bên dưới)
-         algorithms/src/snark/varuna/varuna.rs        (chỗ gọi, trích 118 dòng cuối verify_batch)
+commit : 51dca64857c08d33489b3255e3c908cde82651a6  (parent commit, right before the "Update sponge usage" fix)
+file   : algorithms/src/polycommit/sonic_pc/mod.rs   (795 lines, verbatim below)
+         algorithms/src/snark/varuna/varuna.rs        (caller; the last 118 lines around verify_batch)
 
-Lỗi: trong batch_check (sonic_pc/mod.rs) và batch_open, verifier bóp randomizer rho_j và các
-challenge xi_i,j từ sponge fs_rng, nhưng KHÔNG hề absorb witness W_j = proof.w (hay proof.0[i]) vào
-sponge trước khi bóp. Prover biết trước mọi hệ số ngẫu nhiên -> dựng được witness làm thoả phương
-trình pairing tổng, dù từng khai triển là sai.
+The bug: in batch_check (sonic_pc/mod.rs) and batch_open the verifier squeezes the randomizers rho_j and the
+challenges xi_i,j from the sponge fs_rng, but never absorbs the witness W_j = proof.w (proof.0[i]) into the
+sponge before squeezing. The prover therefore knows every random coefficient in advance and can build a
+witness that satisfies the combined pairing equation even though every individual opening is false.
 
   - sonic_pc/mod.rs:291  batch_open
-  - sonic_pc/mod.rs:349  batch_check      <- randomizer = fs_rng.squeeze_...()  (không absorb proof.0[i])
-  - sonic_pc/mod.rs:588  accumulate_elems <- bóp xi_i,j, đọc p (W_j) nhưng không absorb
-  - varuna/varuna.rs:~1057  chỗ sponge đã hấp thụ hết commitment round 1-5 + evaluations rồi mới
-                            gọi SonicKZG10::check_combinations
-
+  - sonic_pc/mod.rs:349  batch_check      <- randomizer = fs_rng.squeeze_...()  (no absorb of proof.0[i])
+  - sonic_pc/mod.rs:588  accumulate_elems <- squeezes xi_i,j, reads p (W_j) but never absorbs it
+  - varuna/varuna.rs:~1057  where the sponge has already taken the round 1-5 commitments + evaluations
+                            before calling SonicKZG10::check_combinations
 ================================================================================
 FILE — algorithms/src/polycommit/sonic_pc/mod.rs   (@ 51dca64857)
 ================================================================================
@@ -817,7 +816,7 @@ mod tests {
 }
 
 ================================================================================
-algorithms/src/snark/varuna/varuna.rs — phần cuối verify_batch (chỗ gọi check_combinations)
+algorithms/src/snark/varuna/varuna.rs — tail of verify_batch (the call site of check_combinations)
 ================================================================================
 
                 Self::absorb_labeled_with_sums(

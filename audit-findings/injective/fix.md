@@ -1,17 +1,17 @@
-Injective — bản vá thật
+Injective — the real fix
 Commit: https://github.com/InjectiveFoundation/injective-core/commit/11e38de6ba6aa6310b5bba55b8ca23ee07c83332
-"Release of new version" (2025-12-03) → tag v1.17.1, kèm upgrade module v1.17.1 để chain nâng cấp bằng
-governance (proposal 601 trên mainnet, vote 2025-12-01).
+"Release of new version" (2025-12-03) -> tag v1.17.1, with a v1.17.1 upgrade module so live chains upgrade
+through governance (mainnet proposal 601, vote 2025-12-01).
 
-Vá đúng một chỗ: MsgBatchUpdateOrders.ValidateBasic gọi ValidateSpotMarketOrder /
-ValidateDerivativeMarketOrder / ValidateBinaryOptionsMarketOrder cho ba mảng market order — cả ba
-helper mới đều gọi order.ValidateBasic(sender) → OrderInfo.ValidateBasic → CheckValidSubaccountIDOrNonce.
-Ba msg lẻ (MsgCreateSpotMarketOrder, MsgCreateDerivativeMarketOrder, MsgCreateBinaryOptionsMarketOrder)
-được refactor sang cùng helper nên logic post-only/conditional giữ nguyên.
+It fixes exactly one thing: MsgBatchUpdateOrders.ValidateBasic now calls ValidateSpotMarketOrder /
+ValidateDerivativeMarketOrder / ValidateBinaryOptionsMarketOrder over the three market-order arrays, and all
+three new helpers end in order.ValidateBasic(sender) -> OrderInfo.ValidateBasic -> CheckValidSubaccountIDOrNonce.
+The three standalone messages (MsgCreateSpotMarketOrder, MsgCreateDerivativeMarketOrder,
+MsgCreateBinaryOptionsMarketOrder) were refactored onto the same helpers, so the post-only / conditional
+logic is unchanged.
 
-Phần còn lại của diff (CHANGELOG, upgrade.go, app/upgrade.go, interchaintest go.mod/go.sum) là đóng gói
-release, không liên quan lỗi.
-
+The rest of the diff (CHANGELOG, upgrade.go, app/upgrade.go, interchaintest go.mod/go.sum) is release
+packaging, unrelated to the bug.
 ================================================================================
 git show 11e38de6ba
 

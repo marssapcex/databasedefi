@@ -1,12 +1,11 @@
-Injective PoC — nguyên văn từ repo disclosure
-https://github.com/injective-wall-of-shame/bug-any-account-ordering (nhánh main, 2026-03-11)
+Injective PoC — verbatim from the disclosure repo
+https://github.com/injective-wall-of-shame/bug-any-account-ordering (branch main, 2026-03-11)
 
-Repo gồm README.md (bài công bố), report.md (báo cáo kỹ thuật) và thư mục poc/.
-File dưới đây là toàn bộ poc/README.md và poc/main.go, copy nguyên văn.
+The repo holds README.md (the disclosure post), report.md (the technical report) and the poc/ folder.
+Below is the whole of poc/README.md and poc/main.go, copied verbatim.
 
-Kết quả trên devnet: user1 100000010002500000000000000, user2 99999989995000000000000000
-(18 chữ số thập phân; user2 mất USDT, user1 nhận USDT và giữ FAKE vô giá trị).
-
+Devnet result: user1 100000010002500000000000000, user2 99999989995000000000000000
+(18 decimals; user2 loses USDT, user1 receives it and keeps the worthless FAKE).
 ================================================================================
 poc/README.md
 

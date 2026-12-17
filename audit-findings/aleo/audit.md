@@ -275,7 +275,7 @@ Timeline
 
 PoC
 
-The Rust test that builds the forged transaction is in poc.md, nguyên văn.
+The Rust test that builds the forged transaction is in poc.md, verbatim.
 Entry point: `forge_credits_transfer_public_from_context()` — a `#[test]` (ignored by default) that takes a
 honest `credits.aleo transfer_public` transaction from a context JSON, rewrites its future output to pay the
 attacker, forges the Varuna proof with `forge_varuna_proof_concrete()`, and writes a broadcastable forged

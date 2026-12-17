@@ -1,5 +1,5 @@
 poc_change_pubkey_fee_credited_without_user_debit_when_pub_nonce_mismatch.rs
-(copy nguyên văn, không sửa — chạy trong zkSync Lite repo: https://github.com/matter-labs/zksync)
+(copied verbatim, unedited — runs inside the zkSync Lite repo: https://github.com/matter-labs/zksync)
 
 use num::{BigUint, ToPrimitive};
 use zksync_crypto::franklin_crypto::bellman::pairing::bn256::{Bn256 as Engine, Fr};

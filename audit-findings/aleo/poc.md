@@ -1,17 +1,17 @@
-Aleo PoC — forged credits.aleo transfer, nguyên văn từ write-up
+Aleo PoC — forged credits.aleo transfer, verbatim from the write-up
 https://verialabs.com/blog/forging-transactions-on-aleo/
 
-Đây là test Rust (chạy trong snarkOS) dựng một giao dịch `credits.aleo::transfer_public` giả:
-lấy giao dịch honest, sửa future output để trả tiền cho attacker, rồi tự dựng Varuna proof
-(`forge_varuna_proof_concrete`) vì verifier đã bóp randomizer/challenge trước khi absorb witness.
+This is a Rust test (run inside snarkOS) that builds a fake `credits.aleo::transfer_public` transaction: it
+takes an honest transaction, rewrites the future output so the payment goes to the attacker, and forges the
+Varuna proof itself (`forge_varuna_proof_concrete`) because the verifier squeezes the randomizers and
+challenges before absorbing the witness.
 
-Không có PoC riêng trong repo public của Veria Labs (đã kiểm tra danh sách repo của `verialabs`
-và tìm code `SNARKOS_FORGE_CONTEXT` / `forge_credits_transfer_public_from_context`: không có kết quả);
-mã dưới đây là bản duy nhất được công bố, nằm trong bài blog.
+There is no separate PoC in Veria Labs' public repos (checked every repo of `verialabs` and searched for
+`SNARKOS_FORGE_CONTEXT` / `forge_credits_transfer_public_from_context`: no result); the code below is the
+only published version, taken from the blog post.
 
-Ghi chú: blog render mỗi dòng code thành một paragraph nên có blank-line thừa; đã bỏ các dòng trống
-đó, phần chữ code giữ nguyên như bài đăng.
-
+Note: the blog renders every code line as its own paragraph, so the text carried spurious blank lines; those
+blank lines were removed, the code itself is unchanged.
 ```rust
 use super::*;
 use console::{

@@ -1,14 +1,12 @@
-Jolt / Dory — bản vá (fix, nguyên văn)
+Jolt / Dory — the real fix, verbatim
 
-Có 2 mức: vá ở Dory (thư viện, bản vá thật đã merge) và vá ở Jolt (bind point vào transcript).
-Bản vá chính thức: dory-pcs 0.4.0 (PR #23) + jolt nâng dependency lên dory-pcs 0.4.0 (PR #1664).
+Two layers: the Dory library fix (merged) and the Jolt-side binding of the point into the transcript.
+Shipped as dory-pcs 0.4.0 (PR #23) plus Jolt bumping its dependency to dory-pcs 0.4.0 (PR #1664).
 
-  https://github.com/a16z/dory/pull/23   fix: bind opening point in ZK evaluation proofs   (merged 2026-07-03, diff 2.159 dòng)
+  https://github.com/a16z/dory/pull/23   fix: bind opening point in ZK evaluation proofs   (merged 2026-07-03, 2,159-line diff)
   https://github.com/a16z/jolt/pull/1664 chore(deps): bump dory-pcs to 0.4.0               (merged 2026-07-03)
-
-
 ================================================================================
-1. Bản vá thật — CHANGELOG của dory-pcs 0.4.0, mục Security (nguyên văn)
+1. The real patch — dory-pcs 0.4.0 CHANGELOG, Security section (verbatim)
 ================================================================================
 
 ### Security
@@ -38,7 +36,7 @@ Bản vá chính thức: dory-pcs 0.4.0 (PR #23) + jolt nâng dependency lên do
 
 
 ================================================================================
-2. Bản vá phía Jolt — bind opening point vào transcript (nguyên văn từ write-up)
+2. The Jolt-side patch — bind the opening point into the transcript (verbatim from the write-up)
 ================================================================================
 
 --- a/crates/jolt-dory/src/scheme.rs
@@ -70,12 +68,12 @@ verify at wrong point   = Err(VerificationFailed)
 
 
 ================================================================================
-3. Vì sao fix này đủ
+3. Why this fix is sufficient
 ================================================================================
 
-Điểm mấu chốt: proof phải được ràng buộc với đúng point mà verifier kiểm tra.
-- Kiểu Jolt-side: append point vào transcript trước khi Dory rút challenge -> proof sinh ở point khác sẽ
-  lệch transcript -> bị reject.
-- Kiểu Dory-side (0.4.0): ZK final check được làm lại theo đúng Dory gốc (Fold-Scalars §4.1 rồi
-  Scalar-Product §3.1), nên hệ số của point (s1_acc/s2_acc) được ghim vào witness đã commit; bỏ luôn
-  các blind r_final1/r_final2 vốn là bậc tự do còn lại.
+The point: the proof has to be bound to the exact point the verifier checks.
+- Jolt-side: append the point to the transcript before Dory draws its challenges -> a proof produced at a
+  different point drifts from the transcript and is rejected.
+- Dory-side (0.4.0): the ZK final check is redone the original Dory way (Fold-Scalars §4.1 then
+  Scalar-Product §3.1), so the point coefficients (s1_acc/s2_acc) are pinned into the committed witness, and
+  the blinds r_final1/r_final2 — the remaining degrees of freedom — are dropped.

@@ -7,7 +7,7 @@ type  : accounting-invariant break inside the zk-circuit (tx_valid vs mutation-v
 src   : https://github.com/matter-labs/zksync
         https://github.com/matter-labs/zksync/blob/master/core/lib/circuit/src/circuit.rs
         fn change_pubkey_offchain ~L1901 · fn execute_op ~L788 · fn synthesize ~L111
-        PoC: file src.md, cùng thư mục này
+        PoC: file src.md, same folder
 
 
 Disclosure note: This writeup describes a bug  in a validity-rollup circuit that can violate conservation of value. It was reported via @immunefi in September 2025 and ended up being awarded $200,000. It's already patched by the Matter Labs team. No user funds were affected. The bug is inside the zkSync Lite repo here.
@@ -268,7 +268,7 @@ PoC
 
 I build a block witness with a ChangePubKeyOffchain where pub_nonce in the pubdata/op_data is 1 even though the account's nonce is 0. That keeps tx_valid true but prevents the first‑chunk mutation from happening, so the user isn't debited and the nonce doesn't increment. I include the same signed CPk twice to show it can be replayed because the nonce never changes. The circuit synthesizes successfully (no unsatisfied constraints), the operator's balance increases by 2 × fee, and the user's balance and nonce stay exactly the same; the pre‑fees root equals the initial root (no mutation), and the post‑fees root differs (operator credited).
 
-PoC code: src.md (poc_change_pubkey_fee_credited_without_user_debit_when_pub_nonce_mismatch.rs), giữ nguyên văn.
+PoC code: src.md (poc_change_pubkey_fee_credited_without_user_debit_when_pub_nonce_mismatch.rs), verbatim.
 
 Output
 

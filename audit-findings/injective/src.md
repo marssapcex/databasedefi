@@ -1,14 +1,13 @@
-Injective — injective-core v1.17.0, mã lỗi nguyên văn
-Nguồn: https://github.com/InjectiveFoundation/injective-core (tag v1.17.0, release 2025-11-11)
-Bản sửa: v1.17.1 (commit 11e38de6ba, 2025-12-03) — xem fix.md
+Injective — injective-core v1.17.0, vulnerable code verbatim
+Source: https://github.com/InjectiveFoundation/injective-core (tag v1.17.0, released 2025-11-11)
+Fixed in: v1.17.1 (commit 11e38de6ba, 2025-12-03) — see fix.md
 
-Đường dẫn đầy đủ của từng file trong repo:
+Full path of each file inside the repo:
   injective-chain/modules/exchange/types/v2/msgs.go
   injective-chain/modules/exchange/types/common_utils.go
   injective-chain/modules/exchange/keeper/general_msg_server.go
 
-Mỗi khối dưới đây copy nguyên văn theo đúng số dòng của tag v1.17.0, không sửa gì.
-
+Every block below is copied verbatim at the exact line numbers of tag v1.17.0, nothing edited.
 ================================================================================
 msgs.go L351-455 — SpotOrder / OrderInfo / DerivativeOrder ValidateBasic (ownership check lives here)
 
