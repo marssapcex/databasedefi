@@ -119,7 +119,11 @@ mask() { printf '%s' "$1" | sed -E 's#(/v2/)[^/]+#\1***#; s#(apikey=)[^&]+#\1***
 git_sync() {  # $1 = message
   [ -z "$REPO" ] && return 0
   git -C "$OUT" rev-parse --git-dir >/dev/null 2>&1 || git -C "$OUT" init -q
-  git -C "$OUT" remote get-url origin >/dev/null 2>&1 || git -C "$OUT" remote add origin "$REPO"
+  if git -C "$OUT" remote get-url origin >/dev/null 2>&1; then
+    [ "$(git -C "$OUT" remote get-url origin)" = "$REPO" ] || git -C "$OUT" remote set-url origin "$REPO"
+  else
+    git -C "$OUT" remote add origin "$REPO"
+  fi
   git -C "$OUT" add -A >/dev/null 2>&1
   git -C "$OUT" -c user.name="${GIT_NAME:-trace-bot}" -c user.email="${GIT_EMAIL:-trace@local}" \
       commit -q -m "$1" >/dev/null 2>&1
