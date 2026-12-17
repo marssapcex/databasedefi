@@ -107,7 +107,10 @@ search with a revert (`BAL#004`, division by zero) as the signal, geometric ladd
 decades of state in twenty swaps, and the per-instance constants emitted into a constructor that does the
 whole theft before the deployment transaction is a minute old. It closes with the search problem in its
 three regimes (a pinned band, a ratio, a structural predicate), eighteen concrete audit checks, the fix
-patterns, and three runnable scripts that reproduce the arithmetic. Purely technical: no identities, no biography, no legal history.
+patterns, three runnable scripts that reproduce the arithmetic, and a ranked source list that flags where
+the public accounts disagree — the "65 identical cycles" that were 65 fee transfers, the "six networks"
+that were nine, the per-chain loss splits no two trackers share. Purely technical: no identities, no
+biography, no legal history.
 
 ## Conventions
 - [`audit-findings/orchard`](audit-findings/orchard/audit.md) — Zcash Orchard pool (`halo2_gadgets`, found 2026-05-29, fixed at NU6.2 block 3,364,600; GHSA-ww9q-8r59-xv46 / CVE-2026-54496, CVSS 9.3): the variable-base scalar-mul gadget wrote the incomplete-addition base with `assign_advice` instead of `copy_advice`, so `q_mul_2` enforced only that `(x_p, y_p)` was *constant* across the loop and never that it was `g_d` — a prover could pick a wrong `nk`, derive the wrong `ivk` honestly, then solve a base `B' = [ivk⁻¹] pk_d` that satisfies the diversified-address check anyway, giving a fresh nullifier per wrong `nk` and unbounded, undetectable counterfeit inside the pool (bounded only by the turnstiles on exit). Fix: [fix.md](audit-findings/orchard/fix.md) (commit `d8e48ef`, two `copy_advice` calls + `CircuitVersion` to keep the old verifying key for sync). Source: [src.md](audit-findings/orchard/src.md) · [poc.md](audit-findings/orchard/poc.md) (no public counterfeiting PoC; the fix's regression test proves the gap is exactly two copy constraints).
