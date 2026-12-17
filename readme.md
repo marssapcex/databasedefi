@@ -5,7 +5,7 @@ This repository hosts two security-research corpora. The protocol contracts, tes
 | | Corpus | Contents | Size |
 |---|---|---|---|
 | 1 | [`evm-hack-analyses/`](evm-hack-analyses/README.md) | incident write-ups, one folder per hack — what happened, why the code broke, what it cost | **982** incidents, `2017-07` → `2026-12` |
-| 2 | [`audit-findings/`](audit-findings/xrp/audit.txt) | pre-patch vulnerable code + PoC, copied verbatim | 1 project (`xrp`) |
+| 2 | [`audit-findings/`](audit-findings/xrp/audit.txt) | write-up + PoC, copied verbatim | 2 projects (`xrp`, `zkfreebug`) |
 
 ## 1. Incident analyses — `evm-hack-analyses/`
 
@@ -20,6 +20,7 @@ Coverage by year (2025 and 2026 have their own sections in the index): 2017–20
 One folder per project, at most two files: `audit.txt` (title, date, src links, the full write-up) and `src.txt` (PoC README, Dockerfile, snapshot and `poc.py`, copied verbatim — nothing rewritten).
 
 - [`audit-findings/xrp`](audit-findings/xrp/audit.txt) — XRP Ledger (`rippled`/`xrpld` 3.4.0, fixed 3.4.1, Sep 2026): unchecked 64-bit overflow in the payment engine, chained with the `XRPNotCreated` invariant → 18,446,744,073,709.551872 XRP mintable in one payment. Code and PoC: [src.txt](audit-findings/xrp/src.txt).
+- [`audit-findings/zkfreebug`](audit-findings/zkfreebug/audit.txt) — zkSync Lite circuit, Sep 2025 ($200,000, Immunefi): `ChangePubKeyOffchain` with a mismatched `pub_nonce` is still `tx_valid`, so the fee accrues and is credited to the operator while the user is never debited — repeatable because the nonce never increments. PoC: [src.txt](audit-findings/zkfreebug/src.txt).
 
 ## Conventions
 
