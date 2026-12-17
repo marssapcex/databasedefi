@@ -129,11 +129,11 @@ What would settle it: the report itself, or one commit hash from the finder. Wha
 the write-up more carefully. I checked the four commits I could reach (`117a194b73`, `6f88587652`, `0f417199`,
 `d9147d7a77`) and the function's presence is unambiguous across them — 0, 0, 11, 11 occurrences.
 
-This matters for the vlog because the natural narration ("they patched something adjacent, the bug survived, they
-found another way in") is the *better story* and it is the one the write-up tells. The code says the adjacent
+This matters because the natural narration ("they patched something adjacent, the bug survived, they found
+another way in") is the *better story* and it is the one the write-up tells. The code says the adjacent
 patch contained the actual containment. I would rather show the check and let the correction be the interesting
-part — a near miss in the report's own reconstruction is exactly the kind of detail that separates a vlog from a
-summary.
+part — a near miss in the report's own reconstruction is exactly the kind of detail that separates a careful reading
+from a summary.
 
 ================================================================================
 §5  What a correct implementation would have had to do (ours, not Solana's)
@@ -174,6 +174,6 @@ is eight lines that will never fire in normal operation, and it is the entire se
 zero-copy account model. When you review a runtime that stops copying, the first question is "who validates the
 pointers now", and the answer must be a check on an identity the untrusted side cannot write.
 
-For the vlog: this is the episode without a victim, and the discipline is to say so in the first thirty seconds.
-The story is strong enough without inflation — a program writing eight bytes into its own heap, and a runtime
+For the record: this is the entry without a victim, and the discipline is to say so first. The finding is
+strong enough without inflation — a program writing eight bytes into its own heap, and a runtime
 that turns that into the validator's return address.

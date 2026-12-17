@@ -316,8 +316,8 @@ mapped. ROP, then code execution.
     calculating thread stack and ROPgadgets. However, there are well-established approaches in weaponizing such
     PoCs into exploits, and we leave this as an exercise for interested readers.
 
-That is a fair statement of a reachability demo, and it is what the vlog should say out loud: the published code
-proves the primitive, not the intrusion. There is no stolen key, no drained account, no validator log to show.
+That is a fair statement of a reachability demo, and it should be quoted as such: the published code proves the
+primitive, not the intrusion. There is no stolen key, no drained account, no validator log to show.
 
 ================================================================================
 §6  What we did not reproduce, and why the PoC as published cannot run on the last tree

@@ -83,7 +83,7 @@ guessed at.
     2025-06-25         postmortem: solana.com/news/post-mortem-june-25-2025
     2025-06-26         technical write-up + public PoC (randomsleep/agave@04a9559)
 
-Context the postmortem provides and that the vlog should repeat: mints that had initialised confidential
+Context the postmortem provides: mints that had initialised confidential
 transfers (PYUSD, AUSD, USDG) had **not** enabled them for end users, and no exploit is known. The gap between
 report (06-10) and switch-off (06-19) is nine days — longer than April's 30 hours, and the reason is structural:
 in April a validator upgrade was enough, in June the same program had to be turned off at a coordinated epoch
