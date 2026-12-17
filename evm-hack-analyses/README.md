@@ -639,6 +639,11 @@ Batches: **2017–2018** (5 incidents), **2020** (9 incidents), **2021** (37 inc
 | [`2024-12-Moonhacker_exp`](2024-12-Moonhacker_exp/analysis.md) | MoonHacker Vault Optimism | 23 Dec 2024, ~$318.9K (109K USDC PoC) |
 | [`2024-12-Pledge_exp`](2024-12-Pledge_exp/analysis.md) | Pledge BSC | Dec 2024, ~$15K |
 | [`2024-12-SlurpyCoin_exp`](2024-12-SlurpyCoin_exp/analysis.md) | SlurpyCoin BSC | ~18 Dec 2024, ~$3K (7.41 BNB PoC) |
+
+## 2025
+
+| Folder | Incident | Primary vulnerability | Sources |
+|---|---|---|---|
 | [`2025-01-98Token_exp`](2025-01-98Token_exp/analysis.md) | 98Token BSC | 4 Jan 2025, ~28K USDT |
 | [`2025-01-AIXBTForcedSwap_exp`](2025-01-AIXBTForcedSwap_exp/analysis.md) | AIXBT forced-swap Base | Jan 2025, ~13.6K USDC |
 | [`2025-01-Ast_exp`](2025-01-Ast_exp/analysis.md) | AST Token BSC | 21 Jan 2025, ~$65K (65K BUSD) |
@@ -805,6 +810,11 @@ Batches: **2017–2018** (5 incidents), **2020** (9 incidents), **2021** (37 inc
 | [`2025-11-Moonwell_exp`](2025-11-Moonwell_exp/analysis.md) | Moonwell Base | Nov 2025, ~$1M (~$88K single tx) |
 | [`2025-12-RibbonMarginPool_exp`](2025-12-RibbonMarginPool_exp/analysis.md) | Ribbon Finance MarginPool ETH | 14 Dec 2025, ~$2.7M |
 | [`2025-12-yETH_exp`](2025-12-yETH_exp/analysis.md) | yETH weighted stableswap ETH | Dec 2025, ~$9M (2,587 ETH-eq) |
+
+## 2026
+
+| Folder | Incident | Primary vulnerability | Sources |
+|---|---|---|---|
 | [`2026-01-MTToken_exp`](2026-01-MTToken_exp/analysis.md) | MTToken — BSC / 74,937,080 / Jan 2026 (fork at 74,937,079) | ~36,995.24 USDT net pool loss (gross USDT pulled from pair: ~226,722.24 USDT, the rest recycled to repay the f… |
 | [`2026-01-PRXVT_exp`](2026-01-PRXVT_exp/analysis.md) | PRXVT — Base / 40,229,653 (PoC forks at 40,229,652) / January 2026 | ~32.8 ETH (drain of the PRXVT staking reward reserve; reward reserve at the fork block ≈ 2,493,223 PRXVT) |
 | [`2026-01-SPRK_exp`](2026-01-SPRK_exp/analysis.md) | SPRK — Ethereum | ~$14.6K (alerter); PoC ~4.5 ETH net at attack-block reserve |
