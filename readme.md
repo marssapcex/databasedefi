@@ -80,18 +80,25 @@ manufactures and the answer has to be *solved*, not fuzzed. Two incidents:
   arithmetic shows one unit of `deltaL` moves the price **74× further** than the remaining distance to
   the boundary, which is why a band of amounts works and not just one.
 - **Balancer V2, Composable Stable Pools** (2025-11-03, ~$128M — $128M–$128.6M per PeckShield / Check
-  Point / DefiLlama, ">$125M including forks" per BlockSec). `BaseGeneralPool._swapGivenOut` upscales
-  the caller's **requested output** with `_upscale`, which floors — before the invariant is solved — while
-  `StableMath._calcInGivenOut` adds a deliberate `+1` safety unit on the input. Both are one unit of
-  1e18 fixed point, so at the corner they cancel, and a fee-paying swap that should be `D`-increasing
-  undercharges instead. The damage is a function of the balance: one unit costs ~1e-17 % of `D` against a
-  nine-token balance and **3.85%** against a nine-wei one, which is why the attack begins by draining the
-  pool (a `batchSwap` flash-swap of BPT plus an `exitSwap`) and why the affected set was
-  *exact-out ∧ rate-provider ∧ low-liquidity*.
+  Point / DefiLlama, ">$125M including forks" per BlockSec). The caller's **requested output** is passed
+  through `ScalingHelpers._upscale`, which is `FixedPoint.mulDown` — it floors, before the invariant is
+  solved — and the same assignment exists in **two** paths, `BaseGeneralPool._swapGivenOut` and
+  `ComposableStablePool._swapWithBpt` (`swapRequest.amount = _upscale(swapRequest.amount, …)`). So the
+  pool solves with, and later charges for, a number smaller than the one it was asked to pay: at
+  `a = 17` wei against the on-chain wstETH factor it sees `21` where `21.0741` was requested. The floor
+  is invisible in amounts because the exact-out BPT charge rounds **up** three times
+  (`StableMath._calcTokenInGivenExactBptOut`: `divUp` / `mulUp` / `divUp`), which cancels it — so the
+  fingerprint is not conservation but storage consistency, `D_stored ≤ D(balances_true)`. The damage is
+  `1/(n·b)` in the balance, not the increment: one unit costs ~1e-17 % of `D` against a nine-token
+  balance and **3.85%** against a nine-wei one, which is why the attack opens by draining the pool (an
+  `exitSwap` plus a flash-swapped BPT `batchSwap`) and why the affected set was
+  *exact-out ∧ rate-provider ∧ low-liquidity* — the defect had been live since a 2021-07-16 override of
+  `_scalingFactor()`, the only way `_upscale` can lose precision.
 
-It closes with the search problem in its three regimes (a pinned band, a ratio, a structural predicate),
-twelve concrete audit checks, the fix patterns, and two runnable scripts that reproduce the arithmetic.
-Purely technical: no identities, no biography, no legal history.
+It then puts the two side by side — a **decision** taken on one comparison versus an **error that
+cancels** — and closes with the search problem in its three regimes (a pinned band, a ratio, a structural
+predicate), fourteen concrete audit checks, the fix patterns, and three runnable scripts that reproduce
+the arithmetic. Purely technical: no identities, no biography, no legal history.
 
 ## Conventions
 - [`audit-findings/orchard`](audit-findings/orchard/audit.md) — Zcash Orchard pool (`halo2_gadgets`, found 2026-05-29, fixed at NU6.2 block 3,364,600; GHSA-ww9q-8r59-xv46 / CVE-2026-54496, CVSS 9.3): the variable-base scalar-mul gadget wrote the incomplete-addition base with `assign_advice` instead of `copy_advice`, so `q_mul_2` enforced only that `(x_p, y_p)` was *constant* across the loop and never that it was `g_d` — a prover could pick a wrong `nk`, derive the wrong `ivk` honestly, then solve a base `B' = [ivk⁻¹] pk_d` that satisfies the diversified-address check anyway, giving a fresh nullifier per wrong `nk` and unbounded, undetectable counterfeit inside the pool (bounded only by the turnstiles on exit). Fix: [fix.md](audit-findings/orchard/fix.md) (commit `d8e48ef`, two `copy_advice` calls + `CircuitVersion` to keep the old verifying key for sync). Source: [src.md](audit-findings/orchard/src.md) · [poc.md](audit-findings/orchard/poc.md) (no public counterfeiting PoC; the fix's regression test proves the gap is exactly two copy constraints).

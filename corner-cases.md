@@ -74,7 +74,7 @@ per call, unbounded per transaction.
 The same failure exists in a form with no numbers in it at all — a caller-declared value summed across
 a route and never reconciled with the settlement — which is a *structural* corner: the search space is
 a grammar over the caller's data, not an integer range. It is out of scope here, and the checklist in
-§5 covers it (items 8 and 10) so that a document about arithmetic does not pretend the class is
+§6 covers it (items 8 and 10) so that a document about arithmetic does not pretend the class is
 arithmetic.
 
 ---
@@ -219,14 +219,61 @@ The asymmetry to remember: **one path updated the price, the other updates the l
 allowed to disagree.** The fix is not a better `!=`; it is the invariant `nextSqrtP <= sqrtP(tick)` on
 the "did not reach" branch, enforced, plus its mirror on the way back.
 
+### 2.5 Why the reverse swap pays: the tick and the liquidity are updated by different branches
+
+After step 3 of §2.4 the pool is in a state that the loop itself cannot represent: the price is past the
+boundary, but the tick was recomputed from the price while the liquidity was not recomputed at all. Two
+lines are responsible. The one that fires:
+
+```solidity
+      // if price has not reached the next sqrt price
+      if (swapData.sqrtP != swapData.nextSqrtP) {
+        if (swapData.sqrtP != swapData.startSqrtP) {
+          // update the current tick data in case the sqrtP has changed
+          swapData.currentTick = TickMath.getTickAtSqrtRatio(swapData.sqrtP);
+        }
+        break;
+      }
+```
+
+and the one that therefore does not:
+
+```solidity
+      swapData.currentTick = willUpTick ? tempNextTick : tempNextTick - 1;
+      // if tempNextTick is not next initialized tick
+      if (tempNextTick != swapData.nextTick) continue;
+```
+
+The bookkeeping that follows from the `break` is the asymmetry that pays. `currentTick` is now the tick
+*above* the liquidity range (the price overshot it), while `baseL` still belongs to the range below. So in
+the next, reverse swap the pool computes `tempNextTick` from a `currentTick` that is one too high — the
+"nearest initialised tick" is now the one it thinks it already crossed — and when the price descends
+through that boundary, `_updateLiquidityAndCrossTick` runs and **adds** liquidity that was never removed.
+`baseL ≈ 2L` for a range holding `L`, and the reverse leg prices against it.
+
+That is the difference between this incident and the May 2023 one: in May the price sat *exactly* on the
+boundary and the repair was "do not recompute the tick if the price did not move". In November the price
+was moved *past* the boundary without crossing it in the books, which is a state the assertion set of the
+contract does not describe, let alone forbid. **A loop whose exit condition is `!=` has no way to express
+"overshoot"** — and an invariant, `nextSqrtP <= sqrtP(tick)` on the not-reached branch, is exactly the way
+to say it.
+
 ---
 
-## 3. Case 2 — Balancer V2, Composable Stable Pools: the invariant loses a unit it was told to keep
+## 3. Case 2 — Balancer V2, Composable Stable Pools: a floor that becomes the truth
 
-### 3.1 The path
+**2025-11-03, 07:46:47 UTC.** One deployment transaction started it; Hypernative's monitor caught it
+within minutes. Affected: **Composable Stable Pools v5 on Balancer V2** (and the forks built on the same
+library — Beets, BEX), across Ethereum, Base, Arbitrum, Avalanche, Optimism, Gnosis, Polygon, Berachain
+and Sonic. **~$128M** total in the figures people quote ($128M–$128.6M per PeckShield / Check Point /
+DefiLlama; ">$125M including forks" per BlockSec; ≈$113M Balancer + ≈$3.8M Beets + ≈$12.4M BEX). V3 was
+untouched — it does the scaling in the vault — and CSP **v6** was still inside its pause window and was
+auto-paused. Two Ethereum pools alone (osETH/WETH and wstETH/WETH) gave up ≈19,239 ETH.
 
-`pkg/pool-utils/contracts/BaseGeneralPool.sol`, `_swapGivenOut` (last touched 2022-10-27 — the version
-that ran in November 2025):
+### 3.1 The line, and the fact that it exists twice
+
+`pkg/pool-utils/contracts/BaseGeneralPool.sol`, `_swapGivenOut` (last touched 2022-10-27 — this is the
+code that ran):
 
 ```solidity
     function _swapGivenOut(
@@ -249,15 +296,24 @@ that ran in November 2025):
     }
 ```
 
-Every line here except one is defensible. `_upscaleArray` moves balances to 18-decimal accounting;
-`_downscaleUp` rounds the **input** up, in the protocol's favour, as the comment says; fees are added
-after scaling so the direction analysis stays clean. The odd line is the second: the caller's
-**requested output** is upscaled with a function that floors — and it is floored *before* the invariant
-math, so the pool computes how much it must be paid for a payout slightly smaller than the one it will
-make.
+and again, in the BPT path that the `exitSwap` / `joinSwap` route takes
+(`pkg/pool-stable/contracts/ComposableStablePool.sol`, `_swapWithBpt`, L323-L327):
 
-The helper, comment included (`pkg/solidity-utils/contracts/helpers/ScalingHelpers.sol`, last touched
-2022-10-28):
+```solidity
+        _upscaleArray(registeredBalances, scalingFactors);
+        swapRequest.amount = _upscale(
+            swapRequest.amount,
+            scalingFactors[isGivenIn ? registeredIndexIn : registeredIndexOut]
+        );
+```
+
+Same call, same direction, two homes. **The struct field `swapRequest.amount` — the number the caller
+sent — is overwritten in place by a lossy transform, and everything downstream treats the result as the
+truth.** That is the whole bug in one sentence, and it is worth noticing that the second occurrence is on
+the path the attacker uses to *construct the state*, which is why the drain and the exploit share one
+code path.
+
+The transform (`pkg/solidity-utils/contracts/helpers/ScalingHelpers.sol`, L35-L40):
 
 ```solidity
 function _upscale(uint256 amount, uint256 scalingFactor) pure returns (uint256) {
@@ -268,103 +324,207 @@ function _upscale(uint256 amount, uint256 scalingFactor) pure returns (uint256) 
 }
 ```
 
-Read that comment as the assumption under test: *"the impact of this rounding is expected to be
-minimal."* It is minimal **relative to the amount**, and the amount is the attacker's to choose. The
-floor loses at most one unit of 1e18 fixed point. Choose an amount whose 18-decimal representation is
-`9`, and you have just lost up to 11% of it.
+That comment is the specification, the warning and the post-mortem at once:
 
-### 3.2 Two one-unit corrections in opposite directions, in the same units
+* *"the balance of token **in** should be rounded up, and that of token **out** rounded down"* — correct,
+  and it is exactly the distinction that `_swapGivenOut` violates, because on that path the value being
+  scaled is the **output**, and the pool then derives its **charge** from it;
+* *"this is the only place where we round in the same direction for all amounts"* — true, and the reason
+  the ambiguity survives review: one helper, one direction, two opposite requirements;
+* *"as the impact of this rounding is expected to be minimal"* — a **relative** claim about an amount the
+  attacker chooses, i.e. no claim at all;
+* and in the sibling comment quoted by OpenZeppelin, the precondition is named outright: *"there's no
+  rounding error unless `_scalingFactor()` is overriden."* The override was added on 2021-07-16, when
+  `MetaStablePool` started multiplying the decimal scaling factor by a **rate**. From that day the
+  "minimal" assumption was void on exactly the pool family that used rates — and the OpenZeppelin audit
+  that had blessed the pattern covered `StablePool` and `WeightedPool`, which did *not* override
+  `_scalingFactor()`. **The bug was documented, in a comment, for four years, with its precondition
+  spelled out.**
 
-Downstream, `StableMath._calcInGivenOut` (L164-L199) computes the required input and closes with a
-deliberate safety nudge:
+### 3.2 What a floor actually costs, exactly
 
-```solidity
-        // Amount in, so we round up overall.
-        balances[tokenIndexOut] = balances[tokenIndexOut].sub(tokenAmountOut);
-        …
-        return finalBalanceIn.sub(balances[tokenIndexIn]).add(1);
-```
-
-and the invariant it is solved against is floor-only by design:
-
-```solidity
-        // Always round down, to match Vyper's arithmetic (which always truncates).
-```
-
-Both the `+1` and the `_upscale` loss are **one unit of 1e18 fixed point**. The `+1` exists to absorb
-exactly the kind of truncation that the invariant's Newton iterations produce — and a few lines earlier,
-up in `_swapGivenOut`, a floor has already injected a `−(0 … 1)` into the amount the input is computed
-*for*. At the corner these annihilate: the protocol's one-unit safety margin is spent cancelling an
-accidental one-unit discount, and what remains is a systematic undercharge.
-
-That is the cleanest way to say what "composing rounding directions" means: **two careful decisions,
-each locally correct, cancel each other out, and the composite is the bug.** No single line is wrong
-enough to be caught in review.
-
-### 3.3 Why the invariant is the thing that breaks
-
-For a Stable Pool the swap math is solved against `D`, and `D` is what a BPT is worth:
+`_upscale(a, f) = ⌊a·f / 1e18⌋`, so the loss is the discarded remainder:
 
 ```
-D  = invariant(balances, A)      (Newton iterations, every division floors)
-BPT price ≈ D / totalSupply
+loss(a, f) = (a·f mod 1e18) / 1e18      ∈ [0, 1)   scaled units
 ```
 
-A fee-charging swap is *supposed* to be strictly `D`-increasing: `D_after >= D_before` is the
-postcondition that pays the LPs. An exact-out swap that undercharges the input breaks it in the other
-direction: value leaves, `D_after < D_before`, and the shortfall is socialised across every BPT holder.
-An ex-post check of one line —
+Two consequences that decide the whole attack:
 
-```solidity
-assert(D_after >= D_before);   // for a fee-paying swap, with the fee as the margin
+1. **The attacker maximises the *relative* loss by choosing `a`**, since the discarded remainder is
+   bounded above by 1 unit while `a` can be driven arbitrarily small. `a` that lands `a·f` just below an
+   integer is a 100%-of-increment truncation.
+2. **`f = 1e18` never loses anything.** So WETH, USDC, DAI are immune, and only rate-bearing tokens
+   (wstETH, osETH, rETH, cbETH) can carry the error. The on-chain factors in the two Ethereum pools were
+   `1.073369637857500505e18` (osETH) and `1.239655095734259789e18` (wstETH).
+
+Worked. Rows 1–2 use rate-bearing factors chosen so that `a·f` lands just below an integer — the worst
+case the attacker solves for; rows 3–5 use the actual on-chain wstETH factor:
+
+| `a` (requested output) | `f` | `a·f/1e18` | charged basis | error |
+|---|---|---|---|---|
+| 4 wei | 1.218116415279760760e18 (chosen) | 4.8725 | **4** | −17.9% of the value moved |
+| 17 wei | 1.058132408689971699e18 (chosen) | 17.9883 | **17** | the entire 0.988 increment is gone |
+| 17 wei | 1.239655095734259789e18 (wstETH) | 21.0741 | **21** | −0.35% |
+| 9 wei | 1.239655095734259789e18 (wstETH) | 11.1569 | **11** | −1.41% |
+| 6,669 wei | 1.239655095734259789e18 (wstETH) | 8267.2598 | **8267** | −0.0031% |
+
+The `17 wei`, chosen-factor row is the sharpest statement of the class: **the pool discarded 100% of the increment and
+kept the principal.** Not "rounding error", not "dust" — the value that was supposed to move did not move,
+while the tokens did.
+
+And the fee cannot pay for it. On an exact-out swap the pool charges
+`amountIn / (1 − fee)`; at a 0.01% tier, a hop whose true input is ~17 units earns ~0.0017 units of fee,
+against a giveaway of up to 0.98 units. **The fee is ~0.2% of the loss.** The mechanism that is supposed
+to make every swap value-accreting for LPs is two orders of magnitude too small to absorb the error it
+was meant to cover.
+
+### 3.3 Why only the exact-out direction
+
+In `_swapGivenIn` the floored quantity is the **input**: rounding it down charges the user slightly less
+than they sent, which is the safe direction, and the output is then rounded down as well — the pool keeps
+the change. In `_swapGivenOut` the floored quantity is the **value that leaves the pool**, and it becomes
+the basis of the charge. The user still receives the exact native amount they asked for (the Vault pays
+`swapRequest.amount` in token units); only the *model* of it is smaller. So:
+
+```
+what the pool thinks it gave away : ⌊a·f⌋          scaled units
+what it actually gave away        :  a·f           scaled units
+what it charged                   :  charge(⌊a·f⌋)  — solved against a smaller removal
 ```
 
-— converts this into a revert. It is not in the code.
+The invariant is then recomputed **from the wrong post-state** — `ComposableStablePool._onRegularSwap`
+calls `StableMath._calculateInvariant(currentAmp, balances)` fresh on every swap (L296) — and
+`D` is what the BPT is worth:
 
-### 3.4 How large can a one-unit error be? It is a function of the balance
+```
+BPT price ≈ D / totalSupply        D below truth  ⇒  BPT below truth
+```
 
-The stray unit lands in the invariant's input, and `∂D/∂b_i ≈ D/(n·b_i)`, so the *relative* damage is
-`≈ 1/(n·b_i)`: it is not a property of the error, it is a property of the balance it is applied to.
-Solving the n = 2 invariant exactly (script in §7) and perturbing **one** balance by one unit:
+### 3.4 The invariant is ill-conditioned exactly where the attacker pushes it
 
-| balance of token out (1e18 units) | D | `D(b−1)/D` | loss of D |
+```
+A·n^n·Σx_i + D  =  A·n^n·D + D^(n+1) / (n^n·Π x_i)
+```
+
+Two properties the attack depends on:
+
+* **the `D^(n+1) / Π x_i` term is singular as any `x_i → 0`** — a balance of a few wei makes the product
+  dominate, and the Newton iteration converges to a `D` that systematically understates the pool;
+* **high amplification flattens the surface** toward the hyperplane `D ≈ Σx_i`, so the iteration's
+  sensitivity to the smallest balance rises exactly as the attacker wants.
+
+That is why a one-unit error is not one unit of damage. Solving the n = 2 invariant exactly and perturbing
+**one** balance by one unit (script in §8):
+
+| balance of the rate-bearing token (1e18 units) | D | `D(b−1)/D` | loss of D |
 |---|---|---|---|
 | `9e18` (= 9 tokens) | 9.78e20 | 1.000000000 | ~1e-17 % |
 | `9e15` | 2.75e20 | 1.000000000 | ~1e-14 % |
 | `9e3` | 3.07e16 | 0.999962962 | **3.70e-3 %** |
 | `90` | 6.60e15 | 0.996282502 | **0.372 %** |
-| `9` (9 wei of nominal value) | 3.07e15 | 0.961499751 | **3.85 %** |
+| `9` (nine wei of nominal value) | 3.07e15 | 0.961499751 | **3.85 %** |
 
-So the exploit is not "find a rounding error" — it is **drive a balance to single digits, then apply the
-error to it**. That is the state construction, and it is why the affected set was
-`exact-out reachable ∧ rate provider present ∧ liquidity low enough`: the first gives the error, the
-second gives the scaling factor that makes the floor non-trivial, the third gives the denominator that
-makes it large.
+The relative damage of a *fixed* absolute error is `≈ 1/(n·b)`: **it is a property of the balance, not of
+the error.** Which is why the attack opens by emptying the pool, and why the affected set was precisely
+`exact-out reachable ∧ rate provider present ∧ liquidity pushable to near-zero`. Three conditions, and the
+third is not a property of the code at all — it is a property of *when* you look.
 
-### 3.5 The operation
+### 3.5 Why nobody saw it: the error was cancelled by a correct rounding, elsewhere
 
-Reported shape of the 2025-11-03 event:
+The BPT leg of the same trade rounds the other way, deliberately (`StableMath._calcTokenInGivenExactBptOut`,
+L266-L268 and L286-L294):
 
-1. **Shrink the pool.** Composable Stable Pools hold their own BPT as a token, and the V2 Vault lets a
-   `batchSwap` *flash-swap* it — take BPT out on credit, settle at the end of the batch. An `exitSwap`
-   first drains the pool to near-nothing; this is the state-construction step of §3.4, and it is what
-   turns a 1-unit error into a percentage.
-2. **Run the biased hops.** Many small exact-out swaps, amounts chosen (not sampled) so each one
-   undercharges by the stray unit; the Vault settles once, so nothing arbitrages the pool between hops.
-3. **Harvest the deflated BPT.** `D` is now below its true value, so the BPT the attacker still owes is
-   cheap; repaying it in the token that was drained returns the value difference. The published traces
-   describe the attacker measuring parameters against the scaling factor, amplification, BPT rate and fee
-   before each hop.
+```solidity
+        // Token in, so we round up overall.
 
-Scope, as reported: Composable Stable pools (`v5`, with expired pause windows) on Ethereum, Base,
-Avalanche, Gnosis, BNB Chain, Polygon, Sonic, Arbitrum and Optimism; ~$128M–$128.6M per
-PeckShield/Check Point/DefiLlama, ">$125M including forks" per BlockSec; Balancer V3 and the other V2
-pool types unaffected; Certora's review attributed the failure to rounding in the root-invariant
-computation and confirmed V3 rounds correctly.
+        uint256 newInvariant = bptTotalSupply.add(bptAmountOut).divUp(bptTotalSupply).mulUp(currentInvariant);
+        …
+        uint256 taxableAmount = amountInWithoutFee.mulUp(taxablePercentage);
+        uint256 nonTaxableAmount = amountInWithoutFee.sub(taxableAmount);
 
----
+        // No need to use checked arithmetic for the swap fee, it is guaranteed to be lower than 50%
+        return nonTaxableAmount.add(taxableAmount.divUp(FixedPoint.ONE - swapFeePercentage));
+```
 
-## 4. The search problem
+`divUp`, `mulUp`, `divUp` — three deliberate round-ups in a row, all in the protocol's favour. And this is
+where the bug hides: because the BPT charge rounds **up** while `_upscale` rounded **down**, the two errors
+are the same order of magnitude and, in the pool sizes and ratios the attacker operated in, they
+**cancelled**. The pool charged the same BPT whether the scaled output had been `13` or `14`. A public
+Quint model of the exploit states the consequence plainly: three "natural" invariants (conservation of
+balances, fee accounting, D-monotonicity in the obvious form) all *missed* it; the invariant that caught it
+was **storage consistency — the `D` the pool stores must not exceed the `D` its actual balances support.**
+
+This is the most transferable lesson in the document, and it is a tooling lesson, not an arithmetic one:
+**an accidental floor and a deliberate ceil on the same value produce a bug with no signature.** Your
+tests assert *amounts*; the bug lives in the gap between the stored state and the true state. Assert the
+reconciliation, not the arithmetic:
+
+```solidity
+// after the swap, with balances as they really are (not as the pool modelled them)
+assert(D_stored <= D(balances_true));      // the pool may not claim more value than it holds
+assert(totalSupply*rate_stored <= D_stored);
+```
+
+### 3.6 The operation, in three phases
+
+Reported reconstruction, which reads like a numerical-optimisation exercise because it was one:
+
+**Phase 1 — make the balances small enough for a floor to matter.** Because a Composable Stable Pool holds
+its own BPT as a token, and because the V2 Vault settles a `batchSwap` only at the end, the attacker could
+*flash-swap* BPT: take it out on credit, owe it until settlement, hold no capital. An `exitSwap` then
+drained the pool. In one documented pool, BPT swaps pushed the two working balances to exactly
+`100,000,000,000` wei each — a round number, chosen, not sampled.
+
+**Phase 2 — the ping-pong.** Repetitions of a three-swap cycle: move the target balance to `trick + 1`,
+swap the target token *out* again (this is the hop whose `_upscale` truncates), then reverse, truncating the
+balance down to strip its high digits, and swap back. In the published trace: 30 cycles, micro-swaps of
+**17–69 wei**, with **31 of them landing at exactly 17 wei** of output — the amount that maximises
+`a·f mod 1e18`. After 25 repetitions of the pattern in one pool, the pair of balances had gone from
+`(100,000,000,000 | 100,000,000,000)` to `(299 | 6,551,708,809)` — the pool was now operating at the
+scale where a single unit is a percent of `D`.
+
+**Phase 3 — mint against the broken `D`.** With `D` deflated, BPT is cheap. Nine more swaps, `{WETH, osETH}
+→ BPT`, with outputs that are *exact powers of ten* (`1e4, 1e7, … 1e22` wei of BPT), each step a thousand
+times the last: the attacker re-deposited the drained tokens and received far more BPT than the pool's true
+value justified — enough to repay the flash-swapped BPT and keep the difference. Settlement never happened
+in the same call: the proceeds accumulated as Vault **internal balances**, withdrawn afterwards with
+`manageUserBalance(WITHDRAW_INTERNAL)`, which is why the theft looks like a withdrawal, not a swap.
+
+### 3.7 What would have stopped it
+
+| fix | why it works | cost |
+|---|---|---|
+| `_upscale` → `mulUp` on the exact-out path | removes the error at its source: the pool never charges for less than it pays out | one helper call, two sites |
+| `assert(D_after >= D_before)` on a fee-charging swap | the fee exists to make `D` monotone; a swap that lowers it is not a swap | one line, and it also catches every future variant |
+| stored-vs-true `D` reconciliation at the end of `onSwap` | catches the class the other two might miss — errors that cancel in the amounts | one extra invariant solve, or a cached bound |
+| do the scaling in the vault (V3's design) | there is exactly one place that converts units, so one rounding policy | an architecture, not a patch |
+
+The protocol did none of these in place: V2 Composable Stable Pools were paused/retired, the v6 pools were
+inside their pause window and were auto-paused, and the incident is now an argument for V3's structure.
+
+## 4. The two cases, side by side
+
+| | KyberSwap Elastic | Balancer V2 Composable Stable |
+|---|---|---|
+| date / loss | 2023-11-22 / ~$48.8M | 2025-11-03 / ~$128M |
+| the boundary that broke | **equality**: `sqrtP == nextSqrtP` decides "finished" vs "overshot" | **quantisation**: `⌊a·f/1e18⌋` decides what the pool thinks it paid out |
+| the defect in one line | a rounding directive that exists only as a comment (`mulDivFloor` under *"round up deltaL"*) | a `mulDown` applied to a value that the same function then charges for |
+| what the attacker chose | one number: `A = reachAmount − 1` | a pair: the balance to drive down, and the amount whose scaling remainder is maximal |
+| the state they had to manufacture | price parked within `error` of the tick (a few swaps) | pool drained until a balance is single-digit wei (exitSwap + flash-swapped BPT) |
+| why one unit is enough | error (2.80e11) ≫ remaining distance (3.79e9) — **74×** | error (up to 1 unit) vs balance `b` — **3.85% of D at b = 9** |
+| the multiplier | the doubled `baseL` on the reverse swap | `D/(n·b)` sensitivity + repetition inside a deferred-settlement batch |
+| what made it invisible | the comment said what the code should do; nobody tested the postcondition | a correct `mulUp` on the BPT charge cancelled the floor; amounts looked right |
+| the invariant that catches it | `nextSqrtP <= sqrtP(tick)` on the not-reached branch | `D_stored <= D(balances_true)` (storage consistency, not conservation) |
+| how many code sites | one function | **two** (`BaseGeneralPool._swapGivenOut` and `ComposableStablePool._swapWithBpt`) |
+| the fix that generalises | strict inequality + the postcondition | round the value you pay out **up** + the postcondition |
+
+Two shapes of the same failure, and the difference matters for detection: KyberSwap's corner is a
+**decision** taken on one comparison, so a single assertion after the decision would have caught it.
+Balancer's corner is an **error that cancels**, so no assertion about amounts would have caught it — only a
+reconciliation between what the pool stored and what it holds.
+
+## 5. The search problem
 
 Both cases are one problem in two costumes. Note the threat model first: it is a **solver**, not a
 sampler. Every number in this document was *derived* — read the formula, invert it, compute the exact
@@ -383,7 +543,7 @@ find (S, A) such that  Profit(S, A) > 0
 |---|---|---|
 | **pinned** (KyberSwap) | a band of width `(rounding error − distance to boundary)`; often a handful of wei | compute the error and the distance analytically, then bisect on `A` |
 | **relative** (Balancer) | not a threshold but a *ratio*: `error/balance`; the attacker picks the balance | solve `∂Profit/∂b` for the balance, then read `A` off the same equations |
-| **structural** | no `A` at all; a predicate over the call graph or a flag | grammar fuzz / differential tests / "who can flip this flag" review (§5, items 8, 10) |
+| **structural** | no `A` at all; a predicate over the call graph or a flag | grammar fuzz / differential tests / "who can flip this flag" review (§6, items 8 and 13) |
 
 Practical rules that survive contact with a chain:
 
@@ -408,7 +568,7 @@ Practical rules that survive contact with a chain:
 
 ---
 
-## 5. What to do while auditing — twelve checks
+## 6. What to do while auditing — fourteen checks
 
 1. **Mark the equality column of every comparison.** For each `>`, `>=`, `<`, `<=`, `!=`: what happens
    *at* equality, and is the tie aligned with the protocol's interest? The ones you cannot answer are
@@ -438,11 +598,19 @@ Practical rules that survive contact with a chain:
     cannot even construct `A*`, you have not understood the code yet.
 12. **When you find one, audit its siblings.** Exact-in vs exact-out, up vs down, deposit vs withdraw,
     the pool type you found it in vs the family of pool types sharing the library. A class found once and
-    fixed locally reappears in the sibling function.
+    fixed locally reappears in the sibling function — in Balancer it was present twice *in the same
+    incident*, in the general swap path and again in the BPT path.
+13. **Flag every in-place mutation of a caller-supplied amount.** `x = transform(x)` where the transform
+    is lossy (floor, upscale, clamp, decimal conversion) means everything after that line reasons about a
+    number nobody sent. Balancer's `swapRequest.amount = _upscale(swapRequest.amount, …)` is the whole bug
+    in one assignment.
+14. **Audit cancellations, not just directions.** When one path floors and another ceils the same value,
+    the bug has no signature in amounts: conservation, fee accounting and amount-level fuzzing all pass.
+    Only a stored-vs-true reconciliation (`D_stored <= D(balances_true)`) sees it.
 
 ---
 
-## 6. Fix patterns
+## 7. Fix patterns
 
 | pattern | shape | where it applies |
 |---|---|---|
@@ -459,7 +627,7 @@ pair is cheaper than one incident per pair.
 
 ---
 
-## 7. Reproduction
+## 8. Reproduction
 
 Both arithmetic claims are one-screen scripts; they run offline and need no chain.
 
@@ -502,6 +670,24 @@ for b2 in (9e18, 9e15, 9e3, 90.0, 9.0):              # balance of token out, 1e1
 # 9e18  ~1e-17     9e15 ~1e-14     9e3  3.70e-3     90  3.72e-1     9  3.85e-2  (as a fraction)
 ```
 
+**Balancer — how much does a floor discard, for the amounts in the trace?** (Two lines of integer
+arithmetic; this is the `loss = a·f mod 1e18` table of §3.2.)
+
+```python
+def loss(a, sf):                       # _upscale(a, sf) = (a*sf)//1e18
+    return (a * sf) % 10**18
+
+for a, sf, name in ((4,   1218116415279760760, "wstETH-ish"),
+                    (17,  1058132408689971699, "trace amount=17"),
+                    (6669, 1239655095734259789, "wstETH on-chain")):
+    l = loss(a, sf)
+    print(f"{name:18} a={a:>6}  a*f/1e18={(a*sf)//10**18:>6}  discarded={l/1e18:6.3f} units"
+          f"  = {100*l/(a*sf):5.2f}% of the value moved")
+# wstETH-ish         a=     4  a*f/1e18=     4  discarded= 0.872 units  = 17.91% of the value moved
+# trace amount=17    a=    17  a*f/1e18=    17  discarded= 0.988 units  =  5.49% of the value moved
+# wstETH on-chain    a=  6669  a*f/1e18=  8267  discarded= 0.260 units  =  0.003% of the value moved
+```
+
 **The ±1 harness**, the only test you need once you have `A*`:
 
 ```solidity
@@ -519,7 +705,7 @@ it in one.
 
 ---
 
-## 8. The adversary, as a capability
+## 9. The adversary, as a capability
 
 No names, no biography — only what it changes about your threat model.
 
@@ -542,7 +728,7 @@ that any bound in the code will be evaluated at equality by someone who has solv
 
 ---
 
-## 9. Provenance
+## 10. Provenance
 
 | claim | status |
 |---|---|
@@ -558,5 +744,13 @@ that any bound in the code will be evaluated at equality by someone who has solv
 | 2025-11-03 event: date, chains, `v5` pools with expired pause windows, V3 unaffected | **reported** — Balancer's statement, Certora, BlockSec |
 | ~$128M–$128.6M (PeckShield, Check Point, DefiLlama) and ">$125M including forks" (BlockSec) | **reported** |
 | the operation sequence in §3.5 (exitSwap, batch flash-swap of BPT, calculated hops) | **reported** — reconstructed from Balancer's and third-party analyses; not re-run by us |
+| `_swapWithBpt`'s second `_upscale` on a requested output | **source-quoted** — `ComposableStablePool.sol` L323-L327 @ `12c3026fd9c0c5132b1d0aef7b340b399ca32308` |
+| `_calcTokenInGivenExactBptOut` rounds the BPT-priced input up (`divUp`/`mulUp`) | **source-quoted** — `StableMath.sol` L257-L295 |
+| `_scalingFactor()` override turning the scaling factor non-unitary (2021-07-16), and the comment that names this as the only way `_upscale` can lose precision | **reported** — OpenZeppelin's analysis; the `_upscale` comment itself is **source-quoted** |
+| the `mulUp` BPT charge cancelling the `mulDown` upscale, and the storage-consistency invariant that catches it | **reported** — Quint's model of the exploit; we reproduce the arithmetic, not their model |
+| 2025-11-03 07:46:47 UTC, Hypernative detection, CSPv5 vs v6, forks (Beets, BEX), chains | **reported** |
+| ≈19,239 ETH from the two Ethereum pools; `100,000,000,000` → `(299 \| 6,551,708,809)` after 25 repetitions; 30 ping-pong cycles, 31 micro-swaps at 17 wei; BPT mint cascade `1e4 … 1e22`; `manageUserBalance(WITHDRAW_INTERNAL)` | **reported** — CertiK and Bearby traces, BlockSec |
+| scaling factors `1.073369637857500505e18` (osETH) and `1.239655095734259789e18` (wstETH) | **reported** — on-chain values as published |
+| the fee-vs-loss ratio (~0.2% at a 0.01% tier) and the `1/(n·b)` framing | **derived by us** from the quoted formula |
 | KyberSwap loss ~$48.8M, date 2023-11-22, chains | **reported** |
 | the capability profile in §8 (academic background, one month of development) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |
