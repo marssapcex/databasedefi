@@ -574,7 +574,7 @@ Practical rules that survive contact with a chain:
 
 ---
 
-## 6. What to do while auditing — sixteen checks
+## 6. What to do while auditing — eighteen checks
 
 1. **Mark the equality column of every comparison.** For each `>`, `>=`, `<`, `<=`, `!=`: what happens
    *at* equality, and is the tie aligned with the protocol's interest? The ones you cannot answer are
@@ -619,6 +619,14 @@ Practical rules that survive contact with a chain:
 16. **Grade severity against state, then replay across instances.** Ask what the bug costs in a pool whose
     balance is one wei, in a pool with a rate provider, and in a pool with six-decimal tokens. If the three
     answers differ by an order of magnitude, the finding is a family with a distribution, not a constant.
+17. **Treat a revert as an oracle.** A `require(denominator > 0)`, a `BAL#004`, any revert that fires on a
+    boundary makes that boundary *callable*: an attacker can binary-search it on chain with the code's own
+    arithmetic, as §10.2 shows. If the edge of your math is probe-able and one unit inside it is
+    profitable, the revert is not a safety net — it is a map.
+18. **Ask whether the whole sequence fits in one deployment.** A constructor can read state, compute
+    calldata in memory, and take the money before the transaction is a minute old — there is no calldata
+    pattern for a monitor to match. If one deployment suffices, mempool defence is the wrong control and
+    only an assertion inside the pool (a postcondition) is the right one.
 
 ---
 
@@ -833,7 +841,119 @@ the **implementation family**, enumerated.
 
 ---
 
-## 10. The adversary, as a capability
+## 10. How the numbers were produced
+
+§9 says the solution is per instance. This section is the machine that produced the solutions — and both
+incidents left it on chain, which is why we can describe it instead of guessing. Neither attacker fuzzed.
+Both built a **solver**: read the instance's parameters, search the boundary with the *reference
+arithmetic itself*, step one unit inside it, then emit a scripted sequence.
+
+### 10.1 What had to be read first, per pool
+
+| | Balancer ComposableStablePool | KyberSwap Elastic pool |
+|---|---|---|
+| token set | registered tokens **including its own BPT** ⇒ `n = 3` or `4` | two tokens, plus every initialised tick |
+| precision | scaling factor per token `f_i = ⌊10^(18−d_i)·rate_i⌋`, rate read through a cache | tick spacing ⇒ the lattice of reachable `sqrtP` |
+| shape of the curve | amplification `A` — **200,000** in the osETH pool vs **5,000,000** in the wstETH pool | `baseL` per range, `reinvestL` global, current `sqrtP` and tick |
+| cost per unit of state | swap fee, `D` sensitivity `1/(n·b)` | fee units, and `deltaL` (fee liquidity) which the overshoot depends on |
+| balances | the two working balances, driven to `100,000,000,000` wei and then below 300 | liquidity in the target band, which the attacker *supplies* |
+
+Two pools, same day, same code, amplification differing by 25×: the amount of state that has to be
+manufactured is a different number before a single swap is written.
+
+### 10.2 The arithmetic was put on chain, and the revert was the oracle
+
+Balancer's operation deployed two contracts:
+
+* a **coordinator** (`0x54b535…a30d`) that reads pool state from the Vault, builds the swap list, submits
+  one `batchSwap`, and later drains its own internal balance;
+* a **math helper** (`0x679b36…381e`) with one entrypoint, selector `0x524c9e20`, taking
+  `(balances[], scalingFactors[], tokenIn, tokenOut, amountOut, amp, fee)` — the parameter tuple of
+  §10.1, nothing else. Its error strings are Balancer's own (`BAL#004`), i.e. it is the protocol's
+  `StableMath` re-deployed as a *probe*.
+
+That choice is the instructive part. The attacker did not trust an off-chain Python port of the invariant
+— one port bug and the whole campaign is wrong on nine chains. They put the reference arithmetic in the
+EVM, with the exact integer semantics that will run the attack, and then used the **revert as a signal**:
+`BAL#004` is a division by zero, which is the singularity of §3.4 (`x_i → 0`) announcing itself. The
+boundary is not something you have to model; it is something you can *ask*.
+
+KyberSwap did not need a helper contract: `calcReachAmount`, `estimateIncrementalLiquidity` and
+`calcFinalPrice` are `pure`, so the same queries can be made by `eth_call` against the deployed pool.
+
+### 10.3 Search the boundary, then step one unit inside it
+
+Both cases have the same one-dimensional structure, and both are solved by the same three lines:
+
+```
+X* = the last X for which the code still takes the "normal" branch     # monotone ⇒ binary search
+X  = X* ∓ 1                                                            # the corner is one unit wide
+emit(X)
+```
+
+* **Balancer**: binary-search the *depth* at which the invariant still solves with the real scaling
+  factors, then use the boundary to fix the micro-swap size. And that size differs per pool exactly as the
+  arithmetic predicts — `trickAmt = 17` wei in the osETH pool (rate ≈ `1.058e18`) and `trickAmt = 4` wei
+  in the wstETH pool (rate ≈ `1.218e18`): different remainders, different magic numbers, same solver.
+* **KyberSwap**: `A* = calcReachAmount(liquidity, sqrtP, targetSqrtP, fee, …)`, then `A = A* − 1`. One
+  extra objective makes the choice sharp rather than arbitrary: the overshoot comes from `deltaL`, the fee
+  liquidity, which grows with `absDelta` — so the attacker wants the **largest** amount that still fails
+  the reach test. `A* − 1` is simultaneously "just short of the tick" and "maximum fee liquidity", and
+  that is why the tactic works over a band and not at a single value.
+
+### 10.4 Sweep in decades, not in steps
+
+Gas is per swap and the useful state range is *exponential* in the balance, so the sequences are
+geometric ladders rather than loops:
+
+* Balancer, phase 1 (swaps 0–21): `5,258 → 52.58 → 0.526 → …`, each step **÷100** — 22 swaps to cross
+  four decades of balance;
+* Balancer, phase 3 (swaps 112–120): BPT output `1e4, 1e7, … 1e22`, each **×1000** — nine swaps to cross
+  nine decades and re-mint at ~2.5% of the phase-1 rate;
+* the loop bound (`25` iterations) and the starting balance (`100,000,000,000`) were computed **off
+  chain** and passed in as parameters, so the on-chain program is a fixed-shape script with a few
+  numbers.
+
+A ladder is the discrete form of a logarithm: it is how you take a system from "balance is 10^9 wei" to
+"balance is 9 wei" without a million transactions, and it is the reason the published trace is 226 swaps
+rather than an unbounded loop.
+
+### 10.5 One template, N instances: the constants live in the arguments
+
+The decompiled coordinator has a constructor that *builds* the `BatchSwapStep[]` in memory — the 226
+steps are computed, not stored — from an `address[] targetPools` argument, and it holds one parameter
+struct per pool (`trickIndex`, `trickRate`, `trickAmt`, `startingRate`). The published reconstruct puts
+`trickIndex = 2` (osETH) with `trickAmt = 17` beside `trickIndex = 0` (wstETH) with `trickAmt = 4`, and
+121 swaps against pool 1 versus 105 against pool 2.
+
+That is the answer to "how does one exploit fit many pools": the **code** is invariant — the loop, the
+ladder, the search — and everything that differs (which index, which rate, which remainder, how many
+steps) is a constant the solver emits. Same structure as the protocol's own factory deployment, used
+against it. And because the whole theft runs inside the **constructor**, there is no calldata in the
+mempool to pattern-match: the transaction looks like a deployment until it has already settled.
+
+### 10.6 The solver, in one block
+
+```
+for pool in enumerate(factory_pools + forks):                  # §9.1: the predicate is over state
+    p = read_state(pool)                                       # tokens, decimals, rates, A, fee, balances
+    if not viable(p): continue                                 # f == 1e18 or too deep ⇒ no corner at all
+    depth = binsearch(b -> probe.still_solves(p with balance b))   # revert (BAL#004) = boundary
+    ladder = [p.b0 / 100**k for k in range(4)] + [bpt * 1000**k for k in range(9)]
+    steps  = compile(p, depth, ladder)                         # per-pool constants, one code path
+    payloads.append(steps)
+deploy(coordinator).run(payloads)                              # per chain; constructor does the work
+```
+
+Read it as a defence document rather than an exploit recipe: every line is a question you can ask of your
+own code. Is the predicate state-based (§9.1)? Is there a probe-able boundary — a revert that marks where
+the math stops solving (§10.2)? Is there a monotone quantity an attacker can binary-search (§10.3)? Does
+the profit scale in decades, so a logarithmic ladder is cheap (§10.4)? Can the whole sequence fit in one
+deployment (§10.5)? For both protocols the answer was yes five times.
+
+---
+
+## 11. The adversary, as a capability
 
 No names, no biography — only what it changes about your threat model.
 
@@ -855,7 +975,7 @@ that any bound in the code will be evaluated at equality by someone who has solv
 
 ---
 
-## 11. Provenance
+## 12. Provenance
 
 | claim | status |
 |---|---|
@@ -890,4 +1010,13 @@ that any bound in the code will be evaluated at equality by someone who has solv
 | KyberSwap on six chains (Ethereum, Arbitrum, Optimism, Polygon, Base, Avalanche); per-chain totals differ between trackers, the chain count does not | **reported** — Rekt, CertiK, The Block, Neptune Mutual |
 | KyberSwap per-pool construction: 10,000 wstETH flash loan, price pushed 1.05 → 0.0000152, 3.4 wstETH minted across `[0.0000146, 0.0000153]`, 0.56 burned, swaps of 1,056 and 3,911 wstETH; vacuum at tick 305000 with a 408-tick range in the ETHx/USDC instance | **reported** — CertiK's walkthrough and the published analysis of the ETH/wstETH pool |
 | the reading that the burn "tuned the state to the arithmetic" | **our interpretation** of the reported magnitude, flagged as such |
-| the capability profile in §10 (mathematical training, months of work) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |
+| the two-contract architecture: coordinator `0x54b535…a30d` and a math helper at `0x679b36…381e` with one entrypoint `0x524c9e20(balances[], scalingFactors[], tokenIn, tokenOut, amountOut, amp, fee)` | **reported** — Coinspect and BlockSec; that the helper is Balancer's own `StableMath` re-deployed is **inferred** from its `BAL`-prefixed error strings |
+| binary search over the invariant boundary, with `BAL#004` (division by zero) used as the boundary signal | **reported** — Coinspect's reconstruction |
+| the coordinator's per-pool parameters `trickIndex`, `trickRate`, `trickAmt` (`17` osETH pool, `4` wstETH pool), `startingRate`, and `121` vs `105` swap steps | **reported** — decompiled pseudocode (Coinspect, Bearby), *not* source; the field names are the decompiler's |
+| 226 `Swap` events in the first transaction, the ÷100 exit ladder and the ×1000 BPT mint ladder, 65 fee transfers declining from `0.414` osETH to `3e-18` osETH | **reported** — Bearby's decoding of the trace and Check Point's analysis |
+| `A = 200,000` (osETH pool) and `A = 5,000,000` (wstETH pool) | **reported** — from the pools' on-chain parameters |
+| the starting balance `100,000,000,000` and the iteration count (`25`) being computed off chain and passed in | **reported** — BlockSec |
+| the theft completing inside the contract's constructor | **reported** — Check Point, and consistent with the single-deployment transaction |
+| KyberSwap: `A = calcReachAmount(...) − 1`, chosen as the largest amount that still fails the reach test because the overshoot grows with `deltaL` | **reported** rationale (BlockSec) + **derived by us** from `calcFinalPrice`'s dependence on `deltaL` |
+| `calcReachAmount` / `estimateIncrementalLiquidity` / `calcFinalPrice` being `pure`, hence queryable by `eth_call` | **source-quoted** — `SwapMath.sol` of the pre-fix tree |
+| the capability profile in §11 (mathematical training, months of work) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |
