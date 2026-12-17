@@ -3,12 +3,30 @@ Papertrade — a price feed that was correct, and a payout curve that was size-b
 name  : Papertrade (HyperEVM, chain 999) — synthetic perp venue, Martingaler LP; `PriceOracle` reading Hyperliquid's BBO mid through precompile `0x…080e`
 date  : launch 2026-10-10 10:00 ET; activity 22:01–02:31 UTC into 2026-10-11; team statement 2026-10-11 15:42 UTC. **No code fix, no patch commit** — see below
 impact: **~$1.28M net out of one account** (1,279,106.19 USDC more withdrawn than deposited, CertiK's reconciliation), LP drawn down from ~$5M to ~$2.4M. Gross at peak was ~$1.73M before a −$450K liquidation on the final batch. Team says most of it was returned through new accounts; nobody has verified that, and the examined wallet's withdrawals still exceed deposits by $1.28M
-type  : **not a code bug.** A market-structure bug: the settlement price for a synthetic position was the midpoint of Hyperliquid's inside quotes (*one* venue, *one* book), and the payout curve was deliberately made independent of position size. Two facts compose:
+type  : **not a hack, not a code bug** — no unauthorised access, no broken invariant, no lossy arithmetic. A market-structure flaw: the settlement price for a synthetic position was the midpoint of Hyperliquid's inside quotes (*one* venue, *one* book), and the payout curve was deliberately made independent of position size. Two facts compose:
           1. ~0.12% of price movement costs ~$20M of ETH to buy on Hyperliquid — cheap relative to what a 1000× position pays for it;
           2. the asymmetric-impact haircut that was supposed to tax size (`term2`) had `referenceNotional = $100,000` hard-coded instead of the position's notional, so a $10M position paid **20× the dollars of a $500K position at the same haircut percentage** — the docs say this out loud, and it was a deliberate gas/per-trade design choice, not an oversight
 src   : `docs.papertrade.xyz` **contract set 1** snapshot (last updated 2026-10-06 — pre-launch, pre-incident), preserved at `/v1/`, which publishes the entire pricing and settlement spec: `price = (bid + ask) / 2`, "PriceOracle reverts if the precompile returns zero or a crossed book (ask < bid), but it has no maximum-deviation, time-weighted-price, or lookback breaker", and the exact PnL formula with its parameters (src.md §1-§4)
         **There is no Solidity source.** CertiK states plainly: "Original Solidity/build remains unverified" — the on-chain implementation at `0x3997ffc8…` was analysed from collected disassembly (BBO read at PC `0x08f5`, midpoint arithmetic at `0x01ea–0x01f6`) and from historical call traces. No verified source, no build, no repository, therefore no pre-fix code excerpt and no patch diff can be quoted — and none is invented here. What replaces them: the v1 docs (a spec written by the developers before the exploit), the decoded receipts and traces, and the **contract set 2** docs diff, which is where the real change is recorded (src.md §6, fix.md §1)
         PoC: no attacker tooling published; the account's transactions are public and CertiK traced them. poc.md §1-§4 rebuilds the two-leg trade and **reproduces the settled payout to the last digit** from the documented formula; §5 separates source-verified, reported and derived
+
+## Verdict: this is not a hack
+
+Worth saying before anything else, because the label decides how the folder is read. Nothing here is unauthorised,
+nothing is broken, no invariant is violated, no access control fails, no arithmetic overflows, no accounting drifts. A
+price the protocol **chose** to trust was moved by about $3, and the protocol **paid out exactly as designed** — the
+settlement reproduced in poc.md §2 matches the published formula to the last digit.
+
+So: a well-capitalised trader found a venue that paid to be traded against, and took the money, legally, on the terms the
+protocol published. The failure is in the design parameters — a size-blind payout against a single-book oracle — not in
+the code. Calling it "hacking" is a category error, and a convenient one: it lets the design off the hook. The industry
+label is "oracle manipulation" (DefiLlama files it that way); the accurate label is "arbitrage against a documented,
+deliberate mispricing".
+
+It also matters who won. The last batch lost $450K when the book refilled and **the market faded him** — smart money
+buying the dip he created, and a 660× short that needed the manipulated price to persist for a few more minutes instead
+met a liquidation. A protocol whose only real defence is that other traders are faster is not defending itself; it is
+renting defence from the market, at a price the market sets.
 
 ## What the venue was
 
@@ -31,7 +49,7 @@ closed at the manipulated price and were liquidated three hours later.
 
 ## Honest assessment
 
-**"No code was broken" is true and does not help.** The oracle returned exactly what Hyperliquid's book said, and the
+**"No code was broken" is true, and the label "hack" is doing damage.** The oracle returned exactly what Hyperliquid's book said, and the
 docs had already named this risk: *"Papertrade accepts that residual risk when it reads BBO without a breaker."* A
 protocol that documents its own attack path and ships anyway is not being deceived — it is making a bet on the cost of
 moving Hyperliquid's book, and that bet was mispriced by roughly an order of magnitude, because $231M of turnover was

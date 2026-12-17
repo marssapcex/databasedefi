@@ -2,7 +2,7 @@ Papertrade — two legs, one price, and the arithmetic that paid
 
 The attacker published no tooling; the account did not need any. §1 the two-leg construction, §2 the settlement
 reproduced from the published formula (exact match to CertiK's figures), §3 why size did not enter the haircut, §4 the
-economics of moving the book, §5 the final batch and the counter, §6 what is verified.
+economics of moving the book, §5 the final batch and who actually ended it, §6 what is verified.
 
 ================================================================================
 §1  The construction
@@ -84,25 +84,39 @@ The size arithmetic is the whole incident: 30 × $9.9M = $297M under a $10M cap.
 side, so the aggregate fit comfortably.
 
 ================================================================================
-§5  The last batch, and the "counter"
+§5  The last batch: what actually ended it
 
 The 30 shorts were opened at 23:13 UTC at 2507.35 with the mid driven to 2504.40 — an 11.6 bps favourable move worth
-~$245K net at the formula above. **The close never settled.** Three hours and eighteen minutes later, on 2026-10-11 at
-02:31 UTC, all thirty were liquidated at $2,509.95: −$450K, and 17.6M PAPER was minted to the same account, because
-PAPER is minted from realised losses.
+~$245K net at the formula above. **The close never settled at that price.** At 02:31 UTC on 2026-10-11, three hours and
+eighteen minutes later, all thirty were liquidated at $2,509.95: −$450K, and 17.6M PAPER was minted to the same account
+(PAPER is minted from realised losses).
 
-Two readings, both consistent with the public record and neither proven:
+Three readings, in descending order of how much they flatter the protocol:
 
-  - **Operational gating.** Papertrade said on 11 October that it had tightened caps "onchain and at the relayer level";
-    all trades go through the protocol's relayer. Refusing to relay one account's closes would look exactly like this.
-    The most-cited third-party reading (butler, 2026-10-11) is explicitly a guess: "my guess is the team blocked
-    0x2025's closes to stop the attack. this is a temporary fix".
-  - **Price reversion.** ETH's mid came back above $2,509.95 while the position sat open; any close after that is a
-    loss, so holding it changes nothing. A position that cannot be closed profitably is simply an open losing position.
+**1. The market faded him — the most likely, and the least flattering to any of the actors.** This reading needs no
+privileged action. He sold ~6,590 ETH to push the mid down 11.6 bps; the book refilled and the mid was back above his
+entry within hours. At 660x the position is worth nothing unless the manipulated price *persists long enough to settle
+against it*, and the Papertrade close had to be relayed, sequenced and mined against that snapshot. A three-hour life is
+not a manipulation that failed to execute — it is one that was absorbed. The buyers of his dip are the "counter", and
+they were faster than he was. Smart money won; the protocol just watched.
 
-The liquidations themselves were public and permissionless — the protocol's own liquidation path executed the shorts,
-not a privileged call. What distinguishes "counter" from "liquidation" is only whether the owner *could* have closed at
-a profit and chose not to; nothing on-chain in the published trace settles that.
+**2. Relayer gating.** Papertrade said on 11 October that it had tightened caps "onchain and at the relayer level", and
+all trades go through the protocol's relayer. Declining to relay one account's closes would look exactly like this. The
+most-cited third-party version (butler, 2026-10-11) is explicit that it is a guess: "my guess is the team blocked
+0x2025's closes to stop the attack. this is a temporary fix".
+
+**3. Neither — a plain bad trade.** Twenty-seven profitable closes in a row is a strategy; the twenty-eighth is not
+entitled to work. A trader who moved the book 337 times had one batch where the move did not hold, and 660x turned that
+into a total loss of margin.
+
+What is not in dispute: the liquidation ran through the public, permissionless path. The difference between "countered"
+and "liquidated" is only whether the owner could have closed at a profit and chose not to, and nothing in the published
+trace settles that.
+
+**A reconciliation gap worth flagging.** $297M at 660x is $450K of margin, and the reported loss is the whole $450K. But
+2,507.35 → 2,509.95 is 10.37 bps, which at 660x is 68% of margin (~$308K). Losing 100% implies a lower average entry
+(~$2,511.15 would do it), an effective leverage closer to 1000x, or liquidation costs on top of the price move. The
+public sources do not resolve which, so both numbers are reported and neither is picked.
 
 ================================================================================
 §6  Verified, observed, derived
@@ -115,8 +129,9 @@ a profit and chose not to; nothing on-chain in the published trace settles that.
     reported, not verified   the count of 337 settled positions / 296 profitable closes (CertiK's aggregation), the
                              $231.84M turnover and ~$52K fees (The Block's aggregation of HL fills), the claim that the
                              profits were returned through new accounts, and the LP's $5M → $2.4M drawdown
-    derived here             §4's per-close economics and the "30 × $9.9M = $297M" framing of the cap, and the two
-                             readings of §5. All arithmetic above is reproducible from the published parameters
+    derived here             §4's per-close economics, the "30 × $9.9M = $297M" framing of the cap, §5's three
+                             readings, and the margin reconciliation. All arithmetic above is reproducible from the
+                             published parameters
     explicitly unresolved    whether the 30-short close was refused by the relayer or simply unprofitable, and whether
                              the trader is the same party across the "new accounts" the team describes
 
