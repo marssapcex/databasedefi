@@ -1,20 +1,6 @@
-Jolt / Dory — forged proofs in ZK mode: the verifier never binds the opening point
 
-name  : Jolts / Dory (zkVM) — folder jolt
-date  : 2026-07-13 write-up · reported to a16z, patched 2026-07-03 (dory 0.4.0 + jolt#1664)
-impact: complete break of soundness in ZK mode — for any false statement a proof can be constructed that the stock verifier accepts (PoC: is_seven(6) == true). Non-ZK path unaffected
-type  : missing constraint (opening point not bound) chained with Fiat-Shamir ordering in sumcheck
-src   : https://github.com/a16z/jolt  (pinned by the PoC at commit 78807efcd1f7a5279da4e8ebfa00f7c30d572afa)
-        vulnerable verifier stage: crates/jolt-verifier/src/stages/stage8/verify.rs — full file in src.md
-        dory wrapper:              crates/jolt-dory/src/scheme.rs — full file in src.md
-        fixes: https://github.com/a16z/dory/pull/23 · https://github.com/a16z/jolt/pull/1664 — see fix.md
-        PoC:  https://github.com/verialabs/Jolt-PoC/tree/main/poc — files in poc.md
-
-
-A Technical Breakdown of Jolt's Cryptography (and the exploit)
 
 This is a technical analysis of the Dory vulnerability that was found and poc’d by our agent. This blog goes much deeper into the mathematics behind how the exploit actually worked. If you’ve landed in the wrong blog, you can read how our AI found it here.
-
 TL;DR
 
     Ordering of Fiat-Shamir in Sumcheck
@@ -22,16 +8,19 @@ TL;DR
     Exploiting the constraint and backsolving from the Fiat-Shamir ordering
     is_seven(6) == true (6 == 7)
 
+About Us
+
+At Veria Labs, we build AI pentesting agents that automatically find and fix security vulnerabilities in your application. Founded by members of the #1 competitive hacking team in the U.S., we’ve found critical vulnerabilities in every company we’ve worked with, from small startups to enterprise giants.
+
+Think we can help secure your systems? We’d love to chat! Book a call here.
 What is Jolt?
 
 We’ve covered Jolt in our other blog but in brief, Jolt is a zkVM for RISC-V built as a general purpose zkVM for proving arbitrary executions. While it can be used as a standalone library, Jolt is expected to be the backbone of the new Zero L1 chain currently being developed by LayerZero.
 
 Jolt will facilitate private payments on the Zero network. This allows anyone to verify transactions without seeing details like wallet addresses, amounts, etc.
-
 Vulnerability Details
 
 This section covers the math, the vulnerabilities, and how they were chained. As always, this may get quite messy.
-
 Background
 
 From a program to polynomials: A zkVM proves “this program ran correctly and produced this output.” Jolt encodes the execution trace as a family of multilinear polynomials {Pi}i∈[m] over the BN254 scalar field 𝔽=𝔽r, where each Pi:𝔽n→𝔽 is the multilinear extension of its values on the boolean hypercube,
@@ -57,7 +46,6 @@ Security relies on this binding invariant. Anything that can change whether the 
 Polynomial commitments (Dory). The openings Pi(𝐫)=vi are discharged by a polynomial commitment scheme. Jolt batches its polynomials under powers of a challenge γ into one instance (𝒞∗,𝐫,y∗) with 𝒞∗=∑iγi𝒞i, and proves it with Dory.
 
 Dory is a pairing based scheme, also developed by a16z, over 𝔾1,𝔾2,𝔾T with a pairing e:𝔾1×𝔾2→𝔾T. Dory asserts that a committed polynomial 𝒞∈𝔾T satisfies P(𝐳)=y with a final pairing identity of the form ∏ke(Lk(𝐳),Rk)=𝒞⋅e(⋅,e2), where e2∈𝔾2 encodes the claimed value.
-
 The Ordering of Fiat-Shamir in Sumcheck
 
 The ZK sumcheck fixes its random challenges before the prover commits to the hidden output claims. The batching coefficients λ are drawn up front, the round polynomials are folded to produce 𝐫, and only afterwards are the hidden output claims added into the transcript:
@@ -79,7 +67,6 @@ output_claim_values[output_index] += delta_i;   // v_k ↦ v_k + δ*
 *opening_value           += delta_i;
 
 But by design this isn’t supposed to work: the Stage 8 Dory opening is supposed to reject any 𝐯 whose openings don’t match the real polynomials Pi at 𝐫.
-
 The Vulnerability: Missing Constraint in Dory Dependency
 
 Jolt calls the Dory library for all proving/verifying related to Dory. In Dory’s zk verifier, it never ties the proof to the point it is supposed to be evaluated at. Stage 8 first collapses all the committed polynomials into a joint opening (𝒞∗, 𝐫, y∗) with 𝒞∗=∑iγi𝒞i, and hands it to verify_zk with the point 𝐫 but no value, since in ZK the evaluation stays concealed as ycom=𝖢𝗈𝗆(y∗;⋅):
@@ -105,7 +92,6 @@ let (e2, _is_zk) = (setup.g2_0.scale(&evaluation), false);  // e2 binds `evaluat
 
 The side proofs check that ycom is a well formed commitment, but they never check that it actually commits to P∗(𝐳). So with e2 as a free group element the prover supplies, the acceptance relation stops depending on 𝐳 altogether:
 ∃π:V(𝒞∗,𝐳,π)=1  for every 𝐳∈𝔽n.
-
 The Full Exploit
 
 For the PoC, our agent setup a simple Rust program of:
@@ -135,16 +121,41 @@ The prover emits a perfectly honest Dory opening at this wrong point, π←𝗈�
 
 This was run against an unchanged verifier and both honest and forged proofs:
 𝚑𝚘𝚗𝚎𝚜𝚝.𝚋𝚒𝚗→𝖮𝗄 (y0∗=0),𝚙𝚘𝚌.𝚋𝚒𝚗→𝖮𝗄 (y0∗=1):6=7.
-
 Impact in the zkVM
 
 This is a total break of soundness in ZK mode. For an arbitrary false statement S there exists an constructible π with 𝖵𝖾𝗋𝗂𝖿𝗒zk(S,π)=1, against the unchanged verifier. The transparent path, binding both y (via e2=y⋅g2) and 𝐳, is unaffected.
 
 Since Jolt is used as a general purpose zkVM as well as being the backbone of the Zero L1 chain, this makes it the highest impact for a zkVM. On the blockchain, depending on how it will be used, can most likely be used to forge false transactions or introduce an infinite mint.
-
 Remediation
 
-Patching the Dory vulnerability can be done in either the library or Jolt itself. Bind the opening point. The cleanest fix would be to directly patch this on the Dory library side. That said, there is a comment that claims the caller must bind this before calling any Dory functions. So, to fix this on the Jolt side, we can apply the patch (nguyên văn trong fix.md, cùng với bản vá thực tế đã merge).
+Patching the Dory vulnerability can be done in either the library or Jolt itself. Bind the opening point. The cleanest fix would be to directly patch this on the Dory library side. That said, there is a comment that claims the caller must bind this before calling any Dory functions. So, to fix this on the Jolt side, we can apply the patch:
+
+--- a/crates/jolt-dory/src/scheme.rs
++++ b/crates/jolt-dory/src/scheme.rs
+@@ fn open_zk(poly, point, _eval, setup, hint, transcript) {
+         let ark_point: Vec<ArkFr> = point.iter().rev().map(jolt_fr_to_ark).collect();
++        // Bind the opening point before Dory derives its challenges.
++        transcript.append(&LabelWithCount(b"zk_dory_point_bind", point.len() as u64));
++        for p in point {
++            p.append_to_transcript(transcript);
++        }
+         let mut dory_transcript = JoltToDoryTranscript::new(transcript);
+
+--- a/crates/jolt-dory/src/scheme.rs
++++ b/crates/jolt-dory/src/scheme.rs
+@@ fn verify_zk(commitment, point, proof, setup, transcript) {
+         let ark_commitment = jolt_gt_to_ark(&commitment.0);
++        // Mirror the prover: bind the same point before verification draws challenges.
++        transcript.append(&LabelWithCount(b"zk_dory_point_bind", point.len() as u64));
++        for p in point {
++            p.append_to_transcript(transcript);
++        }
+         let mut dory_transcript = JoltToDoryTranscript::new(transcript);
+
+With this in place an honest proof still verifies, and a proof produced at a different point is rejected:
+
+verify at correct point = Ok(...)
+verify at wrong point   = Err(VerificationFailed)
 
 Conclusion
 
