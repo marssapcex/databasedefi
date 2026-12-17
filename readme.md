@@ -82,8 +82,8 @@ un-`ready` token from `_minimumBalances` instead of its real balance, `gulp` fli
 produce, while a plain `transfer` moves the real balance outside every check), and **Rhea/Burrowland**
 (2026-04, ~$18.4M — no magic number at all: the corner is a predicate over the shape of the caller's route).
 It closes with the search problem stated formally (`A*` is a function of the state you manufacture, so
-compute the state first and bisect on the amount), twelve concrete audit checks, the fix patterns, and a
-short operator note on the Indexed→KyberSwap case.
+compute the state first and bisect on the amount), twelve concrete audit checks, and the fix patterns.
+Purely technical: no identities, no legal history, no attribution — the case is the code.
 
 ## Conventions
 - [`audit-findings/orchard`](audit-findings/orchard/audit.md) — Zcash Orchard pool (`halo2_gadgets`, found 2026-05-29, fixed at NU6.2 block 3,364,600; GHSA-ww9q-8r59-xv46 / CVE-2026-54496, CVSS 9.3): the variable-base scalar-mul gadget wrote the incomplete-addition base with `assign_advice` instead of `copy_advice`, so `q_mul_2` enforced only that `(x_p, y_p)` was *constant* across the loop and never that it was `g_d` — a prover could pick a wrong `nk`, derive the wrong `ivk` honestly, then solve a base `B' = [ivk⁻¹] pk_d` that satisfies the diversified-address check anyway, giving a fresh nullifier per wrong `nk` and unbounded, undetectable counterfeit inside the pool (bounded only by the turnstiles on exit). Fix: [fix.md](audit-findings/orchard/fix.md) (commit `d8e48ef`, two `copy_advice` calls + `CircuitVersion` to keep the old verifying key for sync). Source: [src.md](audit-findings/orchard/src.md) · [poc.md](audit-findings/orchard/poc.md) (no public counterfeiting PoC; the fix's regression test proves the gap is exactly two copy constraints).

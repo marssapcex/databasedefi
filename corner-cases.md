@@ -387,7 +387,7 @@ Three corner-shaped facts in twenty lines:
       require(tokenAmountIn <= maxAmountsIn[i], "ERR_LIMIT_IN");
 ```
 
-Reported from the incident and the court filings: `$157M` of flash loans, `$109M` spent buying nearly all
+Reported from the incident: `$157M` of flash loans, `$109M` spent buying nearly all
 of one pool's UNI (which the pool used as its benchmark for total value), UNI's internal price reaching
 **860×** its market price while the pool's own valuation estimate fell by **~380×**, and then a
 `$2.4M` Sushi **donation** — not a swap — that pushed a newly introduced token past whatever limit was
@@ -431,7 +431,13 @@ flag, expressed one level of abstraction higher: **the code compared the input t
 
 ## 6. The search problem
 
-Everything above is one problem in three costumes. Formally, the attacker needs
+Everything above is one problem in three costumes. Note the threat model first: it is a **solver**, not
+a sampler. Every number in this document was *derived* — read the formula, invert it, compute the exact
+input, pay the fees to put the state where it needs to be. A defence that only survives random amounts
+(obscure parameters, odd decimals, weird tick spacing) is worth nothing against that, and the search
+below is cheap for anyone who can do the algebra.
+
+Formally, the attacker needs
 
 ```
 find (S, A) such that  Profit(S, A) > 0
@@ -522,29 +528,7 @@ One assert per pair is cheaper than one incident per pair.
 
 ---
 
-## 9. The operator
-
-Worth knowing because it changes what you defend against. Andean Medjedovic — Waterloo pure-math
-undergrad at 14, master's finished in a year, Putnam score 39, two Code4rena wins in the summer of 2021
-— took **one month** to write the Indexed exploit script, ran it on 2021-10-14 with `$157M` of flash
-loans, and answered the 10%-bounty offer with *"You were out-traded. There is nothing you can do about
-that."* Two years later, in November 2023, the same person is the prime suspect in the KyberSwap
-`$48.4M` exploit; the FBI unsealed an indictment (wire fraud, attempted extortion, money laundering) in
-February 2025; he is a fugitive after a period of detention in Europe that ended without extradition.
-
-Two implications for the audit, not for the morality:
-
-* **The threat model is a solver, not a script kiddie.** Both exploits are *derivations*: read the
-  math, invert it, compute the exact input, pay the fees to construct the state. The defence that works
-  against "try random amounts" (obscurity, weird parameters) is worth nothing here.
-* **"Code is Law" has been tested and lost.** A New York jury convicted Avraham Eisenberg in April 2024
-  for the Mango Markets exploit — his defence was that he had merely used the protocol as written. The
-  technical lesson is the mirror image: *the code being unambiguous does not make the economics
-  legitimate*, and from a defender's point of view both are irrelevant — the money leaves either way.
-
----
-
-## 10. Reproduction
+## 9. Reproduction
 
 The two arithmetic claims in §2.3 are one-screen scripts. Sensitivity of the final price to one unit of
 `deltaL` (price-increasing exact-input branch, integer-exact):
@@ -586,7 +570,7 @@ defence and no attacker.
 
 ---
 
-## 11. Provenance
+## 10. Provenance
 
 | claim | status |
 |---|---|
@@ -594,12 +578,11 @@ defence and no attacker.
 | `estimateIncrementalLiquidity` floors `deltaL` under a comment that says round up | **source-quoted** — `SwapMath.sol` L186-L194 of the July-2023 tree |
 | `Pool.sol` `if (swapData.sqrtP != swapData.nextSqrtP) { … break; }` | **source-quoted** — L412-L419 of that tree (pre-fix: L404-L408 of the legacy tree) |
 | reach-vs-input values `…999`/`…000`, `3 wei` sub-swap, 500 ETHx flash loan, 6.364 WETH profit | **reported** — BlockSec, CertiK, 100proof, Elysia analyses |
-| the 74× sensitivity ratio and the `deltaL` derivative | **derived by us** — the script in §10, run locally |
+| the 74× sensitivity ratio and the `deltaL` derivative | **derived by us** — the script in §9, run locally |
 | `_onSwapGeneral`, `_upscale`, `_downscaleDown` | **source-quoted** — `balancer-v2-monorepo` @ `2a698757fbb6991c80f6bcce366ddc0d54d0afa9` |
 | Aug-2023 loss $2.12M / $242M at risk; rate `1,012,181,365,780,643,700` → `40,240,000,000,000,000,000`; "output < scalingFactor ⇒ 0" | **reported** — BlockSec, Immunefi, Balancer |
 | Nov-2025 Balancer `_swapGivenOut` upscale explanation, ~$120M | **reported** — not re-derived here; no code quoted |
 | `_getInputToken`, `gulp`, `joinPool` | **source-quoted** — `indexed-finance/indexed-core` @ `master` |
 | `ready`-flip at exact equality ⇒ `MIN_WEIGHT` | **derived by us** from those three functions; we do **not** claim the attacker used that exact case |
-| $157M flash loan, 860× UNI, 380× valuation collapse, $2.4M Sushi donation, ~$16.5M, ~3 ETH fees | **reported** — Bloomberg Businessweek, The Globe and Mail, Indexed's own account |
-| Medjedovic's timeline, indictment, fugitive status; Eisenberg's conviction | **reported** — DOJ/FBI releases, court filings as summarised in the press |
+| $157M flash loan, 860× UNI, 380× valuation collapse, $2.4M Sushi donation, ~$16.5M, ~3 ETH fees | **reported** — post-incident analyses and contemporaneous reporting; the mechanism above is quoted from the contracts, not from any account of the incident |
 | Rhea numbers and the structural predicate | see `audit-findings/rhea-burrowland-route-double-count/poc.md` §8 |
