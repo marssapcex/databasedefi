@@ -5,7 +5,7 @@ This repository hosts two security-research corpora. The protocol contracts, tes
 | | Corpus | Contents | Size |
 |---|---|---|---|
 | 1 | [`evm-hack-analyses/`](evm-hack-analyses/README.md) | incident write-ups, one folder per hack — what happened, why the code broke, what it cost | **982** incidents, `2017-07` → `2026-12` |
-| 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 10 projects (`xrp`, `zkfreebug`, `jolt`, `aleo`, `injective`, `liquid`, `nomic`, `chainflip`, `hyperbridge`, `syscoin`) |
+| 2 | [`audit-findings/`](audit-findings/xrp/audit.md) | write-up, vulnerable source and PoC, copied verbatim | 11 projects (`xrp`, `zkfreebug`, `jolt`, `aleo`, `injective`, `liquid`, `nomic`, `chainflip`, `hyperbridge`, `syscoin`, `omnipair`) |
 
 ## 1. Incident analyses — `evm-hack-analyses/`
 
@@ -31,6 +31,8 @@ One folder per project, all Markdown: `audit.md` (title, date, src links, the fu
 
 - [`audit-findings/hyperbridge`](audit-findings/hyperbridge/audit.md) — Hyperbridge / ISMP Token Gateway on Ethereum, 2026-04-13 (~$237,000 realised): `HandlerV1.handlePostRequests` passed an attacker-chosen `leaf.index` to the MMR verifier, where an index at the subtree boundary emptied the leaf set and `CalculateRoot` promoted `multiproof[0]` — set to the stored overlay root — into the computed root; the proof therefore proved nothing, a forged `ChangeAssetAdmin` request was dispatched, ERC-6160 `changeAdmin` handed the attacker minter rights on bridged DOT and 1,000,000,000 DOT were minted and sold for 108.206143512481490001 ETH. Source: [src.md](audit-findings/hyperbridge/src.md) · PoC: [poc.md](audit-findings/hyperbridge/poc.md) · patch: [fix.md](audit-findings/hyperbridge/fix.md).
 - [`audit-findings/syscoin`](audit-findings/syscoin/audit.md) — Syscoin bridge (UTXO <-> NEVM), 2026-06-07: a version-141 allocation burn carried two asset commitments for one output — native `assetGuid=123456` and the attacker's custom `assetGuid=4` — the on-chain relay (`parseFirstAssetCommitmentInTx`) read only the first, consensus `LoadAssets()` let the last overwrite the same output, and `SyscoinVaultManager` released 5,000,000,000 native SYS with no burn behind it (~$8.56M nominal, 568% of supply). Returned in full and burned to OP_RETURN; bridge paused. Source: [src.md](audit-findings/syscoin/src.md) · PoC: [poc.md](audit-findings/syscoin/poc.md) · patch: [fix.md](audit-findings/syscoin/fix.md).
+
+- [`audit-findings/omnipair`](audit-findings/omnipair/audit.md) — Omnipair V1 (Solana GAMM, 2026-12-14, ~$155K-165K across 26-27 pools): liquidating an insolvent position writes the bad debt off against the AMM's *pricing* reserves (`decrease_debt`: `pair.reserve0 = pair.reserve0.checked_sub(amount).unwrap_or(1)`) and adds the seized collateral to the other reserve, while any signer may liquidate and no debt token is paid in — so a borrower self-liquidates for free, bends the curve, and swaps against it in the same transaction (16.8x effective-vs-fair on TRCH1). Source: [src.md](audit-findings/omnipair/src.md) · PoC: [poc.md](audit-findings/omnipair/poc.md) (no public patch; V1 is reduce-only).
 
 ## Conventions
 
