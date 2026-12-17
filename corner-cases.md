@@ -193,7 +193,7 @@ is needed: the attacker arranges for the remaining distance to be *smaller than 
 right up to the boundary first), and then a whole band of amounts is exploitable and findable by
 bisection. `reach − 1` is just the far end of the band.
 
-(Numbers above: our own integer-exact transcription of the three formulas, script in §7; the trigger
+(Numbers above: our own integer-exact transcription of the three formulas, script in §8; the trigger
 values in the table are from the cited analyses.)
 
 ### 2.4 The sequence, and why each step is forced
@@ -341,6 +341,12 @@ That comment is the specification, the warning and the post-mortem at once:
   `_scalingFactor()`. **The bug was documented, in a comment, for four years, with its precondition
   spelled out.**
 
+One more layer, which only shows up when you read the override rather than the helper: the factor passed
+into `_upscale` is itself produced by a `mulDown`. `ComposableStablePoolRates._scalingFactors()` computes
+`_getScalingFactor(i).mulDown(_getTokenRate(i))` — the decimal factor times a **rate read through a
+cache** — so the value is floored twice before the invariant sees a balance, and it is *state*, not a
+constant: it differs per pool, per chain, and per refresh. §9.2 takes that apart.
+
 ### 3.2 What a floor actually costs, exactly
 
 `_upscale(a, f) = ⌊a·f / 1e18⌋`, so the loss is the discarded remainder:
@@ -358,13 +364,13 @@ Two consequences that decide the whole attack:
    (wstETH, osETH, rETH, cbETH) can carry the error. The on-chain factors in the two Ethereum pools were
    `1.073369637857500505e18` (osETH) and `1.239655095734259789e18` (wstETH).
 
-Worked. Rows 1–2 use rate-bearing factors chosen so that `a·f` lands just below an integer — the worst
-case the attacker solves for; rows 3–5 use the actual on-chain wstETH factor:
+Worked. Rows 1–2 use the two factors quoted in the published reconstruction of the attack; rows 3–5 use the
+on-chain wstETH factor. Every one of them is non-unitary — that is the precondition:
 
 | `a` (requested output) | `f` | `a·f/1e18` | charged basis | error |
 |---|---|---|---|---|
-| 4 wei | 1.218116415279760760e18 (chosen) | 4.8725 | **4** | −17.9% of the value moved |
-| 17 wei | 1.058132408689971699e18 (chosen) | 17.9883 | **17** | the entire 0.988 increment is gone |
+| 4 wei | 1.218116415279760760e18 (trace) | 4.8725 | **4** | −17.9% of the value moved |
+| 17 wei | 1.058132408689971699e18 (trace) | 17.9883 | **17** | the entire 0.988 increment is gone |
 | 17 wei | 1.239655095734259789e18 (wstETH) | 21.0741 | **21** | −0.35% |
 | 9 wei | 1.239655095734259789e18 (wstETH) | 11.1569 | **11** | −1.41% |
 | 6,669 wei | 1.239655095734259789e18 (wstETH) | 8267.2598 | **8267** | −0.0031% |
@@ -568,7 +574,7 @@ Practical rules that survive contact with a chain:
 
 ---
 
-## 6. What to do while auditing — fourteen checks
+## 6. What to do while auditing — sixteen checks
 
 1. **Mark the equality column of every comparison.** For each `>`, `>=`, `<`, `<=`, `!=`: what happens
    *at* equality, and is the tie aligned with the protocol's interest? The ones you cannot answer are
@@ -607,6 +613,12 @@ Practical rules that survive contact with a chain:
 14. **Audit cancellations, not just directions.** When one path floors and another ceils the same value,
     the bug has no signature in amounts: conservation, fee accounting and amount-level fuzzing all pass.
     Only a stored-vs-true reconciliation (`D_stored <= D(balances_true)`) sees it.
+15. **Enumerate the population behind any finding.** For an arithmetic bug the instances are the factory's
+    pools, in every chain and every fork. Attach the count, and state the predicate in terms of state
+    (`f`, `n`, decimals, depth) rather than in terms of the function you found it in.
+16. **Grade severity against state, then replay across instances.** Ask what the bug costs in a pool whose
+    balance is one wei, in a pool with a rate provider, and in a pool with six-decimal tokens. If the three
+    answers differ by an order of magnitude, the finding is a family with a distribution, not a constant.
 
 ---
 
@@ -705,15 +717,130 @@ it in one.
 
 ---
 
-## 9. The adversary, as a capability
+## 9. One implementation, many instances
+
+The two sections above read as if there were one pool. There were dozens, on nine chains, and mostly the
+same bytecode behind them. That is the part of the work arithmetic alone does not explain: a factory
+deploys one implementation, so the **vulnerability is invariant** — and the **solution is not**.
+
+### 9.1 The population is a predicate, not a code path
+
+Every ComposableStablePool in existence runs the same `_upscale`. Almost none of them could be attacked.
+Instances differ in the four numbers §3 treats as parameters — `f` (the effective scaling factor), `n` (the
+token count), `A` (amplification), `b` (each balance) — and the attack pays only where `f ≠ 1e18` (a rate
+provider) and `b` can be driven to single digits. Balancer's own summary of the affected set is exactly
+that: *exact-out ∧ rate-provider ∧ low-liquidity*. None of those three words names a line of code; all
+three name state.
+
+KyberSwap's predicate has the same shape in a different space: is there a **vacuum** — a band above the
+current tick with no resting liquidity — close enough that one swap reaches it, and can I mint my own
+range inside it? In the ETHx/USDC instance the vacuum sat at tick 305000 and the attacker minted across
+`[305000, 305408]`; in the wstETH/ETH instance the price first had to be pushed from 1.05 to 0.0000152.
+Different lattice, different depth, same predicate.
+
+So the first tool is a **query**: enumerate the factory's pools, evaluate the predicate, rank by
+`TVL × 1/(n·b)`. A fuzzer cannot do this step, because the target is not a byte pattern — it is a join
+between contract state and arithmetic.
+
+### 9.2 Composition changes the algebra, so nothing transfers
+
+`n` is not what a front-end calls the pool. A composable pool registers its **own BPT as a token**, so a
+"two-token" pool enters the invariant with `n = 3`, and the `wstETH/rETH/sfrxETH` pools with `n = 4`: a
+different `n^n` in every term of §3.4, and a different `1/(n·b)`. A solver written for the three-token case
+returns the wrong amount on the four-token one.
+
+The effective scaling factor is not a decimal constant either.
+`ComposableStablePoolRates._scalingFactors()` builds it as `_getScalingFactor(i).mulDown(_getTokenRate(i))`
+— decimals times a **rate read through a cache** — so:
+
+* two pools holding the same tokens on two chains can have different `f`, because their rate caches were
+  refreshed at different times;
+* `f` moves while the attack runs, because `_getTokenRate` is state, not a constant;
+* the floor is applied **twice** — once building the factor, once in `_upscale` (§3.1) — before the
+  invariant ever sees a balance. For 18-decimal tokens the first floor is exact (`1e18 × rate`), for a
+  six-decimal token it is not.
+
+KyberSwap has the same non-transferability on the other axis: the tick lattice is a per-pool parameter, the
+resting liquidity is a per-pool distribution, so the amount that lands one wei short of the reach is
+different in every pool.
+
+### 9.3 The state is built per instance, from scratch
+
+The target is often a decimal constant — which is what makes the operation legible — but the path to it is
+not, and does not carry over:
+
+* Balancer: an `exitSwap` plus BPT flash-swaps until the two working balances were *exactly*
+  `100,000,000,000` wei (a round number, chosen); then ping-pong cycles whose micro-swaps landed at 17 wei
+  31 times; then a BPT ladder at `1e4 … 1e22`.
+* KyberSwap: drain to the vacuum, then `mint` a range — 3.4 wstETH across 408 ticks — and immediately
+  `burn` 0.56 of it, reportedly *to make the subsequent numbers line up*; then two swaps of 1,056 and
+  3,911 wstETH. The burn is the tell: the state was being tuned to the arithmetic, not the reverse.
+
+Published pool-by-pool results from the same campaign, same bug:
+
+| instance | tokens in the invariant | rate-bearing token(s) | taken |
+|---|---|---|---|
+| osETH/WETH-BPT (Ethereum) | 3 | osETH `1.073369…e18` | 4,623 WETH + 6,851 osETH |
+| wstETH/WETH-BPT (Ethereum) | 3 | wstETH `1.239655…e18` | 1,963 WETH + 4,259 wstETH |
+| wstETH/rETH/sfrxETH (Ethereum, two pools) | 4 | three rates | 191 wstETH + 2,148 sfrxETH + 220 rETH, and 4 ETH from the sibling |
+| wstETH/rETH/cbETH (BEX, Berachain) | 3 | two rates | 462 ETH |
+| rETH/WETH (Base) | 3 | rETH | 41 ETH |
+| weETH/WETH (Base) | 3 | weETH | < 1 ETH |
+
+24,733 ETH from the Ethereum set, and under one ETH from a Base pool in the same campaign — with identical
+code. The spread is `1/(n·b)` meeting each pool's depth: the arithmetic was the same everywhere, the
+*severity* was a property of the instance.
+
+### 9.4 Across chains there is no transaction
+
+There is no atomicity between chains, and the campaign had to be **scheduled**, not broadcast:
+
+* **Defence has a clock.** First alarm 07:46 UTC; Hypernative's automation had every CSPv6 pool paused by
+  08:06–08:07. So the exploitable set was the pools whose pause windows had already *expired* — a
+  governance parameter that differs per pool and per chain, not a line of Solidity. The multi-chain
+  schedule was racing a timer whose value changes on every deployment.
+* **Each chain is its own race.** Separate block times, gas markets, mempools, RPCs. The same primitive on
+  nine chains is nine independent MEV contests, and a copycat landing second takes nothing but the state
+  you prepared.
+* **Take and move are decoupled.** Proceeds were parked as Vault **internal balances** and withdrawn later
+  (`manageUserBalance(WITHDRAW_INTERNAL)`), so the expensive part — nine chains of state construction —
+  ran first and the sweep ran once, afterwards, when the price impact of the other chains was known.
+* **KyberSwap ran the same pattern on six chains over hours**: one flash loan per pool, pools independent
+  of each other, proceeds consolidated across chains afterwards.
+
+The capability this reveals is not "a big transaction". It is **portfolio management under adversarial
+timing**: N independent solves, each with its own cost and its own ordering constraint, against a defence
+that is closing.
+
+### 9.5 Forks are instances you did not ship
+
+BEX on Berachain and Beets on Sonic ran the same code with their own `A`, own tokens, own balances, and the
+attacker treated them as more instances of the same predicate. Fixing the upstream repository, or pausing
+the pools you operate, does nothing for a fork you do not control; the unit of both attack and defence is
+the **implementation family**, enumerated.
+
+### 9.6 What this changes in the report
+
+* **Severity is a function, not a label.** For this class write it against state: the loss is ~zero when
+  `f = 1e18`, and `≈ (1 − 1/f)·D` when `b` has been driven to one unit. The same bytecode is a non-event in
+  a deep 18-decimal pool and a total loss in a thin rate-bearing one. A severity that does not mention
+  `f`, `n` and `b` is not yet a severity.
+* **The population is part of the finding.** A finding on one pool is a claim about every instance that
+  satisfies the predicate — including forks, and including pools a factory will deploy next month from a
+  template you left enabled.
+* **One test is one point.** A suite that runs a three-token pool with default parameters tests a single
+  point of a domain the attacker treats as a space to search and solve.
+
+---
+
+## 10. The adversary, as a capability
 
 No names, no biography — only what it changes about your threat model.
 
 The people who find this class are not running scanners. Reporting on the later of the two incidents
-describes an operator who completed a master's degree in pure mathematics at 18 and was preparing for
-doctoral work, spent roughly a month writing the exploit script, and answered a bounty offer by pointing
-out that the trades were within the protocol's own rules. Whether the attribution is right is not the
-point; the *capability profile* is, and it is the one you should assume:
+describes months of work by someone with formal training in the mathematics behind the invariant, whose
+operations stayed inside the protocol's own rules throughout. The attribution is not the point; the
+*capability profile* is, and it is the one you should assume:
 
 * they read the maths, invert it, and compute the input — so parameters chosen "to be weird" (odd
   decimals, unusual tick spacing, bespoke amplification) create no security margin at all;
@@ -728,7 +855,7 @@ that any bound in the code will be evaluated at equality by someone who has solv
 
 ---
 
-## 10. Provenance
+## 11. Provenance
 
 | claim | status |
 |---|---|
@@ -736,11 +863,11 @@ that any bound in the code will be evaluated at equality by someone who has solv
 | `estimateIncrementalLiquidity` floors `deltaL` under a comment that says round up | **source-quoted** — `SwapMath.sol` L186-L194 of the July-2023 tree |
 | `Pool.sol` `if (swapData.sqrtP != swapData.nextSqrtP) { … break; }` | **source-quoted** — L412-L419 of that tree (pre-fix: L404-L408 of the legacy tree) |
 | reach-vs-input `…999`/`…000`, `3 wei` sub-swap, 500 ETHx flash loan, 6.364 WETH profit | **reported** — BlockSec, CertiK, 100proof, Elysia analyses |
-| the 74× sensitivity ratio and the `deltaL` derivative | **derived by us** — script in §7 |
+| the 74× sensitivity ratio and the `deltaL` derivative | **derived by us** — script in §8 |
 | `_swapGivenOut`, `_upscale`, `_downscaleUp`, `_downscaleDown` | **source-quoted** — `balancer-v2-monorepo` @ `21dc0f223b…` (`BaseGeneralPool.sol`, L68-L85) and `e7918601ba…` (`ScalingHelpers.sol`, L35-L48); both files unchanged since 2022-10, i.e. these are the versions in production in 2025 |
 | `_calcInGivenOut`'s `+1` and `_calculateInvariant`'s "Always round down" | **source-quoted** — `StableMath.sol` @ `b46023f7c5…`, L164-L199 and L57-L71 |
 | the `+1` and the `_upscale` floor being the same unit, and cancelling at the corner | **derived by us** from those three functions |
-| the `D`-vs-one-unit table and the `≈ 1/(n·b)` scaling | **derived by us** — script in §7 |
+| the `D`-vs-one-unit table and the `≈ 1/(n·b)` scaling | **derived by us** — script in §8 |
 | 2025-11-03 event: date, chains, `v5` pools with expired pause windows, V3 unaffected | **reported** — Balancer's statement, Certora, BlockSec |
 | ~$128M–$128.6M (PeckShield, Check Point, DefiLlama) and ">$125M including forks" (BlockSec) | **reported** |
 | the operation sequence in §3.5 (exitSwap, batch flash-swap of BPT, calculated hops) | **reported** — reconstructed from Balancer's and third-party analyses; not re-run by us |
@@ -753,4 +880,14 @@ that any bound in the code will be evaluated at equality by someone who has solv
 | scaling factors `1.073369637857500505e18` (osETH) and `1.239655095734259789e18` (wstETH) | **reported** — on-chain values as published |
 | the fee-vs-loss ratio (~0.2% at a 0.01% tier) and the `1/(n·b)` framing | **derived by us** from the quoted formula |
 | KyberSwap loss ~$48.8M, date 2023-11-22, chains | **reported** |
-| the capability profile in §8 (academic background, one month of development) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |
+| ComposableStablePool registers its own BPT as a token, so a "two-token" pool has `n = 3` | **source-quoted** — `ComposableStablePoolStorage.sol` token slots and `_scalingFactor0..5` setup, L58-L119 |
+| the effective scaling factor is `_getScalingFactor(i).mulDown(_getTokenRate(i))`, i.e. decimals × a *cached, mutable* rate, floored once more | **source-quoted** — `ComposableStablePoolRates.sol` L270-L283 |
+| affected chains: Ethereum, Base, Avalanche, Gnosis, Berachain, Polygon, Sonic, Arbitrum, Optimism; forks BEX (Berachain) and Beets (Sonic) | **reported** — Balancer's preliminary incident report |
+| the pool-by-pool list and per-pool amounts in §9.3 (osETH/WETH, wstETH/WETH, wstETH/rETH/sfrxETH, ezETH/WETH, rsETH/WETH, weETH/rETH on Ethereum; wstETH/rETH/cbETH on BEX; rETH/WETH, weETH/WETH, cbETH/WETH on Base) | **reported** — the compilation of drained pool IDs published after the incident |
+| 24,733 ETH across the Ethereum pools; the two Ethereum pools ≈19,239 ETH | **reported** — two independent tallies; the difference is the other Ethereum pools in the list |
+| Hypernative's first alarm 07:46 UTC and CSPv6 pools paused by 08:06–08:07 | **reported** — Balancer's report |
+| the per-pool severity spread being `1/(n·b)` against each pool's depth | **derived by us** from §3.4 and the published amounts |
+| KyberSwap on six chains (Ethereum, Arbitrum, Optimism, Polygon, Base, Avalanche); per-chain totals differ between trackers, the chain count does not | **reported** — Rekt, CertiK, The Block, Neptune Mutual |
+| KyberSwap per-pool construction: 10,000 wstETH flash loan, price pushed 1.05 → 0.0000152, 3.4 wstETH minted across `[0.0000146, 0.0000153]`, 0.56 burned, swaps of 1,056 and 3,911 wstETH; vacuum at tick 305000 with a 408-tick range in the ETHx/USDC instance | **reported** — CertiK's walkthrough and the published analysis of the ETH/wstETH pool |
+| the reading that the burn "tuned the state to the arithmetic" | **our interpretation** of the reported magnitude, flagged as such |
+| the capability profile in §10 (mathematical training, months of work) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |

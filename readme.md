@@ -96,9 +96,14 @@ manufactures and the answer has to be *solved*, not fuzzed. Two incidents:
   `_scalingFactor()`, the only way `_upscale` can lose precision.
 
 It then puts the two side by side — a **decision** taken on one comparison versus an **error that
-cancels** — and closes with the search problem in its three regimes (a pinned band, a ratio, a structural
-predicate), fourteen concrete audit checks, the fix patterns, and three runnable scripts that reproduce
-the arithmetic. Purely technical: no identities, no biography, no legal history.
+cancels** — and adds the dimension that arithmetic alone does not explain: **one implementation, many
+instances**. The vulnerable code is identical bytecode on every pool of every fork of every chain, but the
+solution is per-instance — `f`, `n` (a composable pool counts its own BPT, so a "two-token" pool has
+`n = 3`), amplification, each balance, each tick lattice — so the attacker's first tool is a query over
+factory pools, not a fuzzer, and the severity of the same bug ranges from 24,733 ETH in the Ethereum set to
+under one ETH in a Base pool. It closes with the search problem in its three regimes (a pinned band, a
+ratio, a structural predicate), sixteen concrete audit checks, the fix patterns, and three runnable
+scripts that reproduce the arithmetic. Purely technical: no identities, no biography, no legal history.
 
 ## Conventions
 - [`audit-findings/orchard`](audit-findings/orchard/audit.md) — Zcash Orchard pool (`halo2_gadgets`, found 2026-05-29, fixed at NU6.2 block 3,364,600; GHSA-ww9q-8r59-xv46 / CVE-2026-54496, CVSS 9.3): the variable-base scalar-mul gadget wrote the incomplete-addition base with `assign_advice` instead of `copy_advice`, so `q_mul_2` enforced only that `(x_p, y_p)` was *constant* across the loop and never that it was `g_d` — a prover could pick a wrong `nk`, derive the wrong `ivk` honestly, then solve a base `B' = [ivk⁻¹] pk_d` that satisfies the diversified-address check anyway, giving a fresh nullifier per wrong `nk` and unbounded, undetectable counterfeit inside the pool (bounded only by the turnstiles on exit). Fix: [fix.md](audit-findings/orchard/fix.md) (commit `d8e48ef`, two `copy_advice` calls + `CircuitVersion` to keep the old verifying key for sync). Source: [src.md](audit-findings/orchard/src.md) · [poc.md](audit-findings/orchard/poc.md) (no public counterfeiting PoC; the fix's regression test proves the gap is exactly two copy constraints).
