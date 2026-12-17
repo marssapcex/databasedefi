@@ -926,6 +926,10 @@ struct per pool (`trickIndex`, `trickRate`, `trickAmt`, `startingRate`). The pub
 `trickIndex = 2` (osETH) with `trickAmt = 17` beside `trickIndex = 0` (wstETH) with `trickAmt = 4`, and
 121 swaps against pool 1 versus 105 against pool 2.
 
+(A caution about the public record: one widely quoted analysis describes the constructor as "65 identical
+cycles". 65 is the number of **fee transfers** to the Protocol Fees Collector; the `Swap` events number 226
+and form three different phases. Counting events beats summarising them — see §13.3.)
+
 That is the answer to "how does one exploit fit many pools": the **code** is invariant — the loop, the
 ladder, the search — and everything that differs (which index, which rate, which remainder, how many
 steps) is a constant the solver emits. Same structure as the protocol's own factory deployment, used
@@ -1020,3 +1024,42 @@ that any bound in the code will be evaluated at equality by someone who has solv
 | KyberSwap: `A = calcReachAmount(...) − 1`, chosen as the largest amount that still fails the reach test because the overshoot grows with `deltaL` | **reported** rationale (BlockSec) + **derived by us** from `calcFinalPrice`'s dependence on `deltaL` |
 | `calcReachAmount` / `estimateIncrementalLiquidity` / `calcFinalPrice` being `pure`, hence queryable by `eth_call` | **source-quoted** — `SwapMath.sol` of the pre-fix tree |
 | the capability profile in §11 (mathematical training, months of work) | **reported**, and deliberately anonymous: no name, no legal history, no attribution asserted |
+
+## 13. Sources, ranked by what they can carry
+
+Public accounts of these two incidents contradict each other in ways that matter, so this is a working
+list rather than a bibliography: what each source is *evidence for*, and where it is wrong or weaker than
+a neighbour.
+
+### 13.1 Balancer V2, Composable Stable Pools (2025-11-03)
+
+| source | use it for | caveat |
+|---|---|---|
+| [**Bearby — "Anatomy of the Balancer V2 ComposableStablePool Hack"**](https://blog.bearby.io/blog/balancer-v2-stable-pool-hack-2025/) | the **best account of the transaction**: 226 `Swap` events decoded (121 on the osETH pool, 105 on the wstETH pool), the three phases, the ÷100 exit cascade and ×1000 BPT-mint cascade, `A = 200,000` vs `A = 5,000,000`, the exact internal-balance deltas, the `mulDown` relative-loss table at 1/8/9/17/69 wei, and `cast` commands that reproduce every number | a blog, not a peer-reviewed write-up; per-token totals differ from other analyses at the wei level |
+| [**Coinspect — "Balancer V2 Stable Pools Exploit: Rate Manipulation"**](https://www.coinspect.com/blog/balancer-rate-manipulation-exploit/), and the case page ["Balancer V2 Stable Pools Rate Manipulation"](https://www.coinspect.com/learn-evm-attacks/cases/balancer-v2-stable-pools-rate-manipulation) | the **solver**: SC1/SC2 split, selector `0x524c9e20`, the helper's parameter tuple, binary search with `BAL#004` as the boundary signal, the `trickIndex`/`trickRate`/`trickAmt` fields, and decompiled `SC1_decompiled.sol` / `SC2_decompiled.sol` alongside a runnable reproduction | the Solidity on that page is a *reproduction*, not the attacker's source; field names are the decompiler's and some constants are tidied |
+| [**Check Point Research — "How an Attacker Drained $128M from Balancer Through Rounding Error Exploitation"**](https://research.checkpoint.com/2025/how-an-attacker-drained-128m-from-balancer-through-rounding-error-exploitation/) | first-hand monitoring timeline; that the theft happened **inside the constructor**; the three-address structure; the 65 transfers to the Protocol Fees Collector declining `0.414 → 3e-18` osETH | two errors, both instructive: it says "**six** networks" where Balancer's own report names nine, and reads the 65 **fee transfers** as "65 identical cycles", which the 226 decoded `Swap` events contradict |
+| [**Balancer's preliminary incident report**](https://x.com/balancer/status/1986104426667401241) | the only authoritative statement of **scope**: nine chains, CSPv5 with expired pause windows, CSPv6 auto-paused by Hypernative, V3 and other pool types unaffected, forks BEX/Beets | a thread, no transaction-level detail |
+| [**rekt — "Balancer: Rekt II"**](https://rekt.news/balancer-rekt2) | the **pool-by-pool list with pool IDs and amounts**, plus the fork totals (BEX ≈ $12.86M recovered, Beets ≈ $3.4M on Sonic) | secondary aggregation; figures move as recoveries land |
+| [**OpenZeppelin — "Understanding the Balancer V2 exploit"**](https://www.openzeppelin.com/news/understanding-the-balancer-v2-exploit) | why the precondition existed: the 2021-07-16 `_scalingFactor()` override in `MetaStablePool`, and which pools the old audit actually covered | analysis of the pattern, not of the 2025 operation |
+| [**Quint — "balancerbug"**](https://quint.sh/posts/balancerbug) | the invariant that *would* have caught it: `D_stored ≤ D(balances_true)`, and the three natural invariants that miss | a modelling post; its model is not the deployed code |
+
+### 13.2 KyberSwap Elastic (2023-11-22/23)
+
+| source | use it for | caveat |
+|---|---|---|
+| [**BlockSec — "Yet Another Tragedy of Precision Loss"**](https://blocksec.com/blog/yet-another-tragedy-of-precision-loss-an-in-depth-analysis-of-the-kyber-swap-incident-1) | the **root cause at line level**: `estimateIncrementalLiquidity` floors `deltaL` under a comment that says round up (`mulDivFloor`, L189), the `!=` test, and the doubled liquidity in the events: `74,692,747,583,654,757,908 → 149,385,495,167,309,515,816` | pool-specific; read with the companion post below |
+| [**BlockSec — "Masterful Exploitation of Rounding Errors with Exceedingly Subtle Calculations"**](https://blocksec.com/blog/kyberswap-incident-masterful-exploitation-of-rounding-errors-with-exceedingly-subtle-calculations) | the **per-pool script**, six steps, on the frxETH/WETH pool `0xfd7b…`: 2,000 WETH Aave flash loan, 6.850 WETH to push price into the vacuum, mint-then-burn to fix the range and total liquidity, 387.170 WETH placed so `nextTick == currentTick`, 0.06 frxETH back out for 396.244 WETH | describes one pool; do not generalise its amounts |
+| [**CertiK — "KyberSwap Elastic"**](https://www.certik.com/blog/kyberswap-elastic) | the **ETHx/USDC instance** end to end (500 ETHx flash loan, tick 305000, the 408-tick range, `usedAmount` = `…360000000` vs input `…359999999`), and the per-chain loss table | total differs from other trackers; per-chain splits conflict across sources |
+| [**KyberSwap — post-mortem of the Elastic exploit**](https://blog.kyberswap.com/post-mortem-kyberswap-elastic-exploit/) | the protocol's account, the pre-fix `>=` in `computeSwapStep` and the May-2023 change to `>`, and the exact `sqrtP` values (`339155191902819413739723733068166101` vs the tick-305408 price `…12225936896397443374`) | written by the affected party; no solver detail |
+| [**SharkTeam report (PDF)**](https://www.sharkteam.org/report/analysis/20231127001A_en.pdf) | the reach/input digits for the wstETH/ETH pool (`1,056.056735638220800000` vs `…799999`) and the tick `-111311` vs `-111310` | a short PDF; no multi-pool treatment |
+| [**rekt — "KyberSwap: Rekt"**](https://rekt.news/kyberswap-rekt) / [**The Block**](https://www.theblock.co/news/regulation/2023-11-22-dex-protocol-kyberswap-appears-to-lose-47-million-in-possible-exploit-264432) / [**Neptune Mutual**](https://medium.com/neptune-mutual/how-was-the-kyber-network-exploited-f0e553352dd0) | the **six-chain scope** and the per-chain totals, which differ between them (`$20.7M` vs `$16.8M` on Arbitrum, etc.) | aggregator-grade; the chain *count* is stable, the split is not |
+
+### 13.3 Reading order, and the rule
+
+For the arithmetic, read the code (§2, §3, §10 quote it verbatim) and use these pages for the *operation*.
+For the operation, prefer the source that decoded events over the source that summarised them: Bearby's 226
+`Swap` events beat "65 identical cycles"; Balancer's nine-chain list beats "six networks"; BlockSec's
+`74,692,747,583,654,757,908 → 149,385,495,167,309,515,816` beats any prose about "double counting". When
+two accounts disagree, the tie-break is always the same — **which one counted the events**, and can you
+reproduce the count with `cast`.
+
