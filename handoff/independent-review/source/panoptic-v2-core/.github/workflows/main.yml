@@ -1,0 +1,82 @@
+name: Tests
+on: [push]
+jobs:
+  foundry:
+    strategy:
+      fail-fast: true
+    name: Foundry suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      FOUNDRY_PROFILE: ci_test
+      ETH_RPC_URL: ${{ secrets.ETH_RPC_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: oven-sh/setup-bun@v2
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      # Fork state at the pinned ci_test block never changes, so cache it across runs.
+      - name: Cache fork state
+        uses: actions/cache@v4
+        with:
+          path: ~/.foundry/cache/rpc
+          key: foundry-rpc-${{ github.sha }}
+          restore-keys: foundry-rpc-
+      - name: Compile metadata
+        run: |
+          bun run ./metadata/compiler.js
+      - name: Build
+        run: |
+          forge --version
+          forge build
+        id: build
+      - name: Run Forge tests
+        run: |
+          forge test --fork-url "$ETH_RPC_URL" -vvv --fuzz-runs 100
+        id: forge-test
+
+  contract_sizes:
+    strategy:
+      fail-fast: true
+    name: Check contract size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Install Foundry
+        uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: stable
+      - name: Build and check sizes (normal)
+        env:
+          FOUNDRY_PROFILE: ci_sizes
+        run: |
+          forge --version
+          forge build --sizes
+        id: build_normal
+      - name: Check upgradeable storage layouts (append-only vs frozen versions)
+        env:
+          FOUNDRY_PROFILE: ci_sizes
+          EVENT_BEFORE: ${{ github.event.before }}
+          REF_NAME: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          BASE_REF=""
+          if [ "$REF_NAME" = "main" ] && [ -n "$EVENT_BEFORE" ] && [ "$EVENT_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            BASE_REF="$EVENT_BEFORE"
+          elif git rev-parse --verify origin/main >/dev/null 2>&1; then
+            BASE_REF="origin/main"
+          fi
+          if [ -n "$BASE_REF" ]; then
+            python3 script/check_storage_layout.py --check-immutable-base "$BASE_REF"
+          else
+            python3 script/check_storage_layout.py
+          fi
