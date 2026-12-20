@@ -2,6 +2,8 @@
 
 **Purpose:** hand over the raw source snapshot, uploaded evidence, and local-only Foundry harness to an independent reviewer. Treat the bundle as evidence, not as a prior root-cause conclusion. No exploit is broadcast or submitted on-chain.
 
+From the repository root, run `sha256sum -c handoff/MANIFEST.sha256` to verify the uploaded handoff, PoC, and report files. The ZIP also carries its own package-relative manifest.
+
 ## Transaction identifiers
 
 - Network: Ethereum mainnet
